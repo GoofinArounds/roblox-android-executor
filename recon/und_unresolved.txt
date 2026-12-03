@@ -1,0 +1,21 @@
+# Symbols imported by libroblox.unpacked.so that no build/android_stubs/*.so exports.
+# This is the Phase 1.8 workload. WEAK entries resolve to 0 without an
+# error and are listed for completeness, not as blockers.
+# expected_library is authoritative for versioned symbols (the .gnu.version_r
+# section names the owning file). For unversioned symbols it is INFERRED from the
+# AOSP NDK header that declares the API plus the DT_NEEDED list; the ELF format
+# does not record which library provides an undefined symbol. Unrecognised
+# prefixes are reported as 'unknown' rather than guessed.
+# name type binding version expected_library remediation
+# n                            a       m     e                     t                           y  p  e     b  i  n  d  i  n  g     v  e  r  s  i  o  n     e  x  p  e  c  t  e  d  _  l  i  b  r  a  r  y     r  e  m  e  d  i  a  t  i  o  n
+  ZSTD_trace_compress_end      NOTYPE  WEAK  unversioned  unknown  none (weak: resolves to 0)
+  ZSTD_trace_compress_begin    NOTYPE  WEAK  unversioned  unknown  none (weak: resolves to 0)
+  ZSTD_trace_decompress_begin  NOTYPE  WEAK  unversioned  unknown  none (weak: resolves to 0)
+  ZSTD_trace_decompress_end    NOTYPE  WEAK  unversioned  unknown  none (weak: resolves to 0)
+  getentropy                   NOTYPE  WEAK  unversioned  unknown  none (weak: resolves to 0)
+  __gcov_dump                  NOTYPE  WEAK  unversioned  unknown  none (weak: resolves to 0)
+  __gcov_flush                 NOTYPE  WEAK  unversioned  unknown  none (weak: resolves to 0)
+  __start_ls_rbx_dyninit1      NOTYPE  WEAK  unversioned  unknown  none (weak: resolves to 0)
+  __stop_ls_rbx_dyninit1       NOTYPE  WEAK  unversioned  unknown  none (weak: resolves to 0)
+  __start_ls_rbx_dyninit4      NOTYPE  WEAK  unversioned  unknown  none (weak: resolves to 0)
+  __stop_ls_rbx_dyninit4       NOTYPE  WEAK  unversioned  unknown  none (weak: resolves to 0)

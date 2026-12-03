@@ -1,0 +1,62 @@
+
+recon/tmp/lib/x86_64/libroblox.unpacked.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000001ae94a0 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x28d50>:
+ 1ae94a0:	05 e8 da 96 11       	add    $0x1196dae8,%eax
+ 1ae94a5:	01 85 c0 74 e2 bf    	add    %eax,-0x401d8b40(%rbp)
+ 1ae94ab:	20 00                	and    %al,(%rax)
+ 1ae94ad:	00 00                	add    %al,(%rax)
+ 1ae94af:	e8 36 00 00 00       	call   1ae94ea <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x28d06>
+ 1ae94b4:	0f 57 c0             	xorps  %xmm0,%xmm0
+ 1ae94b7:	0f 11 40 10          	movups %xmm0,0x10(%rax)
+ 1ae94bb:	0f 11 00             	movups %xmm0,(%rax)
+ 1ae94be:	48 89 05 bb 6f 64 05 	mov    %rax,0x5646fbb(%rip)        # 7130480 <__stop_ls_rbx_dyninit5@@Base+0x5f0c8>
+ 1ae94c5:	48 8d 3d bc 6f 64 05 	lea    0x5646fbc(%rip),%rdi        # 7130488 <__stop_ls_rbx_dyninit5@@Base+0x5f0d0>
+ 1ae94cc:	e8 bf 97 11 01       	call   2c02c90 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x4f40>
+ 1ae94d1:	eb b9                	jmp    1ae948c <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x28d64>
+ 1ae94d3:	48 89 c3             	mov    %rax,%rbx
+ 1ae94d6:	48 8d 3d ab 6f 64 05 	lea    0x5646fab(%rip),%rdi        # 7130488 <__stop_ls_rbx_dyninit5@@Base+0x5f0d0>
+ 1ae94dd:	e8 fe 97 11 01       	call   2c02ce0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x4f90>
+ 1ae94e2:	48 89 df             	mov    %rbx,%rdi
+ 1ae94e5:	e8 c6 70 18 01       	call   2c705b0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x72860>
+ 1ae94ea:	55                   	push   %rbp
+ 1ae94eb:	48 89 e5             	mov    %rsp,%rbp
+ 1ae94ee:	53                   	push   %rbx
+ 1ae94ef:	50                   	push   %rax
+ 1ae94f0:	e8 37 00 00 00       	call   1ae952c <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x28cc4>
+ 1ae94f5:	48 85 c0             	test   %rax,%rax
+ 1ae94f8:	74 07                	je     1ae9501 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x28cef>
+ 1ae94fa:	48 83 c4 08          	add    $0x8,%rsp
+ 1ae94fe:	5b                   	pop    %rbx
+ 1ae94ff:	5d                   	pop    %rbp
+ 1ae9500:	c3                   	ret
+ 1ae9501:	bf 08 00 00 00       	mov    $0x8,%edi
+ 1ae9506:	e8 85 55 18 01       	call   2c6ea90 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70d40>
+ 1ae950b:	48 89 c3             	mov    %rax,%rbx
+ 1ae950e:	48 89 c7             	mov    %rax,%rdi
+ 1ae9511:	e8 7a b8 16 01       	call   2c54d90 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x57040>
+ 1ae9516:	48 8d 35 03 bc 05 05 	lea    0x505bc03(%rip),%rsi        # 6b45120 <strncat@plt+0x839c0>
+ 1ae951d:	48 8d 15 7c fe 03 00 	lea    0x3fe7c(%rip),%rdx        # 1b293a0 <Java_com_roblox_client_LocalStorageManager_initStorageManagerNative@@LIBROBLOX>
+ 1ae9524:	48 89 df             	mov    %rbx,%rdi
+ 1ae9527:	e8 14 57 18 01       	call   2c6ec40 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70ef0>
+ 1ae952c:	55                   	push   %rbp
+ 1ae952d:	48 89 e5             	mov    %rsp,%rbp
+ 1ae9530:	41 57                	push   %r15
+ 1ae9532:	41 56                	push   %r14
+ 1ae9534:	41 55                	push   %r13
+ 1ae9536:	41 54                	push   %r12
+ 1ae9538:	53                   	push   %rbx
+ 1ae9539:	48 83 ec 58          	sub    $0x58,%rsp
+ 1ae953d:	48 89 fb             	mov    %rdi,%rbx
+ 1ae9540:	4c 8b 2d b9 d0 50 05 	mov    0x550d0b9(%rip),%r13        # 6ff6600 <strncat@plt+0x534ea0>
+ 1ae9547:	49 8b 45 00          	mov    0x0(%r13),%rax
+ 1ae954b:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+ 1ae954f:	8a 05 24 0a c5 05    	mov    0x5c50a24(%rip),%al        # 7739f79 <__stop_ls_rbx_dyninit5@@Base+0x668bc1>
+ 1ae9555:	a8 01                	test   $0x1,%al
+ 1ae9557:	75 0d                	jne    1ae9566 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x28c8a>
+ 1ae9559:	48 83 fb f6          	cmp    $0xfffffffffffffff6,%rbx
+ 1ae955d:	76 2b                	jbe    1ae958a <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x28c66>
+ 1ae955f:	31                   	.byte 0x31

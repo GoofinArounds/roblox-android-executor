@@ -1,0 +1,11 @@
+LIBC {
+    global:
+        dlopen;
+        dlsym;
+        dlclose;
+        dlerror;
+        dladdr;
+        dl_iterate_phdr;
+    local:
+        *;
+};

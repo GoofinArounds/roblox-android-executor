@@ -1,0 +1,7 @@
+# Provider audit against build com.roblox.client 2.748.1527/22294
+# required = versioned UND symbols in real libroblox.so
+# provided = versioned exports in build/android_stubs/lib{c,m,dl}.so
+required_count=418
+provided_count=465
+# missing (required but not provided):
+# (end)

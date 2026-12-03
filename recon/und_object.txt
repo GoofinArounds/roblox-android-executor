@@ -1,0 +1,31 @@
+# OBJECT-type imports only: the class the Phase 1.7 APS2 fix exposed.
+# expected_library is authoritative for versioned symbols (the .gnu.version_r
+# section names the owning file). For unversioned symbols it is INFERRED from the
+# AOSP NDK header that declares the API plus the DT_NEEDED list; the ELF format
+# does not record which library provides an undefined symbol. Unrecognised
+# prefixes are reported as 'unknown' rather than guessed.
+# name type version expected_library
+# n                                  a       m            e                  t  y  p  e     v  e  r  s  i  o  n     e  x  p  e  c  t  e  d  _  l  i  b  r  a  r  y
+  stderr                             OBJECT  LIBC         libc.so
+  AMEDIAFORMAT_KEY_I_FRAME_INTERVAL  OBJECT  unversioned  libmediandk.so
+  AMEDIAFORMAT_KEY_HEIGHT            OBJECT  unversioned  libmediandk.so
+  AMEDIAFORMAT_KEY_BIT_RATE          OBJECT  unversioned  libmediandk.so
+  AMEDIAFORMAT_KEY_SAMPLE_RATE       OBJECT  unversioned  libmediandk.so
+  AMEDIAFORMAT_KEY_COLOR_FORMAT      OBJECT  unversioned  libmediandk.so
+  AMEDIAFORMAT_KEY_STRIDE            OBJECT  unversioned  libmediandk.so
+  AMEDIAFORMAT_KEY_CHANNEL_COUNT     OBJECT  unversioned  libmediandk.so
+  AMEDIAFORMAT_KEY_FRAME_RATE        OBJECT  unversioned  libmediandk.so
+  AMEDIAFORMAT_KEY_MIME              OBJECT  unversioned  libmediandk.so
+  AMEDIAFORMAT_KEY_WIDTH             OBJECT  unversioned  libmediandk.so
+  __sF                               OBJECT  LIBC         libc.so
+  stdin                              OBJECT  LIBC         libc.so
+  stdout                             OBJECT  LIBC         libc.so
+  in6addr_any                        OBJECT  LIBC_N       libc.so
+  optarg                             OBJECT  LIBC         libc.so
+  optind                             OBJECT  LIBC         libc.so
+  tzname                             OBJECT  LIBC         libc.so
+  daylight                           OBJECT  LIBC         libc.so
+  timezone                           OBJECT  LIBC         libc.so
+  environ                            OBJECT  LIBC         libc.so
+  in6addr_loopback                   OBJECT  LIBC_N       libc.so
+  __stack_chk_guard                  OBJECT  LIBC         libc.so

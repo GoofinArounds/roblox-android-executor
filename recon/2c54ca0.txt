@@ -1,0 +1,106 @@
+
+recon/tmp/lib/x86_64/libroblox.unpacked.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000002c54c40 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56ef0>:
+ 2c54c40:	55                   	push   %rbp
+ 2c54c41:	48 89 e5             	mov    %rsp,%rbp
+ 2c54c44:	48 8d 05 e2 40 7a fd 	lea    -0x285bf1e(%rip),%rax        # 3f8d2d <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x17194c3>
+ 2c54c4b:	48 89 05 be cc 3a 04 	mov    %rax,0x43accbe(%rip)        # 7001910 <strncat@plt+0x5401b0>
+ 2c54c52:	e8 69 00 00 00       	call   2c54cc0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56f70>
+ 2c54c57:	cc                   	int3
+ 2c54c58:	cc                   	int3
+ 2c54c59:	cc                   	int3
+ 2c54c5a:	cc                   	int3
+ 2c54c5b:	cc                   	int3
+ 2c54c5c:	cc                   	int3
+ 2c54c5d:	cc                   	int3
+ 2c54c5e:	cc                   	int3
+ 2c54c5f:	cc                   	int3
+ 2c54c60:	48 85 ff             	test   %rdi,%rdi
+ 2c54c63:	48 8d 05 a6 fe ff ff 	lea    -0x15a(%rip),%rax        # 2c54b10 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56dc0>
+ 2c54c6a:	48 0f 45 c7          	cmovne %rdi,%rax
+ 2c54c6e:	48 8d 0d 8b cc 3a 04 	lea    0x43acc8b(%rip),%rcx        # 7001900 <strncat@plt+0x5401a0>
+ 2c54c75:	48 87 01             	xchg   %rax,(%rcx)
+ 2c54c78:	c3                   	ret
+ 2c54c79:	cc                   	int3
+ 2c54c7a:	cc                   	int3
+ 2c54c7b:	cc                   	int3
+ 2c54c7c:	cc                   	int3
+ 2c54c7d:	cc                   	int3
+ 2c54c7e:	cc                   	int3
+ 2c54c7f:	cc                   	int3
+ 2c54c80:	e9 8e 9d e9 fe       	jmp    1aeea13 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x237dd>
+ 2c54c85:	cc                   	int3
+ 2c54c86:	cc                   	int3
+ 2c54c87:	cc                   	int3
+ 2c54c88:	cc                   	int3
+ 2c54c89:	cc                   	int3
+ 2c54c8a:	cc                   	int3
+ 2c54c8b:	cc                   	int3
+ 2c54c8c:	cc                   	int3
+ 2c54c8d:	cc                   	int3
+ 2c54c8e:	cc                   	int3
+ 2c54c8f:	cc                   	int3
+ 2c54c90:	55                   	push   %rbp
+ 2c54c91:	48 89 e5             	mov    %rsp,%rbp
+ 2c54c94:	48 8d 3d 7d cc 3a 04 	lea    0x43acc7d(%rip),%rdi        # 7001918 <strncat@plt+0x5401b8>
+ 2c54c9b:	e8 40 b3 01 00       	call   2c6ffe0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x72290>
+ 2c54ca0:	5d                   	pop    %rbp
+ 2c54ca1:	c3                   	ret
+ 2c54ca2:	cc                   	int3
+ 2c54ca3:	cc                   	int3
+ 2c54ca4:	cc                   	int3
+ 2c54ca5:	cc                   	int3
+ 2c54ca6:	cc                   	int3
+ 2c54ca7:	cc                   	int3
+ 2c54ca8:	cc                   	int3
+ 2c54ca9:	cc                   	int3
+ 2c54caa:	cc                   	int3
+ 2c54cab:	cc                   	int3
+ 2c54cac:	cc                   	int3
+ 2c54cad:	cc                   	int3
+ 2c54cae:	cc                   	int3
+ 2c54caf:	cc                   	int3
+ 2c54cb0:	48 8d 05 51 cc 3a 04 	lea    0x43acc51(%rip),%rax        # 7001908 <strncat@plt+0x5401a8>
+ 2c54cb7:	48 8b 00             	mov    (%rax),%rax
+ 2c54cba:	c3                   	ret
+ 2c54cbb:	cc                   	int3
+ 2c54cbc:	cc                   	int3
+ 2c54cbd:	cc                   	int3
+ 2c54cbe:	cc                   	int3
+ 2c54cbf:	cc                   	int3
+ 2c54cc0:	53                   	push   %rbx
+ 2c54cc1:	e8 ca ff ff ff       	call   2c54c90 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56f40>
+ 2c54cc6:	48 85 c0             	test   %rax,%rax
+ 2c54cc9:	74 08                	je     2c54cd3 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56f83>
+ 2c54ccb:	48 8b 18             	mov    (%rax),%rbx
+ 2c54cce:	48 85 db             	test   %rbx,%rbx
+ 2c54cd1:	75 0f                	jne    2c54ce2 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56f92>
+ 2c54cd3:	48 8d 05 26 cc 3a 04 	lea    0x43acc26(%rip),%rax        # 7001900 <strncat@plt+0x5401a0>
+ 2c54cda:	48 8b 38             	mov    (%rax),%rdi
+ 2c54cdd:	e8 2e 00 00 00       	call   2c54d10 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56fc0>
+ 2c54ce2:	48 8d 7b 60          	lea    0x60(%rbx),%rdi
+ 2c54ce6:	e8 85 9d 01 00       	call   2c6ea70 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70d20>
+ 2c54ceb:	84 c0                	test   %al,%al
+ 2c54ced:	74 e4                	je     2c54cd3 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56f83>
+ 2c54cef:	48 8b 7b 28          	mov    0x28(%rbx),%rdi
+ 2c54cf3:	e8 18 00 00 00       	call   2c54d10 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56fc0>
+ 2c54cf8:	48 89 c7             	mov    %rax,%rdi
+ 2c54cfb:	e8 8a f5 01 00       	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 2c54d00:	48 8d 05 f9 cb 3a 04 	lea    0x43acbf9(%rip),%rax        # 7001900 <strncat@plt+0x5401a0>
+ 2c54d07:	48 8b 00             	mov    (%rax),%rax
+ 2c54d0a:	c3                   	ret
+ 2c54d0b:	cc                   	int3
+ 2c54d0c:	cc                   	int3
+ 2c54d0d:	cc                   	int3
+ 2c54d0e:	cc                   	int3
+ 2c54d0f:	cc                   	int3
+ 2c54d10:	55                   	push   %rbp
+ 2c54d11:	48 89 e5             	mov    %rsp,%rbp
+ 2c54d14:	ff d7                	call   *%rdi
+ 2c54d16:	48 8d 3d 72 ad 6b fd 	lea    -0x294528e(%rip),%rdi        # 30fa8f <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x1802761>
+ 2c54d1d:	31 c0                	xor    %eax,%eax
+ 2c54d1f:	e8                   	.byte 0xe8

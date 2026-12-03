@@ -1,0 +1,19 @@
+
+recon/tmp/lib/x86_64/libroblox.unpacked.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000001aeba00 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x267f0>:
+ 1aeba00:	ff                   	(bad)
+ 1aeba01:	be 01 00 00 00       	mov    $0x1,%esi
+ 1aeba06:	e8 4c d7 f7 04       	call   6a69157 <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5bf4b5>
+ 1aeba0b:	4c 89 ff             	mov    %r15,%rdi
+ 1aeba0e:	4c 89 f6             	mov    %r14,%rsi
+ 1aeba11:	4c 89 75 c8          	mov    %r14,-0x38(%rbp)
+ 1aeba15:	4c 89 e2             	mov    %r12,%rdx
+ 1aeba18:	e8 a8 00 00 00       	call   1aebac5 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x2672b>
+ 1aeba1d:	48 85 c0             	test   %rax,%rax
+ 1aeba20:	0f 85 97 00 00 00    	jne    1aebabd <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x26733>
+ 1aeba26:	48 8d 35 e5 b1 85 fe 	lea    -0x17a4e1b(%rip),%rsi        # 346c12 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x17cb5de>
+ 1aeba2d:	45 31 ed             	xor    %r13d,%r13d

@@ -1,0 +1,23 @@
+# libEGL.so UND surface for libroblox.so
+# build: com.roblox.client 2.748.1527/22294
+# libroblox sha256: ca6822c705888047e066bb9cfbb883cf316cc75a324680aff0cbd2b554771ab4
+# ELF does not record per-symbol provider; attribution is by Khronos API namespace
+# (egl* is defined by libEGL.so), matching the DT_NEEDED entry.
+# columns: name<TAB>version<TAB>resolved_soname
+eglChooseConfig	(none)	libEGL.so
+eglCreateContext	(none)	libEGL.so
+eglCreatePbufferSurface	(none)	libEGL.so
+eglCreateWindowSurface	(none)	libEGL.so
+eglDestroyContext	(none)	libEGL.so
+eglDestroySurface	(none)	libEGL.so
+eglGetConfigAttrib	(none)	libEGL.so
+eglGetCurrentContext	(none)	libEGL.so
+eglGetDisplay	(none)	libEGL.so
+eglGetError	(none)	libEGL.so
+eglGetProcAddress	(none)	libEGL.so
+eglInitialize	(none)	libEGL.so
+eglMakeCurrent	(none)	libEGL.so
+eglQuerySurface	(none)	libEGL.so
+eglSwapBuffers	(none)	libEGL.so
+eglSwapInterval	(none)	libEGL.so
+eglTerminate	(none)	libEGL.so

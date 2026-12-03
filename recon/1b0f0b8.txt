@@ -1,0 +1,81 @@
+
+recon/tmp/lib/x86_64/libroblox.unpacked.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000001b0f0b8 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x3138>:
+ 1b0f0b8:	55                   	push   %rbp
+ 1b0f0b9:	48 89 e5             	mov    %rsp,%rbp
+ 1b0f0bc:	41 57                	push   %r15
+ 1b0f0be:	41 56                	push   %r14
+ 1b0f0c0:	53                   	push   %rbx
+ 1b0f0c1:	50                   	push   %rax
+ 1b0f0c2:	49 89 ce             	mov    %rcx,%r14
+ 1b0f0c5:	49 89 d7             	mov    %rdx,%r15
+ 1b0f0c8:	48 89 fb             	mov    %rdi,%rbx
+ 1b0f0cb:	48 89 f7             	mov    %rsi,%rdi
+ 1b0f0ce:	e8 37 c2 fd ff       	call   1aeb30a <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x26ee6>
+ 1b0f0d3:	48 89 df             	mov    %rbx,%rdi
+ 1b0f0d6:	4c 89 f6             	mov    %r14,%rsi
+ 1b0f0d9:	48 89 c2             	mov    %rax,%rdx
+ 1b0f0dc:	4c 89 f9             	mov    %r15,%rcx
+ 1b0f0df:	e8 16 cd fd ff       	call   1aebdfa <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x263f6>
+ 1b0f0e4:	48 85 c0             	test   %rax,%rax
+ 1b0f0e7:	74 40                	je     1b0f129 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x30c7>
+ 1b0f0e9:	48 8b 0b             	mov    (%rbx),%rcx
+ 1b0f0ec:	48 8b 50 28          	mov    0x28(%rax),%rdx
+ 1b0f0f0:	48 85 d2             	test   %rdx,%rdx
+ 1b0f0f3:	74 2d                	je     1b0f122 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x30ce>
+ 1b0f0f5:	48 8b b1 30 01 00 00 	mov    0x130(%rcx),%rsi
+ 1b0f0fc:	48 01 d6             	add    %rdx,%rsi
+ 1b0f0ff:	48 89 b1 30 01 00 00 	mov    %rsi,0x130(%rcx)
+ 1b0f106:	48 3b b1 28 01 00 00 	cmp    0x128(%rcx),%rsi
+ 1b0f10d:	7e 07                	jle    1b0f116 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x30da>
+ 1b0f10f:	48 89 b1 28 01 00 00 	mov    %rsi,0x128(%rcx)
+ 1b0f116:	48 85 d2             	test   %rdx,%rdx
+ 1b0f119:	7e 07                	jle    1b0f122 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x30ce>
+ 1b0f11b:	48 01 91 20 01 00 00 	add    %rdx,0x120(%rcx)
+ 1b0f122:	48 ff 81 80 01 00 00 	incq   0x180(%rcx)
+ 1b0f129:	48 83 c4 08          	add    $0x8,%rsp
+ 1b0f12d:	5b                   	pop    %rbx
+ 1b0f12e:	41 5e                	pop    %r14
+ 1b0f130:	41 5f                	pop    %r15
+ 1b0f132:	5d                   	pop    %rbp
+ 1b0f133:	c3                   	ret
+ 1b0f134:	55                   	push   %rbp
+ 1b0f135:	48 89 e5             	mov    %rsp,%rbp
+ 1b0f138:	41 56                	push   %r14
+ 1b0f13a:	53                   	push   %rbx
+ 1b0f13b:	48 83 ec 20          	sub    $0x20,%rsp
+ 1b0f13f:	49 89 fe             	mov    %rdi,%r14
+ 1b0f142:	48 8b 07             	mov    (%rdi),%rax
+ 1b0f145:	48 8d be 80 00 00 00 	lea    0x80(%rsi),%rdi
+ 1b0f14c:	48 8d 8e 00 00 01 00 	lea    0x10000(%rsi),%rcx
+ 1b0f153:	48 81 fa 01 00 01 00 	cmp    $0x10001,%rdx
+ 1b0f15a:	48 0f 43 f9          	cmovae %rcx,%rdi
+ 1b0f15e:	49 8b 4e 08          	mov    0x8(%r14),%rcx
+ 1b0f162:	48 81 c7 ff ff 00 00 	add    $0xffff,%rdi
+ 1b0f169:	48 c1 ef 10          	shr    $0x10,%rdi
+ 1b0f16d:	45 8b 46 10          	mov    0x10(%r14),%r8d
+ 1b0f171:	48 89 04 24          	mov    %rax,(%rsp)
+ 1b0f175:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+ 1b0f17b:	e8 23 d2 fd ff       	call   1aec3a3 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x25e4d>
+ 1b0f180:	48 85 c0             	test   %rax,%rax
+ 1b0f183:	74 5d                	je     1b0f1e2 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x300e>
+ 1b0f185:	48 89 c3             	mov    %rax,%rbx
+ 1b0f188:	4c 89 f7             	mov    %r14,%rdi
+ 1b0f18b:	48 89 c6             	mov    %rax,%rsi
+ 1b0f18e:	e8 41 ac f5 04       	call   6a69dd4 <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5c0132>
+ 1b0f193:	84 c0                	test   %al,%al
+ 1b0f195:	75 4d                	jne    1b0f1e4 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x300c>
+ 1b0f197:	8b 43 70             	mov    0x70(%rbx),%eax
+ 1b0f19a:	8d 48 fc             	lea    -0x4(%rax),%ecx
+ 1b0f19d:	83 f9 03             	cmp    $0x3,%ecx
+ 1b0f1a0:	72 13                	jb     1b0f1b5 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x303b>
+ 1b0f1a2:	83 f8 01             	cmp    $0x1,%eax
+ 1b0f1a5:	74 0e                	je     1b0f1b5 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x303b>
+ 1b0f1a7:	83 f8 07             	cmp    $0x7,%eax
+ 1b0f1aa:	75 44                	jne    1b0f1f0 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x3000>
+ 1b0f1ac:	8b 73 6c             	mov    0x6c(%rbx),%esi
+ 1b0f1af:	48                   	rex.W

@@ -1,0 +1,2 @@
+[rbx_launcher] dlopen(/home/xvolfic/roblox-android-executor/recon/tmp/lib/x86_64/libroblox.so) failed: /home/xvolfic/roblox-android-executor/recon/tmp/lib/x86_64/libroblox.so: undefined symbol: glBindRenderbuffer
+try_real launcher exit=10

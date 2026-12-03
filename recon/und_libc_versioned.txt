@@ -1,0 +1,17 @@
+# OBJECT imports versioned @LIBC / @LIBC_N / @LIBC_O, checked against
+# build/android_stubs/libc.so. Any 'no' is a latent blocker, not a TODO.
+# name version provider_exported
+# n                  a       m    e     v  e  r  s  i  o  n     p  r  o  v  i  d  e  r  _  e  x  p  o  r  t  e  d
+  stderr             LIBC    yes
+  __sF               LIBC    yes
+  stdin              LIBC    yes
+  stdout             LIBC    yes
+  in6addr_any        LIBC_N  yes
+  optarg             LIBC    yes
+  optind             LIBC    yes
+  tzname             LIBC    yes
+  daylight           LIBC    yes
+  timezone           LIBC    yes
+  environ            LIBC    yes
+  in6addr_loopback   LIBC_N  yes
+  __stack_chk_guard  LIBC    yes

@@ -1,0 +1,75 @@
+
+recon/tmp/lib/x86_64/libroblox.unpacked.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000006a69157 <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5bf4b5>:
+ 6a69157:	55                   	push   %rbp
+ 6a69158:	48 89 e5             	mov    %rsp,%rbp
+ 6a6915b:	41 57                	push   %r15
+ 6a6915d:	41 56                	push   %r14
+ 6a6915f:	41 55                	push   %r13
+ 6a69161:	41 54                	push   %r12
+ 6a69163:	53                   	push   %rbx
+ 6a69164:	48 83 ec 18          	sub    $0x18,%rsp
+ 6a69168:	48 85 ff             	test   %rdi,%rdi
+ 6a6916b:	0f 94 c0             	sete   %al
+ 6a6916e:	48 8d 0d 0b 4f 58 00 	lea    0x584f0b(%rip),%rcx        # 6fee080 <strncat@plt+0x52c920>
+ 6a69175:	48 39 cf             	cmp    %rcx,%rdi
+ 6a69178:	0f 94 c1             	sete   %cl
+ 6a6917b:	08 c1                	or     %al,%cl
+ 6a6917d:	0f 85 ed 00 00 00    	jne    6a69270 <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5bf5ce>
+ 6a69183:	41 89 f6             	mov    %esi,%r14d
+ 6a69186:	48 89 fb             	mov    %rdi,%rbx
+ 6a69189:	45 31 ff             	xor    %r15d,%r15d
+ 6a6918c:	85 f6                	test   %esi,%esi
+ 6a6918e:	41 0f 95 c7          	setne  %r15b
+ 6a69192:	44 89 fe             	mov    %r15d,%esi
+ 6a69195:	e8 82 ba 3e fb       	call   1e54c1c <Java_com_roblox_client_LocalStorageManager_initStorageManagerNative@@LIBROBLOX+0x32b87c>
+ 6a6919a:	48 89 df             	mov    %rbx,%rdi
+ 6a6919d:	44 89 fe             	mov    %r15d,%esi
+ 6a691a0:	e8 8f 2b 08 fb       	call   1aebd34 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x264bc>
+ 6a691a5:	48 89 5d d0          	mov    %rbx,-0x30(%rbp)
+ 6a691a9:	48 83 bb a8 00 00 00 	cmpq   $0x0,0xa8(%rbx)
+ 6a691b0:	00 
+ 6a691b1:	74 75                	je     6a69228 <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5bf586>
+ 6a691b3:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+ 6a691b7:	48 05 f0 04 00 00    	add    $0x4f0,%rax
+ 6a691bd:	48 89 45 c8          	mov    %rax,-0x38(%rbp)
+ 6a691c1:	31 db                	xor    %ebx,%ebx
+ 6a691c3:	49 89 df             	mov    %rbx,%r15
+ 6a691c6:	49 c1 e7 05          	shl    $0x5,%r15
+ 6a691ca:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+ 6a691ce:	4e 8b 2c 38          	mov    (%rax,%r15,1),%r13
+ 6a691d2:	4d 85 ed             	test   %r13,%r13
+ 6a691d5:	74 48                	je     6a6921f <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5bf57d>
+ 6a691d7:	4c 03 7d c8          	add    -0x38(%rbp),%r15
+ 6a691db:	4d 89 ec             	mov    %r13,%r12
+ 6a691de:	31 f6                	xor    %esi,%esi
+ 6a691e0:	45 85 f6             	test   %r14d,%r14d
+ 6a691e3:	40 0f 95 c6          	setne  %sil
+ 6a691e7:	4d 8b 6d 48          	mov    0x48(%r13),%r13
+ 6a691eb:	4c 89 e7             	mov    %r12,%rdi
+ 6a691ee:	e8 46 fe 08 fb       	call   1af9039 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x191b7>
+ 6a691f3:	66 41 83 7c 24 10 00 	cmpw   $0x0,0x10(%r12)
+ 6a691fa:	74 13                	je     6a6920f <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5bf56d>
+ 6a691fc:	41 83 fe 02          	cmp    $0x2,%r14d
+ 6a69200:	75 18                	jne    6a6921a <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5bf578>
+ 6a69202:	4c 89 e7             	mov    %r12,%rdi
+ 6a69205:	4c 89 fe             	mov    %r15,%rsi
+ 6a69208:	e8 38 60 0a fb       	call   1b0f245 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x2fab>
+ 6a6920d:	eb 0b                	jmp    6a6921a <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5bf578>
+ 6a6920f:	4c 89 e7             	mov    %r12,%rdi
+ 6a69212:	4c 89 fe             	mov    %r15,%rsi
+ 6a69215:	e8 3c 0b 53 fb       	call   1f99d56 <Java_com_roblox_client_LocalStorageManager_initStorageManagerNative@@LIBROBLOX+0x4709b6>
+ 6a6921a:	4d 85 ed             	test   %r13,%r13
+ 6a6921d:	75 bc                	jne    6a691db <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5bf539>
+ 6a6921f:	48 ff c3             	inc    %rbx
+ 6a69222:	48 83 fb 4b          	cmp    $0x4b,%rbx
+ 6a69226:	75 9b                	jne    6a691c3 <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5bf521>
+ 6a69228:	31 f6                	xor    %esi,%esi
+ 6a6922a:	45 85 f6             	test   %r14d,%r14d
+ 6a6922d:	40                   	rex
+ 6a6922e:	0f                   	.byte 0xf
+ 6a6922f:	95                   	xchg   %eax,%ebp

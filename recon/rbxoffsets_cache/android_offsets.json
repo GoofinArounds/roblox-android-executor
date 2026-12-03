@@ -1,0 +1,141 @@
+{
+  "platform": "android",
+  "tier": "best",
+  "count": 3,
+  "latest": "2.738.1397",
+  "latestVerified": "2.738.1397",
+  "sources": {
+    "verified": "rbxoffsets",
+    "default": null
+  },
+  "files": [
+    "offsets.hpp",
+    "offsets.json",
+    "offsets.cs",
+    "offsets.txt",
+    "offsetshex.json",
+    "struct.hpp",
+    "types.json",
+    "fflags.hpp",
+    "fflags.json",
+    "fflags.cs",
+    "fflags.txt",
+    "fflagshex.json"
+  ],
+  "versions": [
+    {
+      "platform": "android",
+      "version": "2.738.1397",
+      "displayVersion": null,
+      "tier": "verified",
+      "availableTiers": [
+        "verified"
+      ],
+      "files": [
+        {
+          "file": "offsets.hpp",
+          "kind": "offsets",
+          "format": "hpp",
+          "sizeBytes": 30950,
+          "sha256": null,
+          "path": "/api/v1/android/offsets/2.738.1397/verified/offsets.hpp",
+          "url": "https://www.rbxoffsets.com/api/v1/android/offsets/2.738.1397/verified/offsets.hpp"
+        },
+        {
+          "file": "offsets.json",
+          "kind": "offsets",
+          "format": "json",
+          "sizeBytes": 1133435,
+          "sha256": null,
+          "path": "/api/v1/android/offsets/2.738.1397/verified/offsets.json",
+          "url": "https://www.rbxoffsets.com/api/v1/android/offsets/2.738.1397/verified/offsets.json"
+        }
+      ],
+      "count": null,
+      "dumpedAt": null,
+      "storedAt": "2026-09-11T01:34:58.371Z",
+      "source": "bucket",
+      "dumper": null,
+      "dumperVersion": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "notes": null,
+      "credit": {
+        "label": "rbxoffsets",
+        "url": null
+      },
+      "isProduction": false,
+      "isLatest": true
+    },
+    {
+      "platform": "android",
+      "version": "2.736.1408",
+      "displayVersion": null,
+      "tier": "verified",
+      "availableTiers": [
+        "verified"
+      ],
+      "files": [
+        {
+          "file": "offsets.hpp",
+          "kind": "offsets",
+          "format": "hpp",
+          "sizeBytes": 30949,
+          "sha256": null,
+          "path": "/api/v1/android/offsets/2.736.1408/verified/offsets.hpp",
+          "url": "https://www.rbxoffsets.com/api/v1/android/offsets/2.736.1408/verified/offsets.hpp"
+        }
+      ],
+      "count": null,
+      "dumpedAt": null,
+      "storedAt": "2026-08-28T03:44:40.327Z",
+      "source": "bucket",
+      "dumper": null,
+      "dumperVersion": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "notes": null,
+      "credit": {
+        "label": "rbxoffsets",
+        "url": null
+      },
+      "isProduction": false,
+      "isLatest": false
+    },
+    {
+      "platform": "android",
+      "version": "2.734.917",
+      "displayVersion": null,
+      "tier": "verified",
+      "availableTiers": [
+        "verified"
+      ],
+      "files": [
+        {
+          "file": "offsets.hpp",
+          "kind": "offsets",
+          "format": "hpp",
+          "sizeBytes": 30726,
+          "sha256": null,
+          "path": "/api/v1/android/offsets/2.734.917/verified/offsets.hpp",
+          "url": "https://www.rbxoffsets.com/api/v1/android/offsets/2.734.917/verified/offsets.hpp"
+        }
+      ],
+      "count": null,
+      "dumpedAt": null,
+      "storedAt": "2026-08-19T02:56:27.294Z",
+      "source": "bucket",
+      "dumper": null,
+      "dumperVersion": null,
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "notes": null,
+      "credit": {
+        "label": "rbxoffsets",
+        "url": null
+      },
+      "isProduction": false,
+      "isLatest": false
+    }
+  ]
+}

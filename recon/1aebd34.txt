@@ -1,0 +1,72 @@
+
+recon/tmp/lib/x86_64/libroblox.unpacked.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000001aebd34 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x264bc>:
+ 1aebd34:	55                   	push   %rbp
+ 1aebd35:	48 89 e5             	mov    %rsp,%rbp
+ 1aebd38:	41 57                	push   %r15
+ 1aebd3a:	41 56                	push   %r14
+ 1aebd3c:	41 55                	push   %r13
+ 1aebd3e:	41 54                	push   %r12
+ 1aebd40:	53                   	push   %rbx
+ 1aebd41:	50                   	push   %rax
+ 1aebd42:	49 89 fc             	mov    %rdi,%r12
+ 1aebd45:	4c 8b af b0 00 00 00 	mov    0xb0(%rdi),%r13
+ 1aebd4c:	48 8b 87 b8 00 00 00 	mov    0xb8(%rdi),%rax
+ 1aebd53:	49 39 c5             	cmp    %rax,%r13
+ 1aebd56:	76 0a                	jbe    1aebd62 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x2648e>
+ 1aebd58:	41 be 4a 00 00 00    	mov    $0x4a,%r14d
+ 1aebd5e:	31 db                	xor    %ebx,%ebx
+ 1aebd60:	eb 79                	jmp    1aebddb <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x26415>
+ 1aebd62:	4c 89 e9             	mov    %r13,%rcx
+ 1aebd65:	48 c1 e1 05          	shl    $0x5,%rcx
+ 1aebd69:	4e 8d 3c 21          	lea    (%rcx,%r12,1),%r15
+ 1aebd6d:	49 81 c7 f0 04 00 00 	add    $0x4f0,%r15
+ 1aebd74:	41 be 4a 00 00 00    	mov    $0x4a,%r14d
+ 1aebd7a:	31 db                	xor    %ebx,%ebx
+ 1aebd7c:	40 80 f6 01          	xor    $0x1,%sil
+ 1aebd80:	89 75 d4             	mov    %esi,-0x2c(%rbp)
+ 1aebd83:	49 8b 3f             	mov    (%r15),%rdi
+ 1aebd86:	48 85 ff             	test   %rdi,%rdi
+ 1aebd89:	74 44                	je     1aebdcf <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x26421>
+ 1aebd8b:	8a 4f 16             	mov    0x16(%rdi),%cl
+ 1aebd8e:	84 c9                	test   %cl,%cl
+ 1aebd90:	74 3d                	je     1aebdcf <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x26421>
+ 1aebd92:	66 83 7f 10 00       	cmpw   $0x0,0x10(%rdi)
+ 1aebd97:	74 06                	je     1aebd9f <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x26451>
+ 1aebd99:	c6 47 16 00          	movb   $0x0,0x16(%rdi)
+ 1aebd9d:	eb 30                	jmp    1aebdcf <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x26421>
+ 1aebd9f:	fe c9                	dec    %cl
+ 1aebda1:	88 4f 16             	mov    %cl,0x16(%rdi)
+ 1aebda4:	0f 95 c1             	setne  %cl
+ 1aebda7:	40 84 f1             	test   %sil,%cl
+ 1aebdaa:	75 15                	jne    1aebdc1 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x2642f>
+ 1aebdac:	4c 89 fe             	mov    %r15,%rsi
+ 1aebdaf:	e8 a2 df 4a 00       	call   1f99d56 <Java_com_roblox_client_LocalStorageManager_initStorageManagerNative@@LIBROBLOX+0x4709b6>
+ 1aebdb4:	8b 75 d4             	mov    -0x2c(%rbp),%esi
+ 1aebdb7:	49 8b 84 24 b8 00 00 	mov    0xb8(%r12),%rax
+ 1aebdbe:	00 
+ 1aebdbf:	eb 0e                	jmp    1aebdcf <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x26421>
+ 1aebdc1:	4d 39 f5             	cmp    %r14,%r13
+ 1aebdc4:	4d 0f 42 f5          	cmovb  %r13,%r14
+ 1aebdc8:	49 39 dd             	cmp    %rbx,%r13
+ 1aebdcb:	49 0f 47 dd          	cmova  %r13,%rbx
+ 1aebdcf:	49 ff c5             	inc    %r13
+ 1aebdd2:	49 83 c7 20          	add    $0x20,%r15
+ 1aebdd6:	49 39 c5             	cmp    %rax,%r13
+ 1aebdd9:	76 a8                	jbe    1aebd83 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x2646d>
+ 1aebddb:	4d 89 b4 24 b0 00 00 	mov    %r14,0xb0(%r12)
+ 1aebde2:	00 
+ 1aebde3:	49 89 9c 24 b8 00 00 	mov    %rbx,0xb8(%r12)
+ 1aebdea:	00 
+ 1aebdeb:	48 83 c4 08          	add    $0x8,%rsp
+ 1aebdef:	5b                   	pop    %rbx
+ 1aebdf0:	41 5c                	pop    %r12
+ 1aebdf2:	41 5d                	pop    %r13
+ 1aebdf4:	41 5e                	pop    %r14
+ 1aebdf6:	41 5f                	pop    %r15
+ 1aebdf8:	5d                   	pop    %rbp
+ 1aebdf9:	c3                   	ret

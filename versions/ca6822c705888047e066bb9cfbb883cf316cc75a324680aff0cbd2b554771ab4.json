@@ -1,0 +1,198 @@
+{
+  "hash": "com.roblox.client 2.748.1527/22294",
+  "manifest_version_name": "2.748.1527",
+  "manifest_version_code": 22294,
+  "libroblox_sha256": "ca6822c705888047e066bb9cfbb883cf316cc75a324680aff0cbd2b554771ab4",
+  "markers": {
+    "fflags": {
+      "start": 118132080,
+      "stop": 118251816,
+      "size": 119736,
+      "start_vaddr": 118164848,
+      "stop_vaddr": 118284584,
+      "start_vaddr_hex": "00000000070b0d70",
+      "stop_vaddr_hex": "00000000070ce128",
+      "found": true,
+      "unverified": false
+    },
+    "fstates": {
+      "start": 118257328,
+      "stop": 118257904,
+      "size": 576,
+      "start_vaddr": 118290096,
+      "stop_vaddr": 118290672,
+      "start_vaddr_hex": "00000000070cf6b0",
+      "stop_vaddr_hex": "00000000070cf8f0",
+      "found": true,
+      "unverified": false
+    },
+    "fvers": {
+      "start": 118251816,
+      "stop": 118257304,
+      "size": 5488,
+      "start_vaddr": 118284584,
+      "stop_vaddr": 118290072,
+      "start_vaddr_hex": "00000000070ce128",
+      "stop_vaddr_hex": "00000000070cf698",
+      "found": true,
+      "unverified": false
+    },
+    "dyninit2": {
+      "start": 118264744,
+      "stop": 118264752,
+      "size": 8,
+      "start_vaddr": 118297512,
+      "stop_vaddr": 118297520,
+      "start_vaddr_hex": "00000000070d13a8",
+      "stop_vaddr_hex": "00000000070d13b0",
+      "found": true,
+      "unverified": false
+    },
+    "dyninit3": {
+      "start": 118257904,
+      "stop": 118257936,
+      "size": 32,
+      "start_vaddr": 118290672,
+      "stop_vaddr": 118290704,
+      "start_vaddr_hex": "00000000070cf8f0",
+      "stop_vaddr_hex": "00000000070cf910",
+      "found": true,
+      "unverified": false
+    },
+    "dyninit5": {
+      "start": 118264752,
+      "stop": 118264760,
+      "size": 8,
+      "start_vaddr": 118297520,
+      "stop_vaddr": 118297528,
+      "start_vaddr_hex": "00000000070d13b0",
+      "stop_vaddr_hex": "00000000070d13b8",
+      "found": true,
+      "unverified": false
+    },
+    "dyninit6": {
+      "start": 118264728,
+      "stop": 118264744,
+      "size": 16,
+      "start_vaddr": 118297496,
+      "stop_vaddr": 118297512,
+      "start_vaddr_hex": "00000000070d1398",
+      "stop_vaddr_hex": "00000000070d13a8",
+      "found": true,
+      "unverified": false
+    },
+    "cls_meta": {
+      "start": 118257936,
+      "stop": 118264600,
+      "size": 6664,
+      "start_vaddr": 118290704,
+      "stop_vaddr": 118297368,
+      "start_vaddr_hex": "00000000070cf910",
+      "stop_vaddr_hex": "00000000070d1318",
+      "found": true,
+      "unverified": false
+    },
+    "mem_meta": {
+      "start": 118264600,
+      "stop": 118264728,
+      "size": 128,
+      "start_vaddr": 118297368,
+      "stop_vaddr": 118297496,
+      "start_vaddr_hex": "00000000070d1318",
+      "stop_vaddr_hex": "00000000070d1398",
+      "found": true,
+      "unverified": false
+    },
+    "pb_defaults": {
+      "start": 118257304,
+      "stop": 118257328,
+      "size": 24,
+      "start_vaddr": 118290072,
+      "stop_vaddr": 118290096,
+      "start_vaddr_hex": "00000000070cf698",
+      "stop_vaddr_hex": "00000000070cf6b0",
+      "found": true,
+      "unverified": false
+    }
+  },
+  "signatures": {
+    "luau_load": null,
+    "task_scheduler": null,
+    "datamodel": null,
+    "lua_state_marker": null
+  },
+  "unverified": [
+    "luau_load",
+    "task_scheduler",
+    "datamodel",
+    "lua_state_marker"
+  ],
+  "cross_reference": {
+    "status": "ok",
+    "cached": false,
+    "http_code": 200,
+    "detail": "HTTP 200 from rbxoffsets.com",
+    "raw_bytes": 3573,
+    "raw_sha256": "7f498f3eccdbade1d4ed3756aa5064903712ce76d46ccc25d5d44a2968e5b806",
+    "local_version": "2.748.1527",
+    "local_version_published": false,
+    "published_latest": "2.738.1397",
+    "published_versions": [
+      "2.738.1397",
+      "2.736.1408",
+      "2.734.917"
+    ],
+    "mention_check": "heuristic",
+    "mentions": [
+      "fflags"
+    ]
+  },
+  "reloc_repack": {
+    "format": "APS2",
+    "source_tag": "DT_ANDROID_RELA",
+    "source_tag_hex": "0x60000011",
+    "size_tag_hex": "0x60000012",
+    "stream_file_offset": 96288,
+    "stream_size": 2136954,
+    "relocation_count": 584638,
+    "d_ptr_form": "file_offset",
+    "trailing_bytes": 0,
+    "histogram": {
+      "R_X86_64_RELATIVE": 584551,
+      "R_X86_64_GLOB_DAT": 65,
+      "R_X86_64_64": 22,
+      "R_X86_64_JUMP_SLOT": 559
+    },
+    "first_reloc": [
+      111959664,
+      8,
+      4034226
+    ],
+    "last_reloc": [
+      117478672,
+      1120986464257,
+      0
+    ],
+    "repack_byte_identical": true,
+    "repack_sha256": "0f1aae2ce10cc053eb4504e6ae697488341eebd9e7b16790f5d068800b698a42",
+    "derived": {
+      "path": "recon/tmp/lib/x86_64/libroblox.unpacked.so",
+      "sha256": "8711043e42fcd1380d681fecd3719488f9164aaece18b82f78460dc8cdc07a9b",
+      "file_size": 132311248,
+      "rela_file_offset": 118277248,
+      "rela_vaddr": 134808704,
+      "rela_size": 14031312,
+      "rela_entries": 584638,
+      "rela_entry_size": 24,
+      "new_pt_load": {
+        "offset": 118276096,
+        "vaddr": 134807552,
+        "filesz": 14032464,
+        "align": 4096
+      },
+      "phnum": 10,
+      "android_tags_preserved": true
+    },
+    "tool": "tools/unpack_android_relocs.py"
+  }
+}

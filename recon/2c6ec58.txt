@@ -1,0 +1,165 @@
+
+recon/tmp/lib/x86_64/libroblox.unpacked.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000002c6ec00 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70eb0>:
+ 2c6ec00:	89 f3                	mov    %esi,%ebx
+ 2c6ec02:	ff d0                	call   *%rax
+ 2c6ec04:	48 89 de             	mov    %rbx,%rsi
+ 2c6ec07:	48 83 c6 a0          	add    $0xffffffffffffffa0,%rsi
+ 2c6ec0b:	48 89 f7             	mov    %rsi,%rdi
+ 2c6ec0e:	e8 4d 06 00 00       	call   2c6f260 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x71510>
+ 2c6ec13:	48 83 c4 08          	add    $0x8,%rsp
+ 2c6ec17:	5b                   	pop    %rbx
+ 2c6ec18:	5d                   	pop    %rbp
+ 2c6ec19:	c3                   	ret
+ 2c6ec1a:	48 8b 7e c8          	mov    -0x38(%rsi),%rdi
+ 2c6ec1e:	e8 ed 60 fe ff       	call   2c54d10 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56fc0>
+ 2c6ec23:	48 89 c7             	mov    %rax,%rdi
+ 2c6ec26:	e8 5f 56 00 00       	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 2c6ec2b:	48 89 c7             	mov    %rax,%rdi
+ 2c6ec2e:	e8 57 56 00 00       	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 2c6ec33:	cc                   	int3
+ 2c6ec34:	cc                   	int3
+ 2c6ec35:	cc                   	int3
+ 2c6ec36:	cc                   	int3
+ 2c6ec37:	cc                   	int3
+ 2c6ec38:	cc                   	int3
+ 2c6ec39:	cc                   	int3
+ 2c6ec3a:	cc                   	int3
+ 2c6ec3b:	cc                   	int3
+ 2c6ec3c:	cc                   	int3
+ 2c6ec3d:	cc                   	int3
+ 2c6ec3e:	cc                   	int3
+ 2c6ec3f:	cc                   	int3
+ 2c6ec40:	55                   	push   %rbp
+ 2c6ec41:	48 89 e5             	mov    %rsp,%rbp
+ 2c6ec44:	41 57                	push   %r15
+ 2c6ec46:	41 56                	push   %r14
+ 2c6ec48:	53                   	push   %rbx
+ 2c6ec49:	50                   	push   %rax
+ 2c6ec4a:	48 89 d3             	mov    %rdx,%rbx
+ 2c6ec4d:	49 89 f6             	mov    %rsi,%r14
+ 2c6ec50:	49 89 ff             	mov    %rdi,%r15
+ 2c6ec53:	e8 38 60 fe ff       	call   2c54c90 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56f40>
+ 2c6ec58:	ff 40 08             	incl   0x8(%rax)
+ 2c6ec5b:	4c 89 ff             	mov    %r15,%rdi
+ 2c6ec5e:	4c 89 f6             	mov    %r14,%rsi
+ 2c6ec61:	48 89 da             	mov    %rbx,%rdx
+ 2c6ec64:	e8 17 ff ff ff       	call   2c6eb80 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70e30>
+ 2c6ec69:	48 89 c3             	mov    %rax,%rbx
+ 2c6ec6c:	48 c7 40 08 01 00 00 	movq   $0x1,0x8(%rax)
+ 2c6ec73:	00 
+ 2c6ec74:	48 8d 78 60          	lea    0x60(%rax),%rdi
+ 2c6ec78:	e8 03 17 00 00       	call   2c70380 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x72630>
+ 2c6ec7d:	48 89 df             	mov    %rbx,%rdi
+ 2c6ec80:	e8 0b 00 00 00       	call   2c6ec90 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70f40>
+ 2c6ec85:	cc                   	int3
+ 2c6ec86:	cc                   	int3
+ 2c6ec87:	cc                   	int3
+ 2c6ec88:	cc                   	int3
+ 2c6ec89:	cc                   	int3
+ 2c6ec8a:	cc                   	int3
+ 2c6ec8b:	cc                   	int3
+ 2c6ec8c:	cc                   	int3
+ 2c6ec8d:	cc                   	int3
+ 2c6ec8e:	cc                   	int3
+ 2c6ec8f:	cc                   	int3
+ 2c6ec90:	55                   	push   %rbp
+ 2c6ec91:	48 89 e5             	mov    %rsp,%rbp
+ 2c6ec94:	53                   	push   %rbx
+ 2c6ec95:	50                   	push   %rax
+ 2c6ec96:	48 89 fb             	mov    %rdi,%rbx
+ 2c6ec99:	48 83 c7 60          	add    $0x60,%rdi
+ 2c6ec9d:	e8 3e fe ff ff       	call   2c6eae0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70d90>
+ 2c6eca2:	48 8b 7b 28          	mov    0x28(%rbx),%rdi
+ 2c6eca6:	e8 65 60 fe ff       	call   2c54d10 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56fc0>
+ 2c6ecab:	cc                   	int3
+ 2c6ecac:	cc                   	int3
+ 2c6ecad:	cc                   	int3
+ 2c6ecae:	cc                   	int3
+ 2c6ecaf:	cc                   	int3
+ 2c6ecb0:	48 8b 47 f8          	mov    -0x8(%rdi),%rax
+ 2c6ecb4:	c3                   	ret
+ 2c6ecb5:	cc                   	int3
+ 2c6ecb6:	cc                   	int3
+ 2c6ecb7:	cc                   	int3
+ 2c6ecb8:	cc                   	int3
+ 2c6ecb9:	cc                   	int3
+ 2c6ecba:	cc                   	int3
+ 2c6ecbb:	cc                   	int3
+ 2c6ecbc:	cc                   	int3
+ 2c6ecbd:	cc                   	int3
+ 2c6ecbe:	cc                   	int3
+ 2c6ecbf:	cc                   	int3
+ 2c6ecc0:	55                   	push   %rbp
+ 2c6ecc1:	48 89 e5             	mov    %rsp,%rbp
+ 2c6ecc4:	53                   	push   %rbx
+ 2c6ecc5:	50                   	push   %rax
+ 2c6ecc6:	e8 c5 5f fe ff       	call   2c54c90 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x56f40>
+ 2c6eccb:	48 8b 38             	mov    (%rax),%rdi
+ 2c6ecce:	48 85 ff             	test   %rdi,%rdi
+ 2c6ecd1:	74 7f                	je     2c6ed52 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x71002>
+ 2c6ecd3:	48 8b 4f 60          	mov    0x60(%rdi),%rcx
+ 2c6ecd7:	48 c1 e9 08          	shr    $0x8,%rcx
+ 2c6ecdb:	48 ba 2b 2b 43 47 4e 	movabs $0x434c4e47432b2b,%rdx
+ 2c6ece2:	4c 43 00 
+ 2c6ece5:	48 39 d1             	cmp    %rdx,%rcx
+ 2c6ece8:	75 54                	jne    2c6ed3e <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70fee>
+ 2c6ecea:	8b 4f 38             	mov    0x38(%rdi),%ecx
+ 2c6eced:	85 c9                	test   %ecx,%ecx
+ 2c6ecef:	78 68                	js     2c6ed59 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x71009>
+ 2c6ecf1:	ff c9                	dec    %ecx
+ 2c6ecf3:	89 4f 38             	mov    %ecx,0x38(%rdi)
+ 2c6ecf6:	75 5a                	jne    2c6ed52 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x71002>
+ 2c6ecf8:	48 8b 4f 30          	mov    0x30(%rdi),%rcx
+ 2c6ecfc:	48 89 08             	mov    %rcx,(%rax)
+ 2c6ecff:	80 7f 60 01          	cmpb   $0x1,0x60(%rdi)
+ 2c6ed03:	75 10                	jne    2c6ed15 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70fc5>
+ 2c6ed05:	48 8b 5f 08          	mov    0x8(%rdi),%rbx
+ 2c6ed09:	48 83 c3 80          	add    $0xffffffffffffff80,%rbx
+ 2c6ed0d:	e8 4e 05 00 00       	call   2c6f260 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x71510>
+ 2c6ed12:	48 89 df             	mov    %rbx,%rdi
+ 2c6ed15:	f0 48 ff 4f 08       	lock decq 0x8(%rdi)
+ 2c6ed1a:	75 36                	jne    2c6ed52 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x71002>
+ 2c6ed1c:	48 8b 4f 18          	mov    0x18(%rdi),%rcx
+ 2c6ed20:	48 85 c9             	test   %rcx,%rcx
+ 2c6ed23:	74 12                	je     2c6ed37 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70fe7>
+ 2c6ed25:	48 8d 87 80 00 00 00 	lea    0x80(%rdi),%rax
+ 2c6ed2c:	48 89 fb             	mov    %rdi,%rbx
+ 2c6ed2f:	48 89 c7             	mov    %rax,%rdi
+ 2c6ed32:	ff d1                	call   *%rcx
+ 2c6ed34:	48 89 df             	mov    %rbx,%rdi
+ 2c6ed37:	e8 24 05 00 00       	call   2c6f260 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x71510>
+ 2c6ed3c:	eb 14                	jmp    2c6ed52 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x71002>
+ 2c6ed3e:	48 83 c7 60          	add    $0x60,%rdi
+ 2c6ed42:	48 89 c3             	mov    %rax,%rbx
+ 2c6ed45:	e8 36 1a 00 00       	call   2c70780 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x72a30>
+ 2c6ed4a:	48 89 d8             	mov    %rbx,%rax
+ 2c6ed4d:	31 c9                	xor    %ecx,%ecx
+ 2c6ed4f:	48 89 08             	mov    %rcx,(%rax)
+ 2c6ed52:	48 83 c4 08          	add    $0x8,%rsp
+ 2c6ed56:	5b                   	pop    %rbx
+ 2c6ed57:	5d                   	pop    %rbp
+ 2c6ed58:	c3                   	ret
+ 2c6ed59:	ff c1                	inc    %ecx
+ 2c6ed5b:	89 4f 38             	mov    %ecx,0x38(%rdi)
+ 2c6ed5e:	75 f2                	jne    2c6ed52 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x71002>
+ 2c6ed60:	48 8b 4f 30          	mov    0x30(%rdi),%rcx
+ 2c6ed64:	eb e9                	jmp    2c6ed4f <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70fff>
+ 2c6ed66:	48 89 c7             	mov    %rax,%rdi
+ 2c6ed69:	e8 1c 55 00 00       	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 2c6ed6e:	48 89 c7             	mov    %rax,%rdi
+ 2c6ed71:	e8 14 55 00 00       	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 2c6ed76:	cc                   	int3
+ 2c6ed77:	cc                   	int3
+ 2c6ed78:	cc                   	int3
+ 2c6ed79:	cc                   	int3
+ 2c6ed7a:	cc                   	int3
+ 2c6ed7b:	cc                   	int3
+ 2c6ed7c:	cc                   	int3
+ 2c6ed7d:	cc                   	int3
+ 2c6ed7e:	cc                   	int3
+ 2c6ed7f:	cc                   	int3
