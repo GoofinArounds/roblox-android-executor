@@ -435,7 +435,26 @@ int fgetc(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))dlsym(RTLD_DEFAULT
 
 int ungetc(int c, FILE* f) { static int (*g)(int, FILE*) = (int (*)(int, FILE*))dlsym(RTLD_DEFAULT, "ungetc"); return g(c, f); }
 
-int fflush(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))dlsym(RTLD_DEFAULT, "fflush"); return g(f); }
+// bionic exposes stdin/stdout/stderr as FILE objects embedded in __sF[]
+// (LP64 stride 0x98) and libroblox passes those bionic FILE* values straight
+// to fflush. glibc's fflush interprets the argument as a _IO_FILE* and reads
+// its _lock field at +0x88, which faults on the zero-filled bionic storage.
+// Translate the three bionic standard streams to the host glibc streams.
+extern unsigned char __sF[];
+
+int fflush(FILE* f) {
+    static int (*g)(FILE*) = (int (*)(FILE*))dlsym(RTLD_DEFAULT, "fflush");
+    unsigned char* p = (unsigned char*)f;
+    const char* host = 0;
+    if (p == __sF + 0x098 || p == __sF + 0x100) host = "stdout";
+    else if (p == __sF + 0x130 || p == __sF + 0x200) host = "stderr";
+    else if (p == __sF + 0x000) host = "stdin";
+    if (host) {
+        FILE** real = (FILE**)dlsym(RTLD_DEFAULT, host);
+        if (real && *real) return g(*real);
+    }
+    return g(f);
+}
 
 int feof(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))dlsym(RTLD_DEFAULT, "feof"); return g(f); }
 
