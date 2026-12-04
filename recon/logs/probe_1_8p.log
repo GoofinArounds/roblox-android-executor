@@ -1,0 +1,110 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+=== 1_8p HEAD 04734cf5c41e7cc0afba1455ddeab1678487e0f3 LAUNCHER 2e20e1ea20d1d3b08be090eccb20428d52d812118449cae3d5f41c60c148f52e
+Catchpoint 1 (load)
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib64/libthread_db.so.1".
+
+Catchpoint 1
+  Inferior loaded recon/tmp/lib/x86_64/libroblox.unpacked.so
+    build/android_stubs/libandroid.so
+    build/android_stubs/liblog.so
+    build/android_stubs/libOpenMAXAL.so
+    build/android_stubs/libmediandk.so
+    build/android_stubs/libGLESv2.so
+    build/android_stubs/libEGL.so
+    build/android_stubs/libOpenSLES.so
+    build/android_stubs/libdl.so
+    build/android_stubs/libm.so
+    build/android_stubs/libc.so
+dl_open_worker_begin (a=0x7fffffffd120) at dl-open.c:733
+warning: 733	dl-open.c: No such file or directory
+=== 1_8p BASE = 0x7fffeeba8000
+=== 1_8p SOLIB stub_base=0x7fffeeb60000 glibc_base=0x7ffff79a0000
+[liblog] W JNIMain: Failed to find LoggingProtocol class, process timestamps will be inaccurate. Check proguard config.
+[liblog] W JNIMain: DeviceStaticParams is null.
+[liblog] E rbx.jni: cant find class com/roblox/engine/jni/video/MediaCodecInfoUtils
+=== 1_8p FFLUSH-ENTRY #1 rdi=0x7fffeeb79f58 bt0=0x7ffff17d39d8 tag=stub
+#0  0x00007fffeeb6d4f0 in fflush () from build/android_stubs/libc.so
+#1  0x00007ffff17d39d8 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff17cdf71 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff17cf114 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0bdb738 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+0x7fffeeb79f58 <__sF+152>:	""
+0x7fffeeb79f58 <__sF+152>:	0x0000000000000000	0x0000000000000000
+0x7fffeeb79f68 <__sF+168>:	0x0000000000000000	0x0000000000000000
+=== 1_8p FFLUSH-ENTRY #2 rdi=0x7fffeeb79f58 bt0=0x7ffff17d39d8 tag=glibc
+#0  0x00007ffff7a77480 in fflush () from /usr/lib64/libc.so.6
+#1  0x00007ffff17d39d8 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff17cdf71 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff17cf114 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0bdb738 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+0x7fffeeb79f58 <__sF+152>:	""
+0x7fffeeb79f58 <__sF+152>:	0x0000000000000000	0x0000000000000000
+0x7fffeeb79f68 <__sF+168>:	0x0000000000000000	0x0000000000000000
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7a77527 in fflush () from /usr/lib64/libc.so.6
+=== 1_8p AT-STOP ===
+=== 1_8p RIP = 0x7ffff7a77527 RIP-BASE = 0x8ecf527 RIP-GLIBC = 0xd7527
+=== 1_8p rdi=0x0 rsi=0x0 rax=0x7ffff7b9c0a0 rbx=0x7fffeeb79f58 r12=0x7fffffffd210 r13=0x3 r14=0x0 r15=0x7fffffffd208
+=== 1_8p stub_base=0x7fffeeb60000 glibc_base=0x7ffff79a0000
+=== 1_8p x/12i rip-24 ===
+   0x7ffff7a7750f <fflush+143>:	add    %cl,-0x75(%rax)
+   0x7ffff7a77512 <fflush+146>:	mov    $0x88,%edi
+   0x7ffff7a77517 <fflush+151>:	cmpb   $0x0,0x124b82(%rip)        # 0x7ffff7b9c0a0 <__libc_single_threaded_internal>
+   0x7ffff7a7751e <fflush+158>:	mov    %fs:0x10,%rdx
+=> 0x7ffff7a77527 <fflush+167>:	mov    0x8(%rdi),%rax
+   0x7ffff7a7752b <fflush+171>:	je     0x7ffff7a77532 <fflush+178>
+   0x7ffff7a7752d <fflush+173>:	test   %rax,%rax
+   0x7ffff7a77530 <fflush+176>:	je     0x7ffff7a775a8 <fflush+296>
+   0x7ffff7a77532 <fflush+178>:	cmp    %rax,%rdx
+   0x7ffff7a77535 <fflush+181>:	je     0x7ffff7a775c0 <fflush+320>
+   0x7ffff7a7753b <fflush+187>:	xor    %eax,%eax
+   0x7ffff7a7753d <fflush+189>:	mov    $0x1,%ecx
+=== 1_8p REGS ===
+rax            0x7ffff7b9c0a0      140737349533856
+rbx            0x7fffeeb79f58      140737198399320
+rcx            0x7fffffffd0e0      140737488343264
+rdx            0x7ffff799b780      140737347434368
+rsi            0x0                 0
+rdi            0x0                 0
+rbp            0x7fffffffd1f0      0x7fffffffd1f0
+rsp            0x7fffffffd1d0      0x7fffffffd1d0
+r8             0x0                 0
+r9             0x0                 0
+r10            0x7ffff7f9b0f0      140737353724144
+r11            0x0                 0
+r12            0x7fffffffd210      140737488343568
+r13            0x3                 3
+r14            0x0                 0
+r15            0x7fffffffd208      140737488343560
+rip            0x7ffff7a77527      0x7ffff7a77527 <fflush+167>
+eflags         0x10202             [ IF RF ]
+cs             0x33                51
+ss             0x2b                43
+ds             0x0                 0
+es             0x0                 0
+fs             0x0                 0
+gs             0x0                 0
+fs_base        0x7ffff799b780      140737347434368
+gs_base        0x0                 0
+=== 1_8p BT ===
+#0  0x00007ffff7a77527 in fflush () from /usr/lib64/libc.so.6
+#1  0x00007ffff17d39d8 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff17cdf71 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff17cf114 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0bdb738 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff55fbd92 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff55fbcca in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#7  0x00007ffff0b61f8f in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#8  0x00007ffff0b508ac in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#9  0x000000000040245a in main ()

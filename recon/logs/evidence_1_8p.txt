@@ -1,0 +1,181 @@
+=== 1_8p HEAD 04734cf5c41e7cc0afba1455ddeab1678487e0f3
+=== 1_8p sha256 launcher 2e20e1ea20d1d3b08be090eccb20428d52d812118449cae3d5f41c60c148f52e
+=== 1_8p sha256 libroblox ca6822c705888047e066bb9cfbb883cf316cc75a324680aff0cbd2b554771ab4
+=== 1_8p sha256 unpacked 8711043e42fcd1380d681fecd3719488f9164aaece18b82f78460dc8cdc07a9b
+=== 1_8p stub nm stdio ===
+0000000000019ec0 B __sF@@LIBC
+000000000000d4f0 T fflush@@LIBC
+0000000000019060 D stderr@@LIBC
+0000000000019070 D stdin@@LIBC
+0000000000019068 D stdout@@LIBC
+=== 1_8p stub readelf relocs stdio ===
+0000000000019060  0000014900000001 R_X86_64_64            0000000000019ec0 __sF@@LIBC + 200
+0000000000019068  0000014900000001 R_X86_64_64            0000000000019ec0 __sF@@LIBC + 100
+0000000000019070  0000014900000001 R_X86_64_64            0000000000019ec0 __sF@@LIBC + 0
+=== 1_8p stub fflush disasm (post-fix) ===
+Disassembly of section .text:
+
+000000000000d4f0 <fflush>:
+    d4f0:	53                   	push   %rbx
+    d4f1:	0f b6 05 80 c4 00 00 	movzbl 0xc480(%rip),%eax        # 19978 <_ZGVZ6fflushE1g>
+    d4f8:	48 89 fb             	mov    %rdi,%rbx
+    d4fb:	84 c0                	test   %al,%al
+    d4fd:	0f 84 85 00 00 00    	je     d588 <fflush+0x98>
+    d503:	48 8b 05 b6 ba 00 00 	mov    0xbab6(%rip),%rax        # 18fc0 <__sF@@LIBC-0xf00>
+    d50a:	48 8d 90 00 01 00 00 	lea    0x100(%rax),%rdx
+    d511:	48 39 d3             	cmp    %rdx,%rbx
+    d514:	74 62                	je     d578 <fflush+0x88>
+    d516:	48 8d 90 98 00 00 00 	lea    0x98(%rax),%rdx
+    d51d:	48 39 d3             	cmp    %rdx,%rbx
+    d520:	74 56                	je     d578 <fflush+0x88>
+    d522:	48 8d 90 00 02 00 00 	lea    0x200(%rax),%rdx
+    d529:	48 39 d3             	cmp    %rdx,%rbx
+    d52c:	74 22                	je     d550 <fflush+0x60>
+    d52e:	48 8d 90 30 01 00 00 	lea    0x130(%rax),%rdx
+    d535:	48 39 d3             	cmp    %rdx,%rbx
+    d538:	74 16                	je     d550 <fflush+0x60>
+    d53a:	48 8d 35 c4 78 ff ff 	lea    -0x873c(%rip),%rsi        # 4e05 <LIBC+0x4e05>
+    d541:	48 39 c3             	cmp    %rax,%rbx
+    d544:	74 11                	je     d557 <fflush+0x67>
+    d546:	48 89 df             	mov    %rbx,%rdi
+    d549:	5b                   	pop    %rbx
+    d54a:	ff 25 30 c4 00 00    	jmp    *0xc430(%rip)        # 19980 <_ZZ6fflushE1g>
+    d550:	48 8d 35 a0 78 ff ff 	lea    -0x8760(%rip),%rsi        # 4df7 <LIBC+0x4df7>
+    d557:	31 ff                	xor    %edi,%edi
+    d559:	e8 12 cb ff ff       	call   a070 <dlsym@plt>
+    d55e:	48 85 c0             	test   %rax,%rax
+    d561:	74 e3                	je     d546 <fflush+0x56>
+    d563:	48 8b 38             	mov    (%rax),%rdi
+    d566:	48 85 ff             	test   %rdi,%rdi
+    d569:	74 db                	je     d546 <fflush+0x56>
+    d56b:	5b                   	pop    %rbx
+    d56c:	ff 25 0e c4 00 00    	jmp    *0xc40e(%rip)        # 19980 <_ZZ6fflushE1g>
+    d572:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    d578:	48 8d 35 7f 78 ff ff 	lea    -0x8781(%rip),%rsi        # 4dfe <LIBC+0x4dfe>
+    d57f:	eb d6                	jmp    d557 <fflush+0x67>
+    d581:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    d588:	48 8d 3d e9 c3 00 00 	lea    0xc3e9(%rip),%rdi        # 19978 <_ZGVZ6fflushE1g>
+    d58f:	e8 fc ca ff ff       	call   a090 <__cxa_guard_acquire@plt>
+    d594:	85 c0                	test   %eax,%eax
+    d596:	0f 84 67 ff ff ff    	je     d503 <fflush+0x13>
+    d59c:	31 ff                	xor    %edi,%edi
+    d59e:	48 8d 35 66 78 ff ff 	lea    -0x879a(%rip),%rsi        # 4e0b <LIBC+0x4e0b>
+    d5a5:	e8 c6 ca ff ff       	call   a070 <dlsym@plt>
+    d5aa:	48 8d 3d c7 c3 00 00 	lea    0xc3c7(%rip),%rdi        # 19978 <_ZGVZ6fflushE1g>
+    d5b1:	48 89 05 c8 c3 00 00 	mov    %rax,0xc3c8(%rip)        # 19980 <_ZZ6fflushE1g>
+    d5b8:	e8 83 ca ff ff       	call   a040 <__cxa_guard_release@plt>
+    d5bd:	e9 41 ff ff ff       	jmp    d503 <fflush+0x13>
+    d5c2:	0f 1f 00             	nopl   (%rax)
+    d5c5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    d5cc:	00 00 00 00 
+
+000000000000d5d0 <feof>:
+    d5d0:	0f b6 05 91 c3 00 00 	movzbl 0xc391(%rip),%eax        # 19968 <_ZGVZ4feofE1g>
+    d5d7:	84 c0                	test   %al,%al
+    d5d9:	74 0d                	je     d5e8 <feof+0x18>
+    d5db:	ff 25 8f c3 00 00    	jmp    *0xc38f(%rip)        # 19970 <_ZZ4feofE1g>
+    d5e1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    d5e8:	48 83 ec 18          	sub    $0x18,%rsp
+    d5ec:	48 89 7c 24 08       	mov    %rdi,0x8(%rsp)
+    d5f1:	48 8d 3d 70 c3 00 00 	lea    0xc370(%rip),%rdi        # 19968 <_ZGVZ4feofE1g>
+    d5f8:	e8 93 ca ff ff       	call   a090 <__cxa_guard_acquire@plt>
+    d5fd:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+    d602:	85 c0                	test   %eax,%eax
+    d604:	75 12                	jne    d618 <feof+0x48>
+    d606:	48 89 d7             	mov    %rdx,%rdi
+    d609:	48 83 c4 18          	add    $0x18,%rsp
+    d60d:	ff 25 5d c3 00 00    	jmp    *0xc35d(%rip)        # 19970 <_ZZ4feofE1g>
+    d613:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    d618:	48 8d 35 f3 77 ff ff 	lea    -0x880d(%rip),%rsi        # 4e12 <LIBC+0x4e12>
+    d61f:	31                   	.byte 0x31
+=== 1_8p glibc nm fflush/fwrite ===
+=== 1_8p glibc symbols ===
+00000000000d7480 T _IO_fflush@@GLIBC_2.2.5
+00000000000d8590 T _IO_fwrite@@GLIBC_2.2.5
+00000000000d7480 W fflush@@GLIBC_2.2.5
+00000000000e36a0 W fflush_unlocked@@GLIBC_2.2.5
+00000000000d8590 W fwrite@@GLIBC_2.2.5
+00000000000e38f0 T fwrite_unlocked@@GLIBC_2.2.5
+=== 1_8p glibc fflush objdump 0xd7480..0xd7530 ===
+Disassembly of section .text:
+
+00000000000d7480 <_IO_fflush>:
+   d7480:	f3 0f 1e fa          	endbr64
+   d7484:	48 85 ff             	test   %rdi,%rdi
+   d7487:	0f 84 43 01 00 00    	je     d75d0 <_IO_fflush+0x150>
+   d748d:	55                   	push   %rbp
+   d748e:	48 89 e5             	mov    %rsp,%rbp
+   d7491:	41 56                	push   %r14
+   d7493:	53                   	push   %rbx
+   d7494:	48 89 fb             	mov    %rdi,%rbx
+   d7497:	48 83 ec 10          	sub    $0x10,%rsp
+   d749b:	f6 47 01 80          	testb  $0x80,0x1(%rdi)
+   d749f:	74 6f                	je     d7510 <_IO_fflush+0x90>
+   d74a1:	48 8b 83 d8 00 00 00 	mov    0xd8(%rbx),%rax
+   d74a8:	48 8d 0d 11 ba 11 00 	lea    0x11ba11(%rip),%rcx        # 1f2ec0 <__io_vtables>
+   d74af:	48 89 c2             	mov    %rax,%rdx
+   d74b2:	48 29 ca             	sub    %rcx,%rdx
+   d74b5:	48 81 fa 2f 09 00 00 	cmp    $0x92f,%rdx
+   d74bc:	0f 87 16 01 00 00    	ja     d75d8 <_IO_fflush+0x158>
+   d74c2:	48 89 df             	mov    %rbx,%rdi
+   d74c5:	ff 50 60             	call   *0x60(%rax)
+   d74c8:	f7 d8                	neg    %eax
+   d74ca:	19 d2                	sbb    %edx,%edx
+   d74cc:	f6 43 01 80          	testb  $0x80,0x1(%rbx)
+   d74d0:	75 2c                	jne    d74fe <_IO_fflush+0x7e>
+   d74d2:	48 8b 8b 88 00 00 00 	mov    0x88(%rbx),%rcx
+   d74d9:	80 3d c0 4b 12 00 00 	cmpb   $0x0,0x124bc0(%rip)        # 1fc0a0 <__libc_single_threaded>
+   d74e0:	8b 41 04             	mov    0x4(%rcx),%eax
+   d74e3:	74 7b                	je     d7560 <_IO_fflush+0xe0>
+   d74e5:	85 c0                	test   %eax,%eax
+   d74e7:	75 7b                	jne    d7564 <_IO_fflush+0xe4>
+   d74e9:	48 c7 41 08 00 00 00 	movq   $0x0,0x8(%rcx)
+   d74f0:	00 
+   d74f1:	48 8b 83 88 00 00 00 	mov    0x88(%rbx),%rax
+   d74f8:	c7 00 00 00 00 00    	movl   $0x0,(%rax)
+   d74fe:	48 83 c4 10          	add    $0x10,%rsp
+   d7502:	89 d0                	mov    %edx,%eax
+   d7504:	5b                   	pop    %rbx
+   d7505:	41 5e                	pop    %r14
+   d7507:	5d                   	pop    %rbp
+   d7508:	c3                   	ret
+   d7509:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   d7510:	48 8b bf 88 00 00 00 	mov    0x88(%rdi),%rdi
+   d7517:	80 3d 82 4b 12 00 00 	cmpb   $0x0,0x124b82(%rip)        # 1fc0a0 <__libc_single_threaded>
+   d751e:	64 48 8b 14 25 10 00 	mov    %fs:0x10,%rdx
+   d7525:	00 00 
+   d7527:	48 8b 47 08          	mov    0x8(%rdi),%rax
+   d752b:	74 05                	je     d7532 <_IO_fflush+0xb2>
+   d752d:	48 85 c0             	test   %rax,%rax
+=== 1_8p glibc fwrite objdump 0xd8590..0xd85e8 ===
+Disassembly of section .text:
+
+00000000000d8590 <_IO_fwrite>:
+   d8590:	f3 0f 1e fa          	endbr64
+   d8594:	55                   	push   %rbp
+   d8595:	48 89 e5             	mov    %rsp,%rbp
+   d8598:	41 57                	push   %r15
+   d859a:	41 56                	push   %r14
+   d859c:	41 54                	push   %r12
+   d859e:	53                   	push   %rbx
+   d859f:	48 89 cb             	mov    %rcx,%rbx
+   d85a2:	48 89 f1             	mov    %rsi,%rcx
+   d85a5:	48 0f af ca          	imul   %rdx,%rcx
+   d85a9:	48 83 ec 30          	sub    $0x30,%rsp
+   d85ad:	48 85 c9             	test   %rcx,%rcx
+   d85b0:	0f 84 e7 00 00 00    	je     d869d <_IO_fwrite+0x10d>
+   d85b6:	49 89 f0             	mov    %rsi,%r8
+   d85b9:	49 89 d1             	mov    %rdx,%r9
+   d85bc:	48 89 fe             	mov    %rdi,%rsi
+   d85bf:	f6 43 01 80          	testb  $0x80,0x1(%rbx)
+   d85c3:	75 4d                	jne    d8612 <_IO_fwrite+0x82>
+   d85c5:	48 8b bb 88 00 00 00 	mov    0x88(%rbx),%rdi
+   d85cc:	80 3d cd 3a 12 00 00 	cmpb   $0x0,0x123acd(%rip)        # 1fc0a0 <__libc_single_threaded>
+   d85d3:	64 48 8b 14 25 10 00 	mov    %fs:0x10,%rdx
+   d85da:	00 00 
+   d85dc:	48 8b 47 08          	mov    0x8(%rdi),%rax
+   d85e0:	74 09                	je     d85eb <_IO_fwrite+0x5b>
+   d85e2:	48 85 c0             	test   %rax,%rax
+   d85e5:	0f                   	.byte 0xf
+   d85e6:	84                   	.byte 0x84
+   d85e7:	b5                   	.byte 0xb5

@@ -1,0 +1,68 @@
+Starting container...                   	[32m [ OK ]
+[0mInstalling basic packages...            	[32m [ OK ]
+[0mSetting up devpts mounts...             	[32m [ OK ]
+[0mSetting up read-only mounts...          	[32m [ OK ]
+[0mSetting up read-write mounts...         	[32m [ OK ]
+[0mSetting up host's sockets integration...	[32m [ OK ]
+[0mIntegrating host's themes, icons, fonts...	[32m [ OK ]
+[0mSetting up distrobox profile...         	[32m [ OK ]
+[0mSetting up sudo...                      	[32m [ OK ]
+[0mSetting up user's group list...         	[32m [ OK ]
+[0m
+Container Setup Complete!
+[  2%] Building CXX object src/binder_shim/CMakeFiles/binder_shim.dir/binder_shim.cpp.o
+[  5%] Linking CXX static library libbinder_shim.a
+[  5%] Built target binder_shim
+[  7%] Building CXX object src/linker_shim/CMakeFiles/linker_shim.dir/linker_shim.cpp.o
+[ 10%] Linking CXX static library liblinker_shim.a
+[ 10%] Built target linker_shim
+[ 12%] Building CXX object src/jni_shim/CMakeFiles/jni_shim.dir/jni_shim.cpp.o
+[ 15%] Linking CXX static library libjni_shim.a
+[ 15%] Built target jni_shim
+[ 17%] Building CXX object src/CMakeFiles/rbx_launcher.dir/loader/main.cpp.o
+[ 20%] Linking CXX executable rbx_launcher
+[ 20%] Built target rbx_launcher
+[ 23%] Building CXX object src/android_stubs/CMakeFiles/stub_android.dir/android_stub.cpp.o
+[ 25%] Linking CXX shared library ../../android_stubs/libandroid.so
+[ 25%] Built target stub_android
+[ 28%] Building CXX object src/android_stubs/CMakeFiles/stub_log.dir/log_stub.cpp.o
+[ 30%] Linking CXX shared library ../../android_stubs/liblog.so
+[ 30%] Built target stub_log
+[ 33%] Building CXX object src/android_stubs/CMakeFiles/stub_openmaxal.dir/openmaxal_stub.cpp.o
+[ 35%] Linking CXX shared library ../../android_stubs/libOpenMAXAL.so
+[ 35%] Built target stub_openmaxal
+[ 38%] Building CXX object src/android_stubs/CMakeFiles/stub_medialndk.dir/medialndk_stub.cpp.o
+[ 41%] Linking CXX shared library ../../android_stubs/libmediandk.so
+[ 41%] Built target stub_medialndk
+[ 43%] Building CXX object src/android_stubs/CMakeFiles/stub_glesv2.dir/gles2_provider.cpp.o
+[ 46%] Linking CXX shared library ../../android_stubs/libGLESv2.so
+[ 46%] Built target stub_glesv2
+[ 48%] Building CXX object src/android_stubs/CMakeFiles/stub_egl.dir/egl_provider.cpp.o
+[ 51%] Linking CXX shared library ../../android_stubs/libEGL.so
+[ 51%] Built target stub_egl
+[ 53%] Building CXX object src/android_stubs/CMakeFiles/stub_opensles.dir/opensles_stub.cpp.o
+[ 56%] Linking CXX shared library ../../android_stubs/libOpenSLES.so
+[ 56%] Built target stub_opensles
+[ 58%] Building CXX object src/android_stubs/CMakeFiles/provider_libc.dir/libc_provider.cpp.o
+[ 61%] Building CXX object src/android_stubs/CMakeFiles/provider_libc.dir/libc_provider_extra.cpp.o
+[ 64%] Linking CXX shared library ../../android_stubs/libc.so
+[ 64%] Built target provider_libc
+[ 66%] Building CXX object src/android_stubs/CMakeFiles/provider_libm.dir/libm_provider.cpp.o
+[ 69%] Linking CXX shared library ../../android_stubs/libm.so
+[ 69%] Built target provider_libm
+[ 71%] Building CXX object src/android_stubs/CMakeFiles/provider_libdl.dir/libdl_provider.cpp.o
+[ 74%] Linking CXX shared library ../../android_stubs/libdl.so
+[ 74%] Built target provider_libdl
+[ 76%] Building CXX object src/android_stubs/CMakeFiles/stub_roblox.dir/roblox_stub.cpp.o
+[ 79%] Linking CXX shared library ../../android_stubs/libroblox.so
+[ 79%] Built target stub_roblox
+[ 82%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/markers.cpp.o
+[ 84%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/sigscan.cpp.o
+[ 87%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/signatures.cpp.o
+[ 89%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/version_pin.cpp.o
+[ 92%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/rbxoffsets_client.cpp.o
+[ 94%] Linking CXX static library librbx_offsets_core.a
+[ 94%] Built target rbx_offsets_core
+[ 97%] Building CXX object src/offsets/CMakeFiles/dump_offsets.dir/dump_offsets.cpp.o
+[100%] Linking CXX executable dump_offsets
+[100%] Built target dump_offsets
