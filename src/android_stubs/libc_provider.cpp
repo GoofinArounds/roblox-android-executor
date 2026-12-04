@@ -593,7 +593,7 @@ int pthread_condattr_init(void* a) { static int (*g)(void*) = (int (*)(void*))dl
 
 int pthread_condattr_setclock(void* a, int c) { static int (*g)(void*, int) = (int (*)(void*, int))dlsym(RTLD_DEFAULT, "pthread_condattr_setclock"); return g(a, c); }
 
-int pthread_getattr_np(int pid, void* a) { static int (*g)(int, void*) = (int (*)(int, void*))dlsym(RTLD_DEFAULT, "pthread_getattr_np"); return g(pid, a); }
+int pthread_getattr_np(unsigned long thid, void* a) { static int (*g)(unsigned long, void*) = (int (*)(unsigned long, void*))dlsym(RTLD_DEFAULT, "pthread_getattr_np"); return g(thid, a); }
 
 int pthread_getschedparam(int t, int policy, void* param) { static int (*g)(int, int, void*) = (int (*)(int, int, void*))dlsym(RTLD_DEFAULT, "pthread_getschedparam"); return g(t, policy, param); }
 
