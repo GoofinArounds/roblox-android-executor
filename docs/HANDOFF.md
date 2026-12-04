@@ -1,6 +1,6 @@
 # Roblox Android Executor — Project Handoff
 
-_Last updated: 2026-12-01. Written as a session handoff; treat `docs/ARCHITECTURE.md` in the repo as the design doc and this file as the operational state. This file now lives in-repo (previously `~/Documents/roblox-android-executor-handoff.md`)._
+_Last updated: 2026-12-04 (UTC). Written as a session handoff; treat `docs/ARCHITECTURE.md` in the repo as the design doc and this file as the operational state. This file now lives in-repo (previously `~/Documents/roblox-android-executor-handoff.md`)._
 
 ---
 
@@ -29,29 +29,41 @@ A from-scratch, Linux x86-64-native host for the **Android** build of Roblox:
 | 1.8b | Diagnose allocator abort (signal handler, log forwarding, getentropy) | **PASSED** 2026-12-01 — signal handler with `dladdr` backtrace installed; log forwarder emits `[liblog]`/`[libc-assert]`; `getentropy` forwarder added. New boundary: same abort (exit 134). See `docs/PHASE_1_8B_GATE.md`. |
 | 1.8c | Full disassembly + breakpoint sweep of allocator abort | **PASSED** 2026-12-01 — five objdump files produced; catch-load gdb script hit breakpoints at 1ae98ce and 1aebac5; initial classification Branch F (silent quota failure) **superseded by 1.8d**. See `docs/PHASE_1_8C_GATE.md`. |
 | 1.8d | Discriminate 0x80-allocation failure path (TLS fast-fail vs normal slab) | **PASSED** 2026-12-01 — gdb breakpoint sweep hit 1aeb8bb, 1aeb8e5, 1aeb909, 1aebac5, 1aeba26, 2c700d4, 2c700d9, 2c70190; fast-fail path (1aeba45) NEVER hit; normal path (1aeb909 → 1aebac5) taken for 0x80 alloc and returned NULL; 6a6892e can return the sentinel on NULL TLS, so fast-fail is not structurally impossible; however 1aeba45 never fired in this run. Classification: **A) NORMAL PATH CONFIRMED**. See `docs/PHASE_1_8D_GATE.md`. |
+| 1.8e | NULL-return site classification | **PASSED** 2026-12-01 — single-site `ret@1aebd33`; six constructor-time entries test the same return. See `docs/PHASE_1_8E_GATE.md`. |
+| 1.8f | `1aebdfa` NULL-reason disambiguation | **PASSED** — see `docs/PHASE_1_8F_GATE.md`. |
+| 1.8g | `1aebeac` NULL-reason disambiguation | **PASSED** — see `docs/PHASE_1_8G_GATE.md`. |
+| 1.8h | `1aec3a3` deep disambiguation | **PASSED**, rebaselined 2026-12-04 with full rerun log — `1aec7b7` jne is NOT taken (ZF=1); `1aecc61` target is `1aecd7d`. See `docs/PHASE_1_8H_GATE.md`. |
+| 1.8i | Deepest zero-return disambiguation | **PASSED**, rebaselined 2026-12-04 with full rerun log — `1aeb007` returns 0; `1aecd26/2b/2e` are non-executed on the `r13=0` tail-jump path. See `docs/PHASE_1_8I_GATE.md`. |
+| 1.8j | Classify the zero-return path in `1aeb007` | **PASSED** 2026-12-04 — **OTHER**: bionic `_SC_PAGESIZE=39` is forwarded untranslated to glibc, where 39 is `_SC_BC_STRING_MAX` and returns `1000`; the allocator computes alignment `0x3e8`, fails the power-of-two guard at `1aeb09d` → `1aeb2ea`, and returns 0 before any `1aeb37e` call. See `docs/PHASE_1_8J_GATE.md`. |
 | 2a | **Static** offset dumper (file-only, no runtime) | **PASSED** 2026-12-01 — 10/10 marker pairs with real file offsets; signatures recorded as null/UNVERIFIED (no published pattern for this build); cross-reference live (HTTP 200). See `docs/PHASE_2A_GATE.md`. |
-| 2b | Runtime resolver (signature work) | **BLOCKED, single reason now** — APS2 repack landed in 1.7, so loading is no longer the blocker; 0/4 signatures still unidentified |
+| 2b | Runtime resolver (signature work) | **BLOCKED** — 0/4 signatures (`luau_load`, `TaskScheduler`, `DataModel`, `lua_state_marker`) still unidentified for unpublished build `2.748.1527`; manual IDA/Ghidra work required |
 | 3 | Luau injection | NOT STARTED |
 | 4 | Overlay UI | NOT STARTED |
 
-**Where it stops right now:** Phase 1.8d is closed. The symbol-resolution wall is
+**Where it stops right now:** Phase 1.8j is closed. The symbol-resolution wall is
 down: all strong undefined symbols are resolvable. The derived
 `libroblox.unpacked.so` (built by `scripts/prepare_lib.sh`) carries standard
-`DT_RELA` and runs constructors — but the library's own allocator
-initialization calls `abort()` (exit 134) due to a **normal-path slab allocation
-failure (Branch A)** in libroblox's custom allocator: the 0x80-byte allocation
-goes through the normal slab path 1aeb8bb → 1aeb909 → 1aebac5 and fails inside
-1aebac5 (returning NULL for all observed size classes; the 0x80 caller is the
-first to abort on NULL). The fast-fail TLS path (1aeba45) was **never taken**
-in this run; 6a6892e can return the sentinel on NULL TLS, so Path B is not
-structurally impossible in general, but it did not occur here.
-This is an **allocator slab-availability wall**, not a relocation, symbol, or
-Android-environment wall.
+`DT_RELA` and runs constructors, but the library's allocator initialization
+still calls `abort()` (exit 134) because every constructor-time allocation
+returns NULL.
 
-Phase 1.8e (fix the specific slab branch in 1aebac5/1aebeac) and Phase 1.9 are
-**not started**. Phase 2b (runtime resolver for `luau_load` / `TaskScheduler` /
-`DataModel` / `lua_state_marker`) remains **not started** (0/4 signatures,
-unpublished build). Phase 3 (Luau injection) is **not started**.
+The NULL is now traced end-to-end. Inside `1aeb007`, the size helper
+`1aeb30a` returns `0x101d0`; the alignment global `[0x70b0960]` is `0x3e8`
+(1000), so `1aeb09d jne 1aeb2ea` is taken and the function returns 0 **before
+calling `1aeb37e`**. The only writer of `[0x70b0960]`/`[0x70b0968]` observed in
+the 1.8j run is the `sysconf` store at `1ae9d20`/`1ae9d27`: the library requests bionic
+`_SC_PAGESIZE` (`0x27`, 39), but the host libc shim forwards 39 to glibc,
+where 39 is `_SC_BC_STRING_MAX` and returns 1000 instead of the page size
+(4096). This is a **host-shim constant-translation bug**, not a relocation,
+symbol, or Android-environment wall. The shim source is
+`src/android_stubs/libc_provider.cpp:499`; it is intentionally **not modified**
+in Phase 1.8j (diagnostic-only gate).
+
+Phase 1.8k (fixing the `sysconf` translation) is **not started**, and Phase 1.9
+is **not started**. Phase 2b (runtime resolver for `luau_load` / `TaskScheduler`
+/ `DataModel` / `lua_state_marker`) remains **BLOCKED** on manual IDA/Ghidra
+signature work for unpublished build `2.748.1527` (0/4 signatures). Phase 3
+(Luau injection) is **not started**.
 
 ---
 
@@ -72,6 +84,13 @@ unpublished build). Phase 3 (Luau injection) is **not started**.
 │   ├── PHASE_1_8_GATE.md       # Phase 1.8 gate: data symbol enumeration + stubbing
 │   ├── PHASE_1_8B_GATE.md      # Phase 1.8b gate: abort diagnosis (signal handler, getentropy)
 │   ├── PHASE_1_8C_GATE.md      # Phase 1.8c gate: full allocator disassembly + breakpoint sweep
+│   ├── PHASE_1_8D_GATE.md      # Phase 1.8d gate: 0x80 allocation path discrimination
+│   ├── PHASE_1_8E_GATE.md      # Phase 1.8e gate: NULL-return site classification
+│   ├── PHASE_1_8F_GATE.md      # Phase 1.8f gate: 1aebdfa NULL-reason disambiguation
+│   ├── PHASE_1_8G_GATE.md      # Phase 1.8g gate: 1aebeac NULL-reason disambiguation
+│   ├── PHASE_1_8H_GATE.md      # Phase 1.8h gate: 1aec3a3 deep disambiguation
+│   ├── PHASE_1_8I_GATE.md      # Phase 1.8i gate: deepest zero-return disambiguation
+│   ├── PHASE_1_8J_GATE.md      # Phase 1.8j gate: 1aeb007 zero-return classification (sysconf mismatch)
 │   └── PHASE_2A_GATE.md        # Phase 2a gate report
 ├── versions/
 │   └── <sha256>.json           # offsets manifest keyed by libroblox.so content hash

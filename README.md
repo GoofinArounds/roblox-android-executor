@@ -19,8 +19,13 @@ UI.
 | Phase 1.8b | Allocator abort diagnosis (signal handler, getentropy) | ✅ PASSED |
 | Phase 1.8c | Full allocator disassembly + breakpoint sweep | ✅ PASSED |
 | Phase 1.8d | Discriminate 0x80-allocation failure path | ✅ PASSED |
+| Phase 1.8e | NULL-return site classification | ✅ PASSED (single-site) — see `docs/PHASE_1_8E_GATE.md` |
+| Phase 1.8f | `1aebdfa` NULL-reason disambiguation | ✅ PASSED — see `docs/PHASE_1_8F_GATE.md` |
+| Phase 1.8g | `1aebeac` NULL-reason disambiguation | ✅ PASSED — see `docs/PHASE_1_8G_GATE.md` |
+| Phase 1.8h | `1aec3a3` deep disambiguation | ✅ PASSED, rebaselined 2026-12-04 with full log — see `docs/PHASE_1_8H_GATE.md` |
+| Phase 1.8i | Deepest zero-return disambiguation | ✅ PASSED, rebaselined 2026-12-04 with full log — see `docs/PHASE_1_8I_GATE.md` |
+| Phase 1.8j | Classify the zero-return path in `1aeb007` | ✅ PASSED 2026-12-04 — **OTHER**: libc `sysconf` constant mismatch makes allocator alignment non-power-of-two; `1aeb007` exits at `1aeb2ea` before any `1aeb37e` call. See `docs/PHASE_1_8J_GATE.md`. |
 | Phase 2a | Static Offset Dumper | ✅ PASSED |
-| Phase 1.8e | Fix slab branch in 1aebac5/1aebeac | 🔄 IN PROGRESS |
 | Phase 2b | Runtime Resolver | ⏳ BLOCKED |
 | Phase 3 | Executor Core & sUNC Compliance | ⏳ NOT STARTED |
 | Phase 4 | Overlay UI | ⏳ NOT STARTED |

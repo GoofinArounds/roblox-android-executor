@@ -1,6 +1,8 @@
 # Phase 1.8c Gate Report — diagnose the allocator abort
 
-**Outcome: DIAGNOSTIC COMPLETE.** The abort cause is identified from disassembly evidence and confirmed breakpoint hits.
+> **RETRACTED CONCLUSION (2026-12-04).** The Branch F diagnosis below is **false**. Phase 1.8d falsified it (the failing allocation never entered the quota check), and Phase 1.8j identified the actual host-side cause: a `sysconf` constant mismatch in the libc shim (`_SC_PAGESIZE=39` forwarded as glibc `_SC_BC_STRING_MAX`, returning 1000), which makes the allocator alignment non-power-of-two. See `docs/PHASE_1_8D_GATE.md` and `docs/PHASE_1_8J_GATE.md`. The text below is retained as an audit trail only.
+
+**Historical outcome (retracted): DIAGNOSTIC COMPLETE.** The abort cause was believed to be identified from disassembly evidence and breakpoint hits.
 
 The abort is **not** caused by:
 - Missing Android environment (no getenv/openat/binder/property calls on the failing path)
@@ -98,7 +100,9 @@ Not hit for size=0x80 (small class 1). Entry[0x18] != 0x10008.
 
 ---
 
-## 4. Classification: **Branch F — SILENT QUOTA FAILURE (SUPERSEDED BY PHASE 1.8d)**
+## 4. Classification: **RETRACTED — Branch F (SILENT QUOTA FAILURE)**
+
+> **RETRACTED 2026-12-04.** Branch F is false and is retained only as an audit trail. Phase 1.8d falsified it, and Phase 1.8j identified the actual host-side cause as a `sysconf` constant mismatch in the libc shim. See `docs/PHASE_1_8D_GATE.md` and `docs/PHASE_1_8J_GATE.md`.
 
 **Note:** This classification was based on 1.8c disassembly analysis. The Phase 1.8d breakpoint sweep **falsified** this hypothesis. The failing 0x80 allocation **never entered 1aebd34** (quota check) — it went through 1aeb8bb → 1aeb909 → 1aebac5 and failed inside 1aebac5. See `docs/PHASE_1_8D_GATE.md` for the corrected diagnosis: **Branch A — Normal Path Confirmed** (silent NULL return from 1aebac5 for size class 0x80).
 

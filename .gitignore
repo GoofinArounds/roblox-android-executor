@@ -18,9 +18,15 @@ venv/
 *.pyc
 
 # Recon artifacts (generated, not source)
+# Evidence logs are tracked so gate claims can be audited after checkout.
+# Large generated binaries stay ignored.
 recon/output/
-recon/tmp/
-recon/logs/
+recon/tmp/*.so
+recon/tmp/*.apk
+recon/tmp/*.bin
+recon/tmp/**/*.so
+recon/tmp/**/*.apk
+recon/tmp/**/*.bin
 *.apk
 
 # IDE / Editor
@@ -38,6 +44,8 @@ Thumbs.db
 *.tmp
 *.temp
 *.log
+# Except durable gate evidence:
+!recon/logs/*.log
 
 # Build outputs
 *.so

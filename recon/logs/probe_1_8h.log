@@ -1,0 +1,449 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Catchpoint 1 (load)
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib64/libthread_db.so.1".
+
+Catchpoint 1
+  Inferior loaded recon/tmp/lib/x86_64/libroblox.unpacked.so
+    build/android_stubs/libandroid.so
+    build/android_stubs/liblog.so
+    build/android_stubs/libOpenMAXAL.so
+    build/android_stubs/libmediandk.so
+    build/android_stubs/libGLESv2.so
+    build/android_stubs/libEGL.so
+    build/android_stubs/libOpenSLES.so
+    build/android_stubs/libdl.so
+    build/android_stubs/libm.so
+    build/android_stubs/libc.so
+dl_open_worker_begin (a=0x7fffffffd110) at dl-open.c:733
+warning: 733	dl-open.c: No such file or directory
+=== 1_8h BASE = 0x7fffeeba8000
+Breakpoint 2 at 0x7ffff0693ac5
+Breakpoint 3 at 0x7ffff0693eac
+Breakpoint 4 at 0x7ffff0693f06
+Breakpoint 5 at 0x7ffff069424c
+Breakpoint 6 at 0x7ffff06942ad
+Breakpoint 7 at 0x7ffff06942b2
+Breakpoint 8 at 0x7ffff069431d
+Breakpoint 9 at 0x7ffff06943a3
+Breakpoint 10 at 0x7ffff0694440
+Breakpoint 11 at 0x7ffff0694445
+Breakpoint 12 at 0x7ffff069444b
+Breakpoint 13 at 0x7ffff06944d4
+Breakpoint 14 at 0x7ffff06944d9
+Breakpoint 15 at 0x7ffff06944df
+Breakpoint 16 at 0x7ffff0694747
+Breakpoint 17 at 0x7ffff06947af
+Breakpoint 18 at 0x7ffff06947b4
+Breakpoint 19 at 0x7ffff06947b7
+Breakpoint 20 at 0x7ffff06947c7
+Breakpoint 21 at 0x7ffff06947c9
+Breakpoint 22 at 0x7ffff06947ce
+Breakpoint 23 at 0x7ffff06947d2
+Breakpoint 24 at 0x7ffff0694c29
+Breakpoint 25 at 0x7ffff0694c5a
+Breakpoint 26 at 0x7ffff0694c61
+Breakpoint 27 at 0x7ffff0694c67
+Breakpoint 28 at 0x7ffff0694c6c
+Breakpoint 29 at 0x7ffff0693d33
+Breakpoint 30 at 0x7ffff0694330
+Breakpoint 31 at 0x7ffff069476b
+Breakpoint 32 at 0x7ffff06947f6
+Breakpoint 33 at 0x7ffff0693a26
+Breakpoint 34 at 0x7ffff1818190
+=== 1aebac5 entry: rsi=0x21 rdi=0x7ffff5c57580
+=== 1aebeac entry: rdi=0x7ffff5c57580 rsi=0x1 rdx=0x30 rcx=0x0
+=== 1aebf06 je 1aec24c: rax=0x0 r15=0x7ffff6c307c0
+=== 1aec24c global-check: rdi=0x37 rsi=0x6 r15=0x7ffff6c307c0
+  global@70b0908 = 0x7ffff5c58908: 0x00000000
+=== 1aec2ad call 1aec3a3: rdi=0x1 rsi=0x30 rdx=0x1 rcx=0x0
+=== 1aec3a3 entry: rdi=0x1 rsi=0x30 rdx=0x1 rcx=0x0
+=== 1aec440 call 1aec771: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7af call 1aeca65: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7b4 after 1aeca65: rax=0x0
+=== 1aec7b7 jne 1aec7db: eflags=0x246
+=== 1aec7c7 jne 1aec7d2 (rbx!=0): rbx=0x0
+=== 1aec7c9 call 1aea2cf: rbx=0x0 rdi=0x7ffff6c307c0 rsi=0x1
+=== 1aec7ce test al after 1aea2cf: al=0x1
+=== 1aec7d2 xor eax (zeroing site)
+=== ret@1aec7f6: rax=0x0 r14=0x0 (1aec771 ret)
+=== 1aec445 after 1aec771: rax=0x0
+=== 1aec44b je 1aec4a9: eflags=0x246
+=== 1aec4d4 call 1aecc29: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9d0
+=== 1aecc29 entry: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9d0
+=== 1aecc5a cmpl 0x70b0628: rbx=0x0
+=== 1aecc61 je init path
+=== 1aecc67 test rbx (early error): rbx=0x0
+=== 1aecc6c cmpq 0x70b0620
+=== 1aec4d9 after 1aecc29: rax=0x0
+=== 1aec4df je 1aec747: eflags=0x246
+=== 1aec747 xor r14d (zeroing site)
+=== ret@1aec76b: rax=0x0 (1aec3a3 ret)
+=== 1aec2b2 after 1aec3a3: rax=0x0
+=== 1aec31d xor eax (epilogue start)
+=== ret@1aec330: rax=0x0 (1aebeac ret)
+=== 1aebeac entry: rdi=0x7ffff5c57580 rsi=0x1 rdx=0x30 rcx=0x0
+=== 1aebf06 je 1aec24c: rax=0x0 r15=0x7ffff6c307c0
+=== 1aec24c global-check: rdi=0x37 rsi=0x6 r15=0x7ffff6c307c0
+  global@70b0908 = 0x7ffff5c58908: 0x00000000
+=== 1aec2ad call 1aec3a3: rdi=0x1 rsi=0x30 rdx=0x1 rcx=0x0
+=== 1aec3a3 entry: rdi=0x1 rsi=0x30 rdx=0x1 rcx=0x0
+=== 1aec440 call 1aec771: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7af call 1aeca65: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7b4 after 1aeca65: rax=0x0
+=== 1aec7b7 jne 1aec7db: eflags=0x246
+=== 1aec7c7 jne 1aec7d2 (rbx!=0): rbx=0x0
+=== 1aec7c9 call 1aea2cf: rbx=0x0 rdi=0x7ffff6c307c0 rsi=0x1
+=== 1aec7ce test al after 1aea2cf: al=0x1
+=== 1aec7d2 xor eax (zeroing site)
+=== ret@1aec7f6: rax=0x0 r14=0x0 (1aec771 ret)
+=== 1aec445 after 1aec771: rax=0x0
+=== 1aec44b je 1aec4a9: eflags=0x246
+=== 1aec4d4 call 1aecc29: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9d0
+=== 1aecc29 entry: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9d0
+=== 1aecc5a cmpl 0x70b0628: rbx=0x0
+=== 1aecc61 je init path
+=== 1aecc67 test rbx (early error): rbx=0x0
+=== 1aecc6c cmpq 0x70b0620
+=== 1aec4d9 after 1aecc29: rax=0x0
+=== 1aec4df je 1aec747: eflags=0x246
+=== 1aec747 xor r14d (zeroing site)
+=== ret@1aec76b: rax=0x0 (1aec3a3 ret)
+=== 1aec2b2 after 1aec3a3: rax=0x0
+=== 1aec31d xor eax (epilogue start)
+=== ret@1aec330: rax=0x0 (1aebeac ret)
+=== ret@1aebd33: rax=0x0 rdi=0x101d0 rsi=0x6
+=== 1aebac5 entry: rsi=0x21 rdi=0x7ffff5c57580
+=== 1aebeac entry: rdi=0x7ffff5c57580 rsi=0x1 rdx=0x30 rcx=0x0
+=== 1aebf06 je 1aec24c: rax=0x0 r15=0x7ffff6c307c0
+=== 1aec24c global-check: rdi=0x37 rsi=0x6 r15=0x7ffff6c307c0
+  global@70b0908 = 0x7ffff5c58908: 0x00000000
+=== 1aec2ad call 1aec3a3: rdi=0x1 rsi=0x30 rdx=0x1 rcx=0x0
+=== 1aec3a3 entry: rdi=0x1 rsi=0x30 rdx=0x1 rcx=0x0
+=== 1aec440 call 1aec771: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7af call 1aeca65: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7b4 after 1aeca65: rax=0x0
+=== 1aec7b7 jne 1aec7db: eflags=0x246
+=== 1aec7c7 jne 1aec7d2 (rbx!=0): rbx=0x0
+=== 1aec7c9 call 1aea2cf: rbx=0x0 rdi=0x7ffff6c307c0 rsi=0x1
+=== 1aec7ce test al after 1aea2cf: al=0x1
+=== 1aec7d2 xor eax (zeroing site)
+=== ret@1aec7f6: rax=0x0 r14=0x0 (1aec771 ret)
+=== 1aec445 after 1aec771: rax=0x0
+=== 1aec44b je 1aec4a9: eflags=0x246
+=== 1aec4d4 call 1aecc29: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9d0
+=== 1aecc29 entry: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9d0
+=== 1aecc5a cmpl 0x70b0628: rbx=0x0
+=== 1aecc61 je init path
+=== 1aecc67 test rbx (early error): rbx=0x0
+=== 1aecc6c cmpq 0x70b0620
+=== 1aec4d9 after 1aecc29: rax=0x0
+=== 1aec4df je 1aec747: eflags=0x246
+=== 1aec747 xor r14d (zeroing site)
+=== ret@1aec76b: rax=0x0 (1aec3a3 ret)
+=== 1aec2b2 after 1aec3a3: rax=0x0
+=== 1aec31d xor eax (epilogue start)
+=== ret@1aec330: rax=0x0 (1aebeac ret)
+=== 1aebeac entry: rdi=0x7ffff5c57580 rsi=0x1 rdx=0x30 rcx=0x0
+=== 1aebf06 je 1aec24c: rax=0x0 r15=0x7ffff6c307c0
+=== 1aec24c global-check: rdi=0x37 rsi=0x6 r15=0x7ffff6c307c0
+  global@70b0908 = 0x7ffff5c58908: 0x00000000
+=== 1aec2ad call 1aec3a3: rdi=0x1 rsi=0x30 rdx=0x1 rcx=0x0
+=== 1aec3a3 entry: rdi=0x1 rsi=0x30 rdx=0x1 rcx=0x0
+=== 1aec440 call 1aec771: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7af call 1aeca65: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7b4 after 1aeca65: rax=0x0
+=== 1aec7b7 jne 1aec7db: eflags=0x246
+=== 1aec7c7 jne 1aec7d2 (rbx!=0): rbx=0x0
+=== 1aec7c9 call 1aea2cf: rbx=0x0 rdi=0x7ffff6c307c0 rsi=0x1
+=== 1aec7ce test al after 1aea2cf: al=0x1
+=== 1aec7d2 xor eax (zeroing site)
+=== ret@1aec7f6: rax=0x0 r14=0x0 (1aec771 ret)
+=== 1aec445 after 1aec771: rax=0x0
+=== 1aec44b je 1aec4a9: eflags=0x246
+=== 1aec4d4 call 1aecc29: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9d0
+=== 1aecc29 entry: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9d0
+=== 1aecc5a cmpl 0x70b0628: rbx=0x0
+=== 1aecc61 je init path
+=== 1aecc67 test rbx (early error): rbx=0x0
+=== 1aecc6c cmpq 0x70b0620
+=== 1aec4d9 after 1aecc29: rax=0x0
+=== 1aec4df je 1aec747: eflags=0x246
+=== 1aec747 xor r14d (zeroing site)
+=== ret@1aec76b: rax=0x0 (1aec3a3 ret)
+=== 1aec2b2 after 1aec3a3: rax=0x0
+=== 1aec31d xor eax (epilogue start)
+=== ret@1aec330: rax=0x0 (1aebeac ret)
+=== ret@1aebd33: rax=0x0 rdi=0x101d0 rsi=0x6
+=== 1aeba26 failure log: rsi=0x6
+=== 1aebac5 entry: rsi=0x9f rdi=0x7ffff5c57580
+=== 1aebeac entry: rdi=0x7ffff5c57580 rsi=0x1 rdx=0xa0 rcx=0x0
+=== 1aebf06 je 1aec24c: rax=0x0 r15=0x7ffff6c307c0
+=== 1aec24c global-check: rdi=0xa7 rsi=0xd r15=0x7ffff6c307c0
+  global@70b0908 = 0x7ffff5c58908: 0x00000000
+=== 1aec2ad call 1aec3a3: rdi=0x1 rsi=0xa0 rdx=0x1 rcx=0x0
+=== 1aec3a3 entry: rdi=0x1 rsi=0xa0 rdx=0x1 rcx=0x0
+=== 1aec440 call 1aec771: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7af call 1aeca65: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7b4 after 1aeca65: rax=0x0
+=== 1aec7b7 jne 1aec7db: eflags=0x246
+=== 1aec7c7 jne 1aec7d2 (rbx!=0): rbx=0x0
+=== 1aec7c9 call 1aea2cf: rbx=0x0 rdi=0x7ffff6c307c0 rsi=0x1
+=== 1aec7ce test al after 1aea2cf: al=0x1
+=== 1aec7d2 xor eax (zeroing site)
+=== ret@1aec7f6: rax=0x0 r14=0x0 (1aec771 ret)
+=== 1aec445 after 1aec771: rax=0x0
+=== 1aec44b je 1aec4a9: eflags=0x246
+=== 1aec4d4 call 1aecc29: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9e0
+=== 1aecc29 entry: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9e0
+=== 1aecc5a cmpl 0x70b0628: rbx=0x0
+=== 1aecc61 je init path
+=== 1aecc67 test rbx (early error): rbx=0x0
+=== 1aecc6c cmpq 0x70b0620
+=== 1aec4d9 after 1aecc29: rax=0x0
+=== 1aec4df je 1aec747: eflags=0x246
+=== 1aec747 xor r14d (zeroing site)
+=== ret@1aec76b: rax=0x0 (1aec3a3 ret)
+=== 1aec2b2 after 1aec3a3: rax=0x0
+=== 1aec31d xor eax (epilogue start)
+=== ret@1aec330: rax=0x0 (1aebeac ret)
+=== 1aebeac entry: rdi=0x7ffff5c57580 rsi=0x1 rdx=0xa0 rcx=0x0
+=== 1aebf06 je 1aec24c: rax=0x0 r15=0x7ffff6c307c0
+=== 1aec24c global-check: rdi=0xa7 rsi=0xd r15=0x7ffff6c307c0
+  global@70b0908 = 0x7ffff5c58908: 0x00000000
+=== 1aec2ad call 1aec3a3: rdi=0x1 rsi=0xa0 rdx=0x1 rcx=0x0
+=== 1aec3a3 entry: rdi=0x1 rsi=0xa0 rdx=0x1 rcx=0x0
+=== 1aec440 call 1aec771: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7af call 1aeca65: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7b4 after 1aeca65: rax=0x0
+=== 1aec7b7 jne 1aec7db: eflags=0x246
+=== 1aec7c7 jne 1aec7d2 (rbx!=0): rbx=0x0
+=== 1aec7c9 call 1aea2cf: rbx=0x0 rdi=0x7ffff6c307c0 rsi=0x1
+=== 1aec7ce test al after 1aea2cf: al=0x1
+=== 1aec7d2 xor eax (zeroing site)
+=== ret@1aec7f6: rax=0x0 r14=0x0 (1aec771 ret)
+=== 1aec445 after 1aec771: rax=0x0
+=== 1aec44b je 1aec4a9: eflags=0x246
+=== 1aec4d4 call 1aecc29: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9e0
+=== 1aecc29 entry: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9e0
+=== 1aecc5a cmpl 0x70b0628: rbx=0x0
+=== 1aecc61 je init path
+=== 1aecc67 test rbx (early error): rbx=0x0
+=== 1aecc6c cmpq 0x70b0620
+=== 1aec4d9 after 1aecc29: rax=0x0
+=== 1aec4df je 1aec747: eflags=0x246
+=== 1aec747 xor r14d (zeroing site)
+=== ret@1aec76b: rax=0x0 (1aec3a3 ret)
+=== 1aec2b2 after 1aec3a3: rax=0x0
+=== 1aec31d xor eax (epilogue start)
+=== ret@1aec330: rax=0x0 (1aebeac ret)
+=== ret@1aebd33: rax=0x0 rdi=0x101d0 rsi=0x6
+=== 1aebac5 entry: rsi=0x9f rdi=0x7ffff5c57580
+=== 1aebeac entry: rdi=0x7ffff5c57580 rsi=0x1 rdx=0xa0 rcx=0x0
+=== 1aebf06 je 1aec24c: rax=0x0 r15=0x7ffff6c307c0
+=== 1aec24c global-check: rdi=0xa7 rsi=0xd r15=0x7ffff6c307c0
+  global@70b0908 = 0x7ffff5c58908: 0x00000000
+=== 1aec2ad call 1aec3a3: rdi=0x1 rsi=0xa0 rdx=0x1 rcx=0x0
+=== 1aec3a3 entry: rdi=0x1 rsi=0xa0 rdx=0x1 rcx=0x0
+=== 1aec440 call 1aec771: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7af call 1aeca65: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7b4 after 1aeca65: rax=0x0
+=== 1aec7b7 jne 1aec7db: eflags=0x246
+=== 1aec7c7 jne 1aec7d2 (rbx!=0): rbx=0x0
+=== 1aec7c9 call 1aea2cf: rbx=0x0 rdi=0x7ffff6c307c0 rsi=0x1
+=== 1aec7ce test al after 1aea2cf: al=0x1
+=== 1aec7d2 xor eax (zeroing site)
+=== ret@1aec7f6: rax=0x0 r14=0x0 (1aec771 ret)
+=== 1aec445 after 1aec771: rax=0x0
+=== 1aec44b je 1aec4a9: eflags=0x246
+=== 1aec4d4 call 1aecc29: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9e0
+=== 1aecc29 entry: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9e0
+=== 1aecc5a cmpl 0x70b0628: rbx=0x0
+=== 1aecc61 je init path
+=== 1aecc67 test rbx (early error): rbx=0x0
+=== 1aecc6c cmpq 0x70b0620
+=== 1aec4d9 after 1aecc29: rax=0x0
+=== 1aec4df je 1aec747: eflags=0x246
+=== 1aec747 xor r14d (zeroing site)
+=== ret@1aec76b: rax=0x0 (1aec3a3 ret)
+=== 1aec2b2 after 1aec3a3: rax=0x0
+=== 1aec31d xor eax (epilogue start)
+=== ret@1aec330: rax=0x0 (1aebeac ret)
+=== 1aebeac entry: rdi=0x7ffff5c57580 rsi=0x1 rdx=0xa0 rcx=0x0
+=== 1aebf06 je 1aec24c: rax=0x0 r15=0x7ffff6c307c0
+=== 1aec24c global-check: rdi=0xa7 rsi=0xd r15=0x7ffff6c307c0
+  global@70b0908 = 0x7ffff5c58908: 0x00000000
+=== 1aec2ad call 1aec3a3: rdi=0x1 rsi=0xa0 rdx=0x1 rcx=0x0
+=== 1aec3a3 entry: rdi=0x1 rsi=0xa0 rdx=0x1 rcx=0x0
+=== 1aec440 call 1aec771: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7af call 1aeca65: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7b4 after 1aeca65: rax=0x0
+=== 1aec7b7 jne 1aec7db: eflags=0x246
+=== 1aec7c7 jne 1aec7d2 (rbx!=0): rbx=0x0
+=== 1aec7c9 call 1aea2cf: rbx=0x0 rdi=0x7ffff6c307c0 rsi=0x1
+=== 1aec7ce test al after 1aea2cf: al=0x1
+=== 1aec7d2 xor eax (zeroing site)
+=== ret@1aec7f6: rax=0x0 r14=0x0 (1aec771 ret)
+=== 1aec445 after 1aec771: rax=0x0
+=== 1aec44b je 1aec4a9: eflags=0x246
+=== 1aec4d4 call 1aecc29: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9e0
+=== 1aecc29 entry: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9e0
+=== 1aecc5a cmpl 0x70b0628: rbx=0x0
+=== 1aecc61 je init path
+=== 1aecc67 test rbx (early error): rbx=0x0
+=== 1aecc6c cmpq 0x70b0620
+=== 1aec4d9 after 1aecc29: rax=0x0
+=== 1aec4df je 1aec747: eflags=0x246
+=== 1aec747 xor r14d (zeroing site)
+=== ret@1aec76b: rax=0x0 (1aec3a3 ret)
+=== 1aec2b2 after 1aec3a3: rax=0x0
+=== 1aec31d xor eax (epilogue start)
+=== ret@1aec330: rax=0x0 (1aebeac ret)
+=== ret@1aebd33: rax=0x0 rdi=0x101d0 rsi=0x6
+=== 1aeba26 failure log: rsi=0x6
+=== 1aebac5 entry: rsi=0x80 rdi=0x7ffff5c57580
+=== 1aebeac entry: rdi=0x7ffff5c57580 rsi=0x1 rdx=0x80 rcx=0x0
+=== 1aebf06 je 1aec24c: rax=0x0 r15=0x7ffff6c307c0
+=== 1aec24c global-check: rdi=0x87 rsi=0xc r15=0x7ffff6c307c0
+  global@70b0908 = 0x7ffff5c58908: 0x00000000
+=== 1aec2ad call 1aec3a3: rdi=0x1 rsi=0x80 rdx=0x1 rcx=0x0
+=== 1aec3a3 entry: rdi=0x1 rsi=0x80 rdx=0x1 rcx=0x0
+=== 1aec440 call 1aec771: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7af call 1aeca65: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7b4 after 1aeca65: rax=0x0
+=== 1aec7b7 jne 1aec7db: eflags=0x246
+=== 1aec7c7 jne 1aec7d2 (rbx!=0): rbx=0x0
+=== 1aec7c9 call 1aea2cf: rbx=0x0 rdi=0x7ffff6c307c0 rsi=0x1
+=== 1aec7ce test al after 1aea2cf: al=0x1
+=== 1aec7d2 xor eax (zeroing site)
+=== ret@1aec7f6: rax=0x0 r14=0x0 (1aec771 ret)
+=== 1aec445 after 1aec771: rax=0x0
+=== 1aec44b je 1aec4a9: eflags=0x246
+=== 1aec4d4 call 1aecc29: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9f0
+=== 1aecc29 entry: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9f0
+=== 1aecc5a cmpl 0x70b0628: rbx=0x0
+=== 1aecc61 je init path
+=== 1aecc67 test rbx (early error): rbx=0x0
+=== 1aecc6c cmpq 0x70b0620
+=== 1aec4d9 after 1aecc29: rax=0x0
+=== 1aec4df je 1aec747: eflags=0x246
+=== 1aec747 xor r14d (zeroing site)
+=== ret@1aec76b: rax=0x0 (1aec3a3 ret)
+=== 1aec2b2 after 1aec3a3: rax=0x0
+=== 1aec31d xor eax (epilogue start)
+=== ret@1aec330: rax=0x0 (1aebeac ret)
+=== 1aebeac entry: rdi=0x7ffff5c57580 rsi=0x1 rdx=0x80 rcx=0x0
+=== 1aebf06 je 1aec24c: rax=0x0 r15=0x7ffff6c307c0
+=== 1aec24c global-check: rdi=0x87 rsi=0xc r15=0x7ffff6c307c0
+  global@70b0908 = 0x7ffff5c58908: 0x00000000
+=== 1aec2ad call 1aec3a3: rdi=0x1 rsi=0x80 rdx=0x1 rcx=0x0
+=== 1aec3a3 entry: rdi=0x1 rsi=0x80 rdx=0x1 rcx=0x0
+=== 1aec440 call 1aec771: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7af call 1aeca65: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7b4 after 1aeca65: rax=0x0
+=== 1aec7b7 jne 1aec7db: eflags=0x246
+=== 1aec7c7 jne 1aec7d2 (rbx!=0): rbx=0x0
+=== 1aec7c9 call 1aea2cf: rbx=0x0 rdi=0x7ffff6c307c0 rsi=0x1
+=== 1aec7ce test al after 1aea2cf: al=0x1
+=== 1aec7d2 xor eax (zeroing site)
+=== ret@1aec7f6: rax=0x0 r14=0x0 (1aec771 ret)
+=== 1aec445 after 1aec771: rax=0x0
+=== 1aec44b je 1aec4a9: eflags=0x246
+=== 1aec4d4 call 1aecc29: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9f0
+=== 1aecc29 entry: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9f0
+=== 1aecc5a cmpl 0x70b0628: rbx=0x0
+=== 1aecc61 je init path
+=== 1aecc67 test rbx (early error): rbx=0x0
+=== 1aecc6c cmpq 0x70b0620
+=== 1aec4d9 after 1aecc29: rax=0x0
+=== 1aec4df je 1aec747: eflags=0x246
+=== 1aec747 xor r14d (zeroing site)
+=== ret@1aec76b: rax=0x0 (1aec3a3 ret)
+=== 1aec2b2 after 1aec3a3: rax=0x0
+=== 1aec31d xor eax (epilogue start)
+=== ret@1aec330: rax=0x0 (1aebeac ret)
+=== ret@1aebd33: rax=0x0 rdi=0x101d0 rsi=0x6
+=== 1aebac5 entry: rsi=0x80 rdi=0x7ffff5c57580
+=== 1aebeac entry: rdi=0x7ffff5c57580 rsi=0x1 rdx=0x80 rcx=0x0
+=== 1aebf06 je 1aec24c: rax=0x0 r15=0x7ffff6c307c0
+=== 1aec24c global-check: rdi=0x87 rsi=0xc r15=0x7ffff6c307c0
+  global@70b0908 = 0x7ffff5c58908: 0x00000000
+=== 1aec2ad call 1aec3a3: rdi=0x1 rsi=0x80 rdx=0x1 rcx=0x0
+=== 1aec3a3 entry: rdi=0x1 rsi=0x80 rdx=0x1 rcx=0x0
+=== 1aec440 call 1aec771: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7af call 1aeca65: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7b4 after 1aeca65: rax=0x0
+=== 1aec7b7 jne 1aec7db: eflags=0x246
+=== 1aec7c7 jne 1aec7d2 (rbx!=0): rbx=0x0
+=== 1aec7c9 call 1aea2cf: rbx=0x0 rdi=0x7ffff6c307c0 rsi=0x1
+=== 1aec7ce test al after 1aea2cf: al=0x1
+=== 1aec7d2 xor eax (zeroing site)
+=== ret@1aec7f6: rax=0x0 r14=0x0 (1aec771 ret)
+=== 1aec445 after 1aec771: rax=0x0
+=== 1aec44b je 1aec4a9: eflags=0x246
+=== 1aec4d4 call 1aecc29: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9f0
+=== 1aecc29 entry: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9f0
+=== 1aecc5a cmpl 0x70b0628: rbx=0x0
+=== 1aecc61 je init path
+=== 1aecc67 test rbx (early error): rbx=0x0
+=== 1aecc6c cmpq 0x70b0620
+=== 1aec4d9 after 1aecc29: rax=0x0
+=== 1aec4df je 1aec747: eflags=0x246
+=== 1aec747 xor r14d (zeroing site)
+=== ret@1aec76b: rax=0x0 (1aec3a3 ret)
+=== 1aec2b2 after 1aec3a3: rax=0x0
+=== 1aec31d xor eax (epilogue start)
+=== ret@1aec330: rax=0x0 (1aebeac ret)
+=== 1aebeac entry: rdi=0x7ffff5c57580 rsi=0x1 rdx=0x80 rcx=0x0
+=== 1aebf06 je 1aec24c: rax=0x0 r15=0x7ffff6c307c0
+=== 1aec24c global-check: rdi=0x87 rsi=0xc r15=0x7ffff6c307c0
+  global@70b0908 = 0x7ffff5c58908: 0x00000000
+=== 1aec2ad call 1aec3a3: rdi=0x1 rsi=0x80 rdx=0x1 rcx=0x0
+=== 1aec3a3 entry: rdi=0x1 rsi=0x80 rdx=0x1 rcx=0x0
+=== 1aec440 call 1aec771: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7af call 1aeca65: rdi=0x7ffff6c307c0 rsi=0x1 rdx=0x1 rcx=0x0
+=== 1aec7b4 after 1aeca65: rax=0x0
+=== 1aec7b7 jne 1aec7db: eflags=0x246
+=== 1aec7c7 jne 1aec7d2 (rbx!=0): rbx=0x0
+=== 1aec7c9 call 1aea2cf: rbx=0x0 rdi=0x7ffff6c307c0 rsi=0x1
+=== 1aec7ce test al after 1aea2cf: al=0x1
+=== 1aec7d2 xor eax (zeroing site)
+=== ret@1aec7f6: rax=0x0 r14=0x0 (1aec771 ret)
+=== 1aec445 after 1aec771: rax=0x0
+=== 1aec44b je 1aec4a9: eflags=0x246
+=== 1aec4d4 call 1aecc29: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9f0
+=== 1aecc29 entry: rdi=0x10000 rsi=0x10000 rdx=0x0 rcx=0x1 r8=0x0 r9=0x7fffffffc9f0
+=== 1aecc5a cmpl 0x70b0628: rbx=0x0
+=== 1aecc61 je init path
+=== 1aecc67 test rbx (early error): rbx=0x0
+=== 1aecc6c cmpq 0x70b0620
+=== 1aec4d9 after 1aecc29: rax=0x0
+=== 1aec4df je 1aec747: eflags=0x246
+=== 1aec747 xor r14d (zeroing site)
+=== ret@1aec76b: rax=0x0 (1aec3a3 ret)
+=== 1aec2b2 after 1aec3a3: rax=0x0
+=== 1aec31d xor eax (epilogue start)
+=== ret@1aec330: rax=0x0 (1aebeac ret)
+=== ret@1aebd33: rax=0x0 rdi=0x101d0 rsi=0x6
+=== 1aeba26 failure log: rsi=0x6
+=== 2c70190 ABORT
+#0  0x00007ffff1818190 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff17fcca0 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff1816c58 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff069152c in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff06914b4 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff069134e in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff1b3166f in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#7  0x00007ffff069130c in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+
+Program received signal SIGABRT, Aborted.
+0x00007ffff7a8fcec in __pthread_kill_implementation () from /usr/lib64/libc.so.6

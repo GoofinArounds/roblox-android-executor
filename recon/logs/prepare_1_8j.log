@@ -1,0 +1,39 @@
+=== 1. verify the packed stream (original, untouched) ===
+file       : /var/home/xvolfic/roblox-android-executor/recon/tmp/lib/x86_64/libroblox.so
+sha256     : ca6822c705888047e066bb9cfbb883cf316cc75a324680aff0cbd2b554771ab4
+stream     : RELA tag 0x60000011 at 0x17820 (2136954 bytes)
+relocations: 584638 (declared 584638, consumed 2136954, trailing 0)
+  R_X86_64_64        22
+  R_X86_64_GLOB_DAT  65
+  R_X86_64_RELATIVE  584551
+  R_X86_64_JUMP_SLOT 559
+histogram  : matches expected
+
+=== 2. repack oracle: pack(unpack(x)) must equal the original APK stream ===
+OK: repacked 584638 relocations into 2136954 bytes, byte-identical to the APS2 stream in /var/home/xvolfic/roblox-android-executor/recon/tmp/lib/x86_64/libroblox.so
+
+=== 3. write derived image ===
+source : /var/home/xvolfic/roblox-android-executor/recon/tmp/lib/x86_64/libroblox.so
+derived: /var/home/xvolfic/roblox-android-executor/recon/tmp/lib/x86_64/libroblox.unpacked.so
+rela   : 584638 entries, 14031312 bytes at file offset 0x70cc480 (vaddr 0x8090480)
+segment: PT_LOAD RW off 0x70cc000 va 0x8090000 size 0xd61e50 align 0x1000
+phdrs  : 9 -> 10 (table relocated)
+dynamic: 37 entries at 0x70cc230 (relocated)
+derived sha256: 8711043e42fcd1380d681fecd3719488f9164aaece18b82f78460dc8cdc07a9b
+
+=== 4. dynamic tags in the derived image ===
+ 0x0000000000000007 (RELA)               0x8090480
+ 0x0000000000000008 (RELASZ)             14031312 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+
+=== 5. readelf relocation histogram (must match the APS2 decode) ===
+ 584551 R_X86_64_RELATIVE
+    559 R_X86_64_JUMP_SLOT
+     65 R_X86_64_GLOB_DAT
+     22 R_X86_64_64
+
+=== 6. standard RELA present (Android tags intentionally retained) ===
+note: DT_ANDROID_RELA is intentionally still present (glibc ignores it)
+
+PHASE 1.7 PREPARE: PASS
+derived library: /var/home/xvolfic/roblox-android-executor/recon/tmp/lib/x86_64/libroblox.unpacked.so

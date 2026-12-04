@@ -1,0 +1,47 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Catchpoint 1 (load)
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib64/libthread_db.so.1".
+
+Catchpoint 1
+  Inferior loaded recon/tmp/lib/x86_64/libroblox.unpacked.so
+    build/android_stubs/libandroid.so
+    build/android_stubs/liblog.so
+    build/android_stubs/libOpenMAXAL.so
+    build/android_stubs/libmediandk.so
+    build/android_stubs/libGLESv2.so
+    build/android_stubs/libEGL.so
+    build/android_stubs/libOpenSLES.so
+    build/android_stubs/libdl.so
+    build/android_stubs/libm.so
+    build/android_stubs/libc.so
+dl_open_worker_begin (a=0x7fffffffd110) at dl-open.c:733
+warning: 733	dl-open.c: No such file or directory
+=== 1_8j BASE = 0x7fffeeba8000
+=== 1_8j PRE-WATCH 70b0960 = 0x1000 70b0968 = 0x1000
+Hardware watchpoint 2: *(unsigned long*)($b + 0x70b0960)
+Hardware watchpoint 3: *(unsigned long*)($b + 0x70b0968)
+=== 1_8j WRITE 70b0960 value=0x3e8 pc=0x7ffff0691d27
+#0  0x00007ffff0691d27 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff06919a2 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff56112e2 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0691971 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff06915ce in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_8j WRITE 70b0968 value=0x3e8 pc=0x7ffff0691d2e
+#0  0x00007ffff0691d2e in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff06919a2 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff56112e2 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0691971 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff06915ce in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+
+Program received signal SIGABRT, Aborted.
+0x00007ffff7a8fcec in __pthread_kill_implementation () from /usr/lib64/libc.so.6

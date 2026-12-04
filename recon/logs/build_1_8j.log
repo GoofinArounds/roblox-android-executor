@@ -1,0 +1,68 @@
+[  5%] Building CXX object src/binder_shim/CMakeFiles/binder_shim.dir/binder_shim.cpp.o
+[  5%] Building CXX object src/jni_shim/CMakeFiles/jni_shim.dir/jni_shim.cpp.o
+[  7%] Building CXX object src/android_stubs/CMakeFiles/stub_log.dir/log_stub.cpp.o
+[ 10%] Building CXX object src/linker_shim/CMakeFiles/linker_shim.dir/linker_shim.cpp.o
+[ 12%] Building CXX object src/android_stubs/CMakeFiles/stub_openmaxal.dir/openmaxal_stub.cpp.o
+[ 15%] Building CXX object src/android_stubs/CMakeFiles/stub_android.dir/android_stub.cpp.o
+[ 17%] Building CXX object src/android_stubs/CMakeFiles/stub_medialndk.dir/medialndk_stub.cpp.o
+[ 20%] Building CXX object src/android_stubs/CMakeFiles/stub_glesv2.dir/gles2_provider.cpp.o
+[ 25%] Linking CXX shared library ../../android_stubs/libOpenMAXAL.so
+[ 25%] Linking CXX static library libbinder_shim.a
+[ 28%] Linking CXX shared library ../../android_stubs/liblog.so
+[ 30%] Linking CXX shared library ../../android_stubs/libmediandk.so
+[ 30%] Built target binder_shim
+[ 33%] Building CXX object src/android_stubs/CMakeFiles/stub_egl.dir/egl_provider.cpp.o
+[ 33%] Built target stub_openmaxal
+[ 35%] Linking CXX shared library ../../android_stubs/libandroid.so
+[ 38%] Building CXX object src/android_stubs/CMakeFiles/stub_opensles.dir/opensles_stub.cpp.o
+[ 38%] Built target stub_log
+[ 41%] Linking CXX shared library ../../android_stubs/libEGL.so
+[ 43%] Building CXX object src/android_stubs/CMakeFiles/provider_libc.dir/libc_provider.cpp.o
+[ 46%] Linking CXX shared library ../../android_stubs/libOpenSLES.so
+[ 46%] Built target stub_medialndk
+[ 48%] Building CXX object src/android_stubs/CMakeFiles/provider_libc.dir/libc_provider_extra.cpp.o
+[ 51%] Linking CXX static library libjni_shim.a
+[ 53%] Linking CXX shared library ../../android_stubs/libGLESv2.so
+[ 53%] Built target stub_android
+[ 53%] Built target jni_shim
+[ 56%] Building CXX object src/android_stubs/CMakeFiles/provider_libm.dir/libm_provider.cpp.o
+[ 56%] Built target stub_egl
+[ 58%] Building CXX object src/android_stubs/CMakeFiles/provider_libdl.dir/libdl_provider.cpp.o
+[ 61%] Built target stub_opensles
+[ 61%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/markers.cpp.o
+[ 64%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/sigscan.cpp.o
+[ 66%] Linking CXX shared library ../../android_stubs/libdl.so
+[ 69%] Linking CXX static library liblinker_shim.a
+[ 69%] Built target stub_glesv2
+[ 71%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/signatures.cpp.o
+[ 71%] Built target linker_shim
+[ 74%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/version_pin.cpp.o
+[ 74%] Built target provider_libdl
+[ 76%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/rbxoffsets_client.cpp.o
+[ 79%] Linking CXX shared library ../../android_stubs/libm.so
+[ 82%] Building CXX object src/android_stubs/CMakeFiles/stub_roblox.dir/roblox_stub.cpp.o
+[ 84%] Linking CXX shared library ../../android_stubs/libroblox.so
+[ 84%] Built target provider_libm
+[ 87%] Building CXX object src/CMakeFiles/rbx_launcher.dir/loader/main.cpp.o
+[ 87%] Built target stub_roblox
+/var/home/xvolfic/roblox-android-executor/src/offsets/rbxoffsets_client.cpp:44:6: warning: ‘void rbx::offsets::{anonymous}::ensure_dir(const std::string&)’ defined but not used [-Wunused-function]
+   44 | void ensure_dir(const std::string& dir) {
+      |      ^~~~~~~~~~
+/var/home/xvolfic/roblox-android-executor/src/offsets/rbxoffsets_client.cpp:37:6: warning: ‘bool rbx::offsets::{anonymous}::write_file(const std::string&, const std::string&)’ defined but not used [-Wunused-function]
+   37 | bool write_file(const std::string& path, const std::string& data) {
+      |      ^~~~~~~~~~
+/var/home/xvolfic/roblox-android-executor/src/offsets/rbxoffsets_client.cpp:24:13: warning: ‘rbx::offsets::{anonymous}::kUserAgent’ defined but not used [-Wunused-variable]
+   24 | const char* kUserAgent =
+      |             ^~~~~~~~~~
+/var/home/xvolfic/roblox-android-executor/src/offsets/rbxoffsets_client.cpp:23:13: warning: ‘rbx::offsets::{anonymous}::kUrl’ defined but not used [-Wunused-variable]
+   23 | const char* kUrl = "https://www.rbxoffsets.com/api/v1/android/offsets";
+      |             ^~~~
+[ 89%] Linking CXX shared library ../../android_stubs/libc.so
+[ 89%] Built target provider_libc
+[ 92%] Linking CXX executable rbx_launcher
+[ 92%] Built target rbx_launcher
+[ 94%] Linking CXX static library librbx_offsets_core.a
+[ 94%] Built target rbx_offsets_core
+[ 97%] Building CXX object src/offsets/CMakeFiles/dump_offsets.dir/dump_offsets.cpp.o
+[100%] Linking CXX executable dump_offsets
+[100%] Built target dump_offsets
