@@ -1,0 +1,101 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Catchpoint 1 (load)
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib64/libthread_db.so.1".
+
+Catchpoint 1
+  Inferior loaded recon/tmp/lib/x86_64/libroblox.unpacked.so
+    build/android_stubs/libandroid.so
+    build/android_stubs/liblog.so
+    build/android_stubs/libOpenMAXAL.so
+    build/android_stubs/libmediandk.so
+    build/android_stubs/libGLESv2.so
+    build/android_stubs/libEGL.so
+    build/android_stubs/libOpenSLES.so
+    build/android_stubs/libdl.so
+    build/android_stubs/libm.so
+    build/android_stubs/libc.so
+dl_open_worker_begin (a=0x7fffffffd120) at dl-open.c:733
+warning: 733	dl-open.c: No such file or directory
+=== 1_8o BASE = 0x7fffeeba8000
+=== 1_8o SOLIB stub_base=0x7fffeeb60000 glibc_base=0x7ffff79a0000
+[liblog] W JNIMain: Failed to find LoggingProtocol class, process timestamps will be inaccurate. Check proguard config.
+=== 1_8o PTHREAD_GETATTR_NP from=0x7fffeeb6f7e0 thid=0x7ffff799b780 attr=0x7fffffffce30 ret=0x7ffff5608b07 tag=stub
+=== 1_8o PTHREAD_GETATTR_NP from=0x7ffff7a8f190 thid=0xf799b780 attr=0x7fffffffce30 ret=0x7ffff5608b07 tag=glibc
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7a8f1eb in pthread_getattr_np@GLIBC_2.2.5 () from /usr/lib64/libc.so.6
+=== 1_8o AT-STOP ===
+=== 1_8o RIP = 0x7ffff7a8f1eb RIP-BASE = 0x8ee71eb
+=== 1_8o glibc-vaddr RIP-glibc_base = 0xef1eb
+=== 1_8o rdi=0x7fffffffce30 rsi=0x7fffffffce30 rax=0x0 rbx=0x7fffffffcea0
+=== 1_8o r15(thid)=0xf799b780 rcx(thid+0x620)=0xf799bda0
+=== 1_8o stub_base=0x7fffeeb60000 glibc_base=0x7ffff79a0000
+=== 1_8o RET-ADDR-at-rsp = 0xfffffffffffffffe
+No symbol matches *(unsigned long*)($rsp).
+=== 1_8o RETURN-ADDR-at-rbp+8 = 0x7ffff5608b07 file=0x6a60b07
+No symbol matches *(unsigned long*)($rbp+8).
+=== 1_8o x/12i rip-24 ===
+   0x7ffff7a8f1d3 <pthread_getattr_np@GLIBC_2.2.5+67>:	add    %bh,0x1(%rdx)
+   0x7ffff7a8f1d9 <pthread_getattr_np@GLIBC_2.2.5+73>:	mov    %r12,-0x20(%rbp)
+   0x7ffff7a8f1dd <pthread_getattr_np@GLIBC_2.2.5+77>:	mov    %rax,-0x78(%rbp)
+   0x7ffff7a8f1e1 <pthread_getattr_np@GLIBC_2.2.5+81>:	mov    %rax,%rcx
+   0x7ffff7a8f1e4 <pthread_getattr_np@GLIBC_2.2.5+84>:	mov    %r8d,%eax
+   0x7ffff7a8f1e7 <pthread_getattr_np@GLIBC_2.2.5+87>:	mov    %r13,-0x18(%rbp)
+=> 0x7ffff7a8f1eb <pthread_getattr_np@GLIBC_2.2.5+91>:	lock cmpxchg %edx,(%rcx)
+   0x7ffff7a8f1ef <pthread_getattr_np@GLIBC_2.2.5+95>:	jne    0x7ffff7a8f450 <pthread_getattr_np@GLIBC_2.2.5+704>
+   0x7ffff7a8f1f5 <pthread_getattr_np@GLIBC_2.2.5+101>:	mov    0x638(%r15),%eax
+   0x7ffff7a8f1fc <pthread_getattr_np@GLIBC_2.2.5+108>:	mov    %eax,(%r14)
+   0x7ffff7a8f1ff <pthread_getattr_np@GLIBC_2.2.5+111>:	mov    0x63c(%r15),%eax
+   0x7ffff7a8f206 <pthread_getattr_np@GLIBC_2.2.5+118>:	mov    %eax,0x4(%r14)
+=== 1_8o REGS ===
+rax            0x0                 0
+rbx            0x7fffffffcea0      140737488342688
+rcx            0xf799bda0          4154047904
+rdx            0x1                 1
+rsi            0x7fffffffce30      140737488342576
+rdi            0x7fffffffce30      140737488342576
+rbp            0x7fffffffce10      0x7fffffffce10
+rsp            0x7fffffffcd80      0x7fffffffcd80
+r8             0x0                 0
+r9             0x0                 0
+r10            0x7ffff7f9b0f0      140737353724144
+r11            0x0                 0
+r12            0x7fffeeb79050      140737198395472
+r13            0x7ffff63ab6c0      140737324431040
+r14            0x7fffffffce30      140737488342576
+r15            0xf799b780          4154046336
+rip            0x7ffff7a8f1eb      0x7ffff7a8f1eb <pthread_getattr_np@GLIBC_2.2.5+91>
+eflags         0x10246             [ PF ZF IF RF ]
+cs             0x33                51
+ss             0x2b                43
+ds             0x0                 0
+es             0x0                 0
+fs             0x0                 0
+gs             0x0                 0
+fs_base        0x7ffff799b780      140737347434368
+gs_base        0x0                 0
+=== 1_8o BT ===
+#0  0x00007ffff7a8f1eb in pthread_getattr_np@GLIBC_2.2.5 () from /usr/lib64/libc.so.6
+#1  0x00007ffff5608b07 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b54fb9 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0695868 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0691942 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff06915ce in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff06914f5 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#7  0x00007ffff069c0d0 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#8  0x00007ffff0b539ad in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#9  0x00007ffff55dd812 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#10 0x00007ffff0b54f67 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#11 0x00007ffff0b53365 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#12 0x00007ffff0b507b5 in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#13 0x000000000040245a in main ()
