@@ -46,6 +46,7 @@ Thumbs.db
 *.log
 # Except durable gate evidence:
 !recon/logs/*.log
+!recon/logs/*.gdb
 
 # Build outputs
 *.so
