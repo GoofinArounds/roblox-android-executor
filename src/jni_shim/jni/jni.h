@@ -6,6 +6,16 @@
 // before Phase 3 Luau execution.
 //
 // UNVERIFIED: this header is a hand-written stand-in, not the real NDK jni.h.
+//
+// Phase 1.8n: the interface layouts below now match the real JNI ABI:
+//   * JNIInvokeInterface_: 3 reserved void* slots then 5 functions
+//     (DestroyJavaVM, AttachCurrentThread, DetachCurrentThread, GetEnv,
+//     AttachCurrentThreadAsDaemon). GetEnv is at byte offset 0x30.
+//   * JNINativeInterface_: 4 reserved void* slots then 229 functions.
+//     ExceptionCheck is slot 228, at byte offset 0x720.
+//   * JNIEnv uses the C++ _JNIEnv layout: a pointer to a wrapper whose first
+//     field is the JNINativeInterface_ table pointer. libroblox consumes this
+//     form (it reads env->functions before indexing the table).
 
 #ifndef JNI_H_HOST_STANDIN
 #define JNI_H_HOST_STANDIN
@@ -34,33 +44,45 @@ typedef jobject jstring;
 typedef jobject jarray;
 typedef jobject jthrowable;
 typedef jobject jweak;
+typedef void *jmethodID;
+typedef void *jfieldID;
 
-typedef const struct JNINativeInterface_ *JNIEnv;
+struct JNINativeInterface_;
+
+// C++ JNIEnv layout: JNIEnv is a pointer to a wrapper whose first member is the
+// function table. (In the C ABI JNIEnv is the table pointer itself; the Android
+// C++ headers use the wrapper form, which is what libroblox consumes.)
+struct JNIEnv_;
+typedef struct JNIEnv_ *JNIEnv;
 
 struct JavaVM_ {
     const struct JNIInvokeInterface_ *functions;
 };
 typedef struct JavaVM_ JavaVM;
 
+// Real JNIInvokeInterface_ layout: three reserved void* slots, then the five
+// JavaVM functions. GetEnv is at byte offset 0x30 (slot 6).
 struct JNIInvokeInterface_ {
-    jint reserved0;
-    jint reserved1;
-    jint reserved2;
+    void *reserved0;
+    void *reserved1;
+    void *reserved2;
     jint (JNICALL *DestroyJavaVM)(JavaVM *vm);
     jint (JNICALL *AttachCurrentThread)(JavaVM *vm, void **penv, void *args);
     jint (JNICALL *DetachCurrentThread)(JavaVM *vm);
     jint (JNICALL *GetEnv)(JavaVM *vm, void **penv, jint version);
-    jint (JNICALL *GetJavaVM)(JavaVM *vm, JavaVM **pvm);
     jint (JNICALL *AttachCurrentThreadAsDaemon)(JavaVM *vm, void **penv, void *args);
 };
 
+struct JNIEnv_ {
+    const struct JNINativeInterface_ *functions;
+};
+
+// Real JNINativeInterface_ shape: 4 reserved void* slots followed by 229
+// function slots. Kept as a raw slot array so the byte offsets match the ABI
+// exactly (slot N is at byte offset N * sizeof(void*)).
+typedef void (JNICALL *JNIGenericFn)(void);
 struct JNINativeInterface_ {
-    jint reserved0;
-    jint reserved1;
-    jint reserved2;
-    jint (JNICALL *GetVersion)(JNIEnv *env, jint *result);
-    jint (JNICALL *GetEnv)(JavaVM *vm, void **penv, jint version);
-    jint (JNICALL *GetJavaVM)(JavaVM *vm, JavaVM **pvm);
+    JNIGenericFn slots[233];
 };
 
 #define JNI_VERSION_1_6 0x00010006
