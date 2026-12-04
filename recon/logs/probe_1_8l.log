@@ -1,0 +1,27 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "__strlen_chk" not defined.
+Breakpoint 1 (__strlen_chk) pending.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib64/libthread_db.so.1".
+=== 1_8l HIT#1 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0
+#0  0x00007fffeeb6a750 in __strlen_chk () from build/android_stubs/libc.so
+#1  0x00007ffff0696354 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0692d33 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0692868 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0b46b9f in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff7fd31ef in call_init (l=<optimized out>, argc=3, argv=0x7fffffffd7c8, env=0x7fffffffd7e8) at dl-init.c:74
+#6  call_init (l=<optimized out>, argc=3, argv=0x7fffffffd7c8, env=0x7fffffffd7e8) at dl-init.c:26
+#7  0x00007ffff7fd32cd in _dl_init (main_map=0x4173c0, argc=3, argv=0x7fffffffd7c8, env=0x7fffffffd7e8) at dl-init.c:121
+=== 1_8l HIT#2 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7a5a694 in __printf_buffer () from /usr/lib64/libc.so.6
