@@ -1,0 +1,90 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Catchpoint 1 (load)
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib64/libthread_db.so.1".
+
+Catchpoint 1
+  Inferior loaded recon/tmp/lib/x86_64/libroblox.unpacked.so
+    build/android_stubs/libandroid.so
+    build/android_stubs/liblog.so
+    build/android_stubs/libOpenMAXAL.so
+    build/android_stubs/libmediandk.so
+    build/android_stubs/libGLESv2.so
+    build/android_stubs/libEGL.so
+    build/android_stubs/libOpenSLES.so
+    build/android_stubs/libdl.so
+    build/android_stubs/libm.so
+    build/android_stubs/libc.so
+dl_open_worker_begin (a=0x7fffffffd120) at dl-open.c:733
+warning: 733	dl-open.c: No such file or directory
+=== 1_8n_AFTER BASE = 0x7fffeeba8000
+Breakpoint 2 at 0x7ffff0b5104d
+Breakpoint 3 at 0x7ffff55e5ddb
+Breakpoint 4 at 0x402e20
+Breakpoint 5 at 0x7ffff0b52014
+Breakpoint 6 at 0x7ffff0b5201a
+Breakpoint 7 at 0x402ef0
+=== 1_8n_AFTER WRAPPER-INSTALL vm=0x4058c0 installed_functions=0x7ffff62e1f08 file=0x7739f08
+=== 1_8n_AFTER saved_host_invoke[0x7739f48]=0x405880
+=== 1_8n_AFTER LIB-GETENV-DISPATCH host_invoke=0x405880 slot30=0x402e20 vm=0x4058c0 penv=0x7fffffffd420
+=== 1_8n_AFTER CORRECT-DISPATCH host_invoke_GetEnv hit=1 vm=0x4058c0 penv=0x7fffffffd420
+=== 1_8n_AFTER SLOT228-SITE-B rax(table)=0x405120 slot720=0x402ef0 rdi(env)=0x405110
+ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher
+=== 1_8n_AFTER HOST-EXCEPTIONCHECK hit=1 env=0x405110
+=== 1_8n_AFTER SLOT228-RETURNED rax=0x0
+=== 1_8n_AFTER LIB-GETENV-DISPATCH host_invoke=0x405880 slot30=0x402e20 vm=0x4058c0 penv=0x7fffffffd3d8
+=== 1_8n_AFTER CORRECT-DISPATCH host_invoke_GetEnv hit=2 vm=0x4058c0 penv=0x7fffffffd3d8
+=== 1_8n_AFTER SLOT228-SITE-B rax(table)=0x405120 slot720=0x402ef0 rdi(env)=0x405110
+ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher
+=== 1_8n_AFTER HOST-EXCEPTIONCHECK hit=2 env=0x405110
+=== 1_8n_AFTER SLOT228-RETURNED rax=0x0
+=== 1_8n_AFTER SLOT228-SITE-B rax(table)=0x405120 slot720=0x402ef0 rdi(env)=0x405110
+ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher
+=== 1_8n_AFTER HOST-EXCEPTIONCHECK hit=3 env=0x405110
+=== 1_8n_AFTER SLOT228-RETURNED rax=0x0
+=== 1_8n_AFTER LIB-GETENV-DISPATCH host_invoke=0x405880 slot30=0x402e20 vm=0x4058c0 penv=0x7fffffffd3d8
+=== 1_8n_AFTER CORRECT-DISPATCH host_invoke_GetEnv hit=3 vm=0x4058c0 penv=0x7fffffffd3d8
+=== 1_8n_AFTER SLOT228-SITE-B rax(table)=0x405120 slot720=0x402ef0 rdi(env)=0x405110
+ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher
+=== 1_8n_AFTER HOST-EXCEPTIONCHECK hit=4 env=0x405110
+=== 1_8n_AFTER SLOT228-RETURNED rax=0x0
+=== 1_8n_AFTER SLOT228-SITE-B rax(table)=0x405120 slot720=0x402ef0 rdi(env)=0x405110
+ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher
+=== 1_8n_AFTER HOST-EXCEPTIONCHECK hit=5 env=0x405110
+=== 1_8n_AFTER SLOT228-RETURNED rax=0x0
+=== 1_8n_AFTER SLOT228-SITE-B rax(table)=0x405120 slot720=0x402ef0 rdi(env)=0x405110
+ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher
+=== 1_8n_AFTER HOST-EXCEPTIONCHECK hit=6 env=0x405110
+=== 1_8n_AFTER SLOT228-RETURNED rax=0x0
+[liblog] W JNIMain: Failed to find LoggingProtocol class, process timestamps will be inaccurate. Check proguard config.
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7a8f1eb in pthread_getattr_np@GLIBC_2.2.5 () from /usr/lib64/libc.so.6
+=== 1_8n_AFTER AT-STOP ===
+=== 1_8n_AFTER hits getenv=3 slot228=6 exceptioncheck=6
+#0  0x00007ffff7a8f1eb in pthread_getattr_np@GLIBC_2.2.5 () from /usr/lib64/libc.so.6
+#1  0x00007ffff5608b07 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b54fb9 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0695868 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0691942 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff06915ce in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff06914f5 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#7  0x00007ffff069c0d0 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#8  0x00007ffff0b539ad in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#9  0x00007ffff55dd812 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#10 0x00007ffff0b54f67 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#11 0x00007ffff0b53365 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_8n_AFTER RIP = 0x7ffff7a8f1eb
+rip            0x7ffff7a8f1eb      0x7ffff7a8f1eb <pthread_getattr_np@GLIBC_2.2.5+91>
+rax            0x0                 0
+rdi            0x7fffffffce30      140737488342576
+rbx            0x7fffffffcea0      140737488342688

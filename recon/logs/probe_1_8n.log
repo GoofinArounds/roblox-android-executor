@@ -1,0 +1,105 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Catchpoint 1 (load)
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib64/libthread_db.so.1".
+
+Catchpoint 1
+  Inferior loaded recon/tmp/lib/x86_64/libroblox.unpacked.so
+    build/android_stubs/libandroid.so
+    build/android_stubs/liblog.so
+    build/android_stubs/libOpenMAXAL.so
+    build/android_stubs/libmediandk.so
+    build/android_stubs/libGLESv2.so
+    build/android_stubs/libEGL.so
+    build/android_stubs/libOpenSLES.so
+    build/android_stubs/libdl.so
+    build/android_stubs/libm.so
+    build/android_stubs/libc.so
+dl_open_worker_begin (a=0x7fffffffd120) at dl-open.c:733
+warning: 733	dl-open.c: No such file or directory
+=== 1_8n BASE = 0x7fffeeba8000
+Breakpoint 2 at 0x7ffff0b5104d
+Breakpoint 3 at 0x7ffff55e5ddb
+Breakpoint 4 at 0x402e40
+Breakpoint 5 at 0x7ffff0b51e2e
+Breakpoint 6 at 0x7ffff0b52014
+=== 1_8n WRAPPER-INSTALL vm=0x404180 installed_functions=0x7ffff62e1f08 file=0x7739f08
+=== 1_8n WRAPPER-INSTALL saved_host_invoke[0x7739f48]=0x404140
+=== 1_8n LIB-GETENV-DISPATCH host_invoke=0x404140 slot30=0x402e40 vm=0x404180 penv=0x7fffffffd420
+=== 1_8n WRONG-DISPATCH host_invoke_GetJavaVM rdi(vm)=0x404180 rsi(penv)=0x7fffffffd420
+#0  0x0000000000402e40 in ls::(anonymous namespace)::host_invoke_GetJavaVM(JavaVM_*, JavaVM_**) ()
+#1  0x00007ffff55e5dde in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b510a8 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0b505e0 in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_8n SLOT228-SITE-A rax(table)=0x7fffae2e1888 rax-BASE=0xffffffffbf739888 slot720=0x7ffff0b51f74 rdi(env)=0x404180
+=== 1_8n SLOT228-SITE-B rax(table)=0x7ffff62e1f08 rax-BASE=0x7739f08 slot720=0x0 rdi(env)=0x404180
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000000000 in ?? ()
+=== 1_8n AT-STOP ===
+#0  0x0000000000000000 in ?? ()
+#1  0x00007ffff0b5201a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b51e34 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0b505e0 in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x000000000040244a in main ()
+=== 1_8n RIP = 0x0
+=== 1_8n REGS ===
+rax            0x7ffff62e1f08      140737323605768
+rbx            0x404180            4211072
+rcx            0x7ffff7b967c0      140737349511104
+rdx            0x7fffae344a00      140736116050432
+rsi            0x1                 1
+rdi            0x404180            4211072
+rbp            0x7fffffffd390      0x7fffffffd390
+rsp            0x7fffffffd2b8      0x7fffffffd2b8
+r8             0x0                 0
+r9             0x0                 0
+r10            0x0                 0
+r11            0x0                 0
+r12            0x7fffffffd4b0      140737488344240
+r13            0x7fffffffd6f8      140737488344824
+r14            0x7fffeeb79050      140737198395472
+r15            0x7fffeeb79050      140737198395472
+rip            0x0                 0x0
+eflags         0x10202             [ IF RF ]
+cs             0x33                51
+ss             0x2b                43
+ds             0x0                 0
+es             0x0                 0
+fs             0x0                 0
+gs             0x0                 0
+fs_base        0x7ffff799b780      140737347434368
+gs_base        0x0                 0
+=== 1_8n RET-ADDR = 0x7ffff0b5201a file=0x1faa01a
+=== 1_8n rax=0x7ffff62e1f08 rax-BASE=0x7739f08
+=== 1_8n rdi=0x404180 *(rdi)=0x7fffae2e1888
+=== 1_8n slot228(rax+0x720)=0x0
+=== 1_8n rax 10 slots ===
+0x7ffff62e1f08:	0x0000000000000000	0x0000000000000000
+0x7ffff62e1f18:	0x0000000000000000	0x00007ffff55e5ba6
+0x7ffff62e1f28:	0x00007ffff55e5e48	0x00007ffff55e6064
+0x7ffff62e1f38:	0x00007ffff55e5ce8	0x00007ffff55e6202
+0x7ffff62e1f48:	0x0000000000404140	0x0000000000000101
+=== 1_8n table-slot map ===
+slot0 reserved0                   = 0x0
+slot1 reserved1                   = 0x0
+slot2 reserved2                   = 0x0
+slot3 DestroyJavaVM               = 0x7ffff55e5ba6 file=0x6a3dba6
+slot4 AttachCurrentThread         = 0x7ffff55e5e48 file=0x6a3de48
+slot5 DetachCurrentThread         = 0x7ffff55e6064 file=0x6a3e064
+slot6 GetEnv                      = 0x7ffff55e5ce8 file=0x6a3dce8
+slot7 AttachCurrentThreadAsDaemon = 0x7ffff55e6202 file=0x6a3e202
+slot8 (adjacent 0x7739f48)        = 0x404140
+=== 1_8n g_host_vm.functions @0x404180 = 0x7fffae2e1888
+=== 1_8n saved_host_invoke @(BASE+0x7739f48) = 0x404140
+=== 1_8n host_invoke table slot30 @0x404140+0x30 = 0x402e40
+=== 1_8n host_invoke_GetEnv=0x402e20 host_invoke_GetJavaVM=0x402e40
