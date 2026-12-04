@@ -12,6 +12,7 @@
 //   against the real libroblox.so is pending.
 
 #include <stddef.h>
+#include <errno.h>
 #include <stdio.h>
 #include <stdarg.h>
 #include <sys/types.h>
@@ -496,7 +497,27 @@ int nanosleep(const void* req, const void* rem) { static int (*g)(const void*, c
 
 int sched_yield(void) { static int (*g)(void) = (int (*)(void))dlsym(RTLD_DEFAULT, "sched_yield"); return g(); }
 
-int sysconf(int n) { static int (*g)(int) = (int (*)(int))dlsym(RTLD_DEFAULT, "sysconf"); return g(n); }
+long sysconf(int n) {
+    // Bionic and glibc disagree on _SC_* indices. Translate bionic -> glibc
+    // before forwarding. Mismatch was diagnosed in Phase 1.8j: glibc
+    // sysconf(39) returns 1000 (its _SC_BC_STRING_MAX), not page size.
+    // Sources:
+    //   bionic: bionic/libc/include/bits/sysconf.h
+    //   glibc (x86_64): glibc/bits/confname.h
+    static long (*g)(int) = (long (*)(int))dlsym(RTLD_DEFAULT, "sysconf");
+    int gname;
+    switch (n) {
+        case 0:  gname = 0;  break;  // _SC_ARG_MAX
+        case 4:  gname = 4;  break;  // _SC_OPEN_MAX
+        case 39: gname = 30; break;  // _SC_PAGESIZE / _SC_PAGE_SIZE
+        case 96: gname = 83; break;  // _SC_NPROCESSORS_CONF
+        case 97: gname = 84; break;  // _SC_NPROCESSORS_ONLN
+        case 98: gname = 85; break;  // _SC_PHYS_PAGES
+        case 99: gname = 86; break;  // _SC_AVPHYS_PAGES
+        default: errno = EINVAL; return -1;
+    }
+    return g(gname);
+}
 
 int prctl(int op, void* arg2, void* arg3, void* arg4, void* arg5) { static int (*g)(int, void*, void*, void*, void*) = (int (*)(int, void*, void*, void*, void*))dlsym(RTLD_DEFAULT, "prctl"); return g(op, arg2, arg3, arg4, arg5); }
 
