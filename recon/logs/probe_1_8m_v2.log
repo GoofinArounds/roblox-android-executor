@@ -1,0 +1,29 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib64/libthread_db.so.1".
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000000000 in ?? ()
+=== 1_8m AT-STOP ===
+#0  0x0000000000000000 in ?? ()
+#1  0x00007ffff0b5201a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b51e34 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0b505e0 in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x000000000040244a in main ()
+=== 1_8m REGS ===
+rip            0x0                 0x0
+rdi            0x404180            4211072
+rsi            0x1                 1
+rdx            0x7fffae344a00      140736116050432
+rcx            0x7ffff7b967c0      140737349511104
+r8             0x0                 0
+r9             0x0                 0
