@@ -61,8 +61,14 @@ void* __memmove_chk(void* d, const void* s, size_t n, size_t o) {
 }
 
 size_t __strlen_chk(const char* s, size_t maxlen) {
-    static size_t (*g)(const char*, size_t) = (size_t (*)(const char*, size_t))dlsym(RTLD_DEFAULT, "__strlen_chk");
-    return g(s, maxlen);
+    // glibc 2.44 does NOT export __strlen_chk in its dynamic symbol table.
+    // dlsym(RTLD_DEFAULT, "__strlen_chk") therefore self-resolves to this stub
+    // and loops forever (Phase 1.8l). __strlen_chk is a fortified strlen; the
+    // maxlen bound is hardening we drop in a compat shim. Delegate to the stub's
+    // own strlen, which correctly resolves to glibc (verified: SELF=no).
+    (void)maxlen;
+    static size_t (*g)(const char*) = (size_t (*)(const char*))dlsym(RTLD_DEFAULT, "strlen");
+    return g(s);
 }
 
 void* __strncpy_chk(char* d, const char* s, size_t n, size_t o) {
