@@ -383,17 +383,41 @@ const unsigned char in6addr_loopback[16] = {0};
 
 // ---- stdio forwarders (glibc implementations) ----
 
-int fprintf(FILE* f, const char* fmt, ...) { static int (*g)(FILE*, const char*, ...) = (int (*)(FILE*, const char*, ...))dlsym(RTLD_DEFAULT, "fprintf"); return g(f, fmt); }
+int fprintf(FILE* f, const char* fmt, ...) {
+    static int (*g)(FILE*, const char*, va_list) = (int (*)(FILE*, const char*, va_list))dlsym(RTLD_DEFAULT, "vfprintf");
+    va_list ap; va_start(ap, fmt);
+    int r = g(f, fmt, ap);
+    va_end(ap);
+    return r;
+}
 
-int snprintf(char* buf, size_t n, const char* fmt, ...) { static int (*g)(char*, size_t, const char*, ...) = (int (*)(char*, size_t, const char*, ...))dlsym(RTLD_DEFAULT, "snprintf"); return g(buf, n, fmt); }
+int snprintf(char* buf, size_t n, const char* fmt, ...) {
+    static int (*g)(char*, size_t, const char*, va_list) = (int (*)(char*, size_t, const char*, va_list))dlsym(RTLD_DEFAULT, "vsnprintf");
+    va_list ap; va_start(ap, fmt);
+    int r = g(buf, n, fmt, ap);
+    va_end(ap);
+    return r;
+}
 
 int vfprintf(FILE* f, const char* fmt, va_list ap) { static int (*g)(FILE*, const char*, va_list) = (int (*)(FILE*, const char*, va_list))dlsym(RTLD_DEFAULT, "vfprintf"); return g(f, fmt, ap); }
 
 int vsnprintf(char* buf, size_t n, const char* fmt, va_list ap) { static int (*g)(char*, size_t, const char*, va_list) = (int (*)(char*, size_t, const char*, va_list))dlsym(RTLD_DEFAULT, "vsnprintf"); return g(buf, n, fmt, ap); }
 
-int printf(const char* fmt, ...) { static int (*g)(const char*, ...) = (int (*)(const char*, ...))dlsym(RTLD_DEFAULT, "printf"); return g(fmt); }
+int printf(const char* fmt, ...) {
+    static int (*g)(const char*, va_list) = (int (*)(const char*, va_list))dlsym(RTLD_DEFAULT, "vprintf");
+    va_list ap; va_start(ap, fmt);
+    int r = g(fmt, ap);
+    va_end(ap);
+    return r;
+}
 
-int sprintf(char* buf, const char* fmt, ...) { static int (*g)(char*, const char*, ...) = (int (*)(char*, const char*, ...))dlsym(RTLD_DEFAULT, "sprintf"); return g(buf, fmt); }
+int sprintf(char* buf, const char* fmt, ...) {
+    static int (*g)(char*, const char*, va_list) = (int (*)(char*, const char*, va_list))dlsym(RTLD_DEFAULT, "vsprintf");
+    va_list ap; va_start(ap, fmt);
+    int r = g(buf, fmt, ap);
+    va_end(ap);
+    return r;
+}
 
 int vprintf(const char* fmt, va_list ap) { static int (*g)(const char*, va_list) = (int (*)(const char*, va_list))dlsym(RTLD_DEFAULT, "vprintf"); return g(fmt, ap); }
 
@@ -535,9 +559,15 @@ int getpriority(int who, int what) { static int (*g)(int, int) = (int (*)(int, i
 
 int setpriority(int who, int what, int nice) { static int (*g)(int, int, int) = (int (*)(int, int, int))dlsym(RTLD_DEFAULT, "setpriority"); return g(who, what, nice); }
 
-int __vsnprintf_chk(char* b, size_t n, int f, int o, const char* fmt, ...) { static int (*g)(char*, size_t, int, int, const char*, ...) = (int (*)(char*, size_t, int, int, const char*, ...))dlsym(RTLD_DEFAULT, "__vsnprintf_chk"); return g(b, n, f, o, fmt); }
+int __vsnprintf_chk(char* b, size_t n, int f, size_t slen, const char* fmt, va_list ap) {
+    static int (*g)(char*, size_t, int, size_t, const char*, va_list) = (int (*)(char*, size_t, int, size_t, const char*, va_list))dlsym(RTLD_DEFAULT, "__vsnprintf_chk");
+    return g(b, n, f, slen, fmt, ap);
+}
 
-int __vsprintf_chk(char* b, size_t n, int f, int o, const char* fmt, ...) { static int (*g)(char*, size_t, int, int, const char*, ...) = (int (*)(char*, size_t, int, int, const char*, ...))dlsym(RTLD_DEFAULT, "__vsprintf_chk"); return g(b, n, f, o, fmt); }
+int __vsprintf_chk(char* b, int f, size_t slen, const char* fmt, va_list ap) {
+    static int (*g)(char*, int, size_t, const char*, va_list) = (int (*)(char*, int, size_t, const char*, va_list))dlsym(RTLD_DEFAULT, "__vsprintf_chk");
+    return g(b, f, slen, fmt, ap);
+}
 
 int pthread_attr_destroy(void* a) { static int (*g)(void*) = (int (*)(void*))dlsym(RTLD_DEFAULT, "pthread_attr_destroy"); return g(a); }
 
