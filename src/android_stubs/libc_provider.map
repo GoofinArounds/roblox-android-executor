@@ -280,6 +280,7 @@ LIBC {
         nextafter;
         nftw;
         open;
+        openat;
         opendir;
         openlog;
         optarg;
@@ -344,6 +345,7 @@ LIBC {
         pwrite;
         qsort;
         raise;
+        kill;
         rand;
         __read_chk;
         readdir;
