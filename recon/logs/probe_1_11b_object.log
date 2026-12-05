@@ -1,0 +1,107 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "JNI_OnLoad" not defined.
+Breakpoint 1 (JNI_OnLoad) pending.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Breakpoint 1, 0x00007ffff0b685be in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_11b BASE = 0x7fffeebc0000
+Breakpoint 2 at 0x7ffff0fecb5e
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7ffff1864eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7ffff79b3768, receiver=0x73000000)
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7ffff0cac035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7ffff79b3768, receiver=0x73000000)
+[New Thread 0x7fffae00f6c0 (LWP 26135) (id 2)]
+[New Thread 0x7fffad80e6c0 (LWP 26136) (id 3)]
+[Thread 0x7fffad80e6c0 (LWP 26136) (id 3) exited]
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7ffff0c78f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7ffff79b3768, receiver=0x73000000)
+[New Thread 0x7fffad00d6c0 (LWP 26137) (id 4)]
+[New Thread 0x7fffac80c6c0 (LWP 26138) (id 5)]
+[New Thread 0x7fffa7fff6c0 (LWP 26139) (id 6)]
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7ffff0f8e6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x7ffff79b3768, receiver=0x73000000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[New Thread 0x7fffad80e6c0 (LWP 26140) (id 7)]
+[Switching to thread 2 (Thread 0x7fffae00f6c0 (LWP 26135))]
+
+Thread 2 "Main" received signal SIGSEGV, Segmentation fault.
+0x00007ffff0fecc9c in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_11b OBJECT-RBX = 0x7fffaeed0098
+=== 1_11b OBJECT-VTABLE = 0x7ffff5b29130
+No symbol matches *(unsigned long*)$orbx.
+=== 1_11b OBJECT-MEMORY x/104gx ===
+0x7fffaeed0098:	0x00007ffff5b29130	0x00007fffaeed0098
+0x7fffaeed00a8:	0x00007fffaeed0080	0x0000000000000000
+0x7fffaeed00b8:	0x0000000000000000	0x00007fffaeef0458
+0x7fffaeed00c8:	0x00007fffaeef0440	0x00007fffaeee00a0
+0x7fffaeed00d8:	0x00007fffaeeb0518	0x00007fffaeeb0500
+0x7fffaeed00e8:	0x0000000000000000	0x0000000000000000
+0x7fffaeed00f8:	0x0000000000000000	0x0000000000000000
+0x7fffaeed0108:	0x0000000000000000	0x00007fffffffd280
+0x7fffaeed0118:	0x64205d30312e315b	0x0000000000000000
+0x7fffaeed0128:	0x00007fffffffd280	0x64205d30312e315b
+0x7fffaeed0138:	0x0000000000000000	0x00007fffffffd280
+0x7fffaeed0148:	0x64205d30312e315b	0x0000000073000000
+0x7fffaeed0158:	0x0000000070000050	0x00007ffff79b3768
+0x7fffaeed0168:	0x0000000000000000	0x0000000000000000
+0x7fffaeed0178:	0x0000000000000000	0x0000000000000000
+0x7fffaeed0188:	0x0000000000000000	0x0000000000000000
+0x7fffaeed0198:	0x00000005312e0000	0x0000010100000003
+0x7fffaeed01a8:	0x00000000206c6c00	0x0000000000000000
+0x7fffaeed01b8:	0x0000000000000000	0x0000000000000000
+0x7fffaeed01c8:	0x0000000000000000	0x0000000000000000
+0x7fffaeed01d8:	0x0000000000000000	0x0000000000000000
+0x7fffaeed01e8:	0x0000000000000000	0x5a5a5a5a5a5a0000
+0x7fffaeed01f8:	0x00007fffae858180	0x0000000000000000
+0x7fffaeed0208:	0x5a5a5a5a5a5a0000	0x00007fffae858180
+0x7fffaeed0218:	0x0000000000000000	0x00000000f5c947b8
+0x7fffaeed0228:	0x0000000000000000	0x0000000000000000
+0x7fffaeed0238:	0x0000000000000000	0x0000000000000000
+0x7fffaeed0248:	0x0000000000000001	0x0000000000000000
+0x7fffaeed0258:	0x0000000000000000	0x0000000000000000
+0x7fffaeed0268:	0x00007fffee51d5e0	0x00007ffff17c3367
+0x7fffaeed0278:	0x0000000000000000	0x0000000000000000
+0x7fffaeed0288:	0x0000000000000000	0x0000000000000000
+0x7fffaeed0298:	0x0000000000000000	0x00007fffae000000
+0x7fffaeed02a8:	0x00007ffff4a90ce6	0x00007fffae00eaf0
+0x7fffaeed02b8:	0x00007fffae000000	0x00007ffff4a90ce6
+0x7fffaeed02c8:	0x00007fffae00eaf0	0x00007fffae000000
+0x7fffaeed02d8:	0x00007ffff4a90ce6	0x00007fffae00eaf0
+0x7fffaeed02e8:	0x5a5a5a5a5a5a0000	0x00007fffae858180
+0x7fffaeed02f8:	0x0000000000000000	0x5a5a5a5a5a5a0000
+0x7fffaeed0308:	0x00007fffae858180	0x0000000000000000
+0x7fffaeed0318:	0x0000000000000031	0x000000000000001d
+0x7fffaeed0328:	0x00007fffaef20200	0x5370704161754c26
+0x7fffaeed0338:	0x6353726574726174	0x0000000074706972
+0x7fffaeed0348:	0x0000000000000000	0x0000000000000000
+0x7fffaeed0358:	0x0000000000000000	0x0000000000000000
+0x7fffaeed0368:	0x0000000000000000	0x0000000000000003
+0x7fffaeed0378:	0x0000000000000000	0x0000000000000000
+0x7fffaeed0388:	0x0000000000000001	0x0000000000000000
+0x7fffaeed0398:	0x0000000000000000	0x0000000000000000
+0x7fffaeed03a8:	0x0000000000000000	0x0000000000000000
+0x7fffaeed03b8:	0x0000000000000000	0x0000000000000000
+0x7fffaeed03c8:	0x0000000000000000	0x0000000000000000
+=== 1_11b OBJECT-FIELD-0x450 ===
+0x7fffaeed04e8:	0x0000000000000000	0x0000000000000000
+0x7fffaeed04f8:	0x00007fffaeef0080	0x00007fffaeeb04a0
+=== 1_11b OBJECT strings near vtable? ===
+0x7ffff5b29130:	0x00007ffff4a9db4a	0x00007ffff4a9dd62
+0x7ffff5b29140:	0x00007ffff4a9cf22	0x00007ffff4a9d00e
+0x7ffff5b29150:	0x00007ffff4a9d01c	0x00007ffff4a9d026
+0x7ffff5b29160:	0x00007ffff4a9d068	0x00007ffff1f2dbe2

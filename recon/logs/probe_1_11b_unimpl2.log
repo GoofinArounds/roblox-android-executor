@@ -1,0 +1,54 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "JNI_OnLoad" not defined.
+Breakpoint 1 (JNI_OnLoad) pending.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Breakpoint 1, 0x00007ffff0b685be in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_11b BASE = 0x7fffeebc0000
+Breakpoint 2 at 0x405590
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7ffff1864eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7ffff79b3768, receiver=0x73000000)
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7ffff0cac035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7ffff79b3768, receiver=0x73000000)
+[New Thread 0x7fffae00f6c0 (LWP 84748) (id 2)]
+[New Thread 0x7fffad80e6c0 (LWP 84749) (id 3)]
+[Thread 0x7fffad80e6c0 (LWP 84749) (id 3) exited]
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7ffff0c78f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7ffff79b3768, receiver=0x73000000)
+[New Thread 0x7fffad00d6c0 (LWP 84750) (id 4)]
+[New Thread 0x7fffac80c6c0 (LWP 84751) (id 5)]
+[New Thread 0x7fffa7fff6c0 (LWP 84752) (id 6)]
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7ffff0f8e6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x7ffff79b3768, receiver=0x73000000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[New Thread 0x7fffad80e6c0 (LWP 84753) (id 7)]
+=== 1_11b UNIMPL #1 tid=1 rip=0x405590
+#0  0x0000000000405590 in ls::(anonymous namespace)::host_native_Unimplemented() ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0f8e7d7 in Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2StartAppWithParams () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+
+Thread 2 "Main" received signal SIGSEGV, Segmentation fault.
+[Switching to thread 2 (Thread 0x7fffae00f6c0 (LWP 84748))]
+0x00007ffff0fecc9c in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_11b STOP RIP-BASE = 0x242cc9c UNIMPL-TOTAL=1
+#0  0x00007ffff0fecc9c in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff0fecadc in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff183a4c0 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0ba04ae in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0ba0327 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff0ba01e8 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so

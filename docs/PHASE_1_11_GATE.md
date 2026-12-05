@@ -61,6 +61,11 @@ $ nm -D --defined-only libroblox.unpacked.so | sort | grep -E 'JNI_OnLoad|InputT
 `JNI_OnLoad` is therefore `0x1fa85ad`; `0x1fa9f74` is `JNI_OnLoad+0x19c7`,
 `0x1fa90eb` is `JNI_OnLoad+0xb3e`, `0x1fa9e02` is `JNI_OnLoad+0x1855`.
 
+> **Note (1.11b addendum):** the Exception family reads/writes the file-scope
+> `thread_local jthrowable g_pending_exception` declared at `jni_shim.cpp:38`.
+> A body-local grep for `thread_local` does not see it. Confirmed coherent:
+> ThrowNew writes, ExceptionCheck reads, ExceptionOccurred returns, ExceptionClear zeros.
+
 ### 2.1 The branch body at `0x1fa9f74`
 
 ```text
