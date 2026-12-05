@@ -19,7 +19,7 @@ public:
 
 private:
     static JavaVM* g_vm;
-    static JNIEnv g_env;
+    static thread_local JNIEnv g_env;
 };
 
 // Phase 1.10 app-lifecycle driver support.

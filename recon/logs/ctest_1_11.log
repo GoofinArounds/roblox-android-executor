@@ -1,0 +1,17 @@
+Test project /var/home/xvolfic/roblox-android-executor/build
+    Start 1: extract_recon_selftest
+1/6 Test #1: extract_recon_selftest ...........   Passed    0.18 sec
+    Start 2: launcher_smoke_test
+2/6 Test #2: launcher_smoke_test ..............   Passed    0.97 sec
+    Start 3: offset_dumper_smoke_test
+3/6 Test #3: offset_dumper_smoke_test .........   Passed    1.21 sec
+    Start 4: gles_stub_test
+4/6 Test #4: gles_stub_test ...................   Passed    0.17 sec
+    Start 5: unpack_relocs_test
+5/6 Test #5: unpack_relocs_test ...............   Passed    5.95 sec
+    Start 6: flags_check
+6/6 Test #6: flags_check ......................   Passed    0.26 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   8.74 sec

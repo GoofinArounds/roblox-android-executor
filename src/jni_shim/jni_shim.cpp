@@ -14,7 +14,31 @@ namespace {
 JavaVM g_host_vm;
 JNIInvokeInterface_ g_host_invoke;
 JNINativeInterface_ g_host_native;
-JNIEnv_ g_host_env;
+
+// Phase 1.11: ART hands each attached native thread its own JNIEnv_ wrapper.
+//   The library's env installer (sub_1fa90eb) stores the previous
+//   env->functions in a thread-local slot and replaces env->functions with a
+//   per-thread proxy table whose slot 228 is its own ExceptionCheck wrapper
+//   (sub_1fa9f74). With one shared wrapper (the Phase 1 single-slot stand-in),
+//   thread B saved thread A's proxy table as its "original", so the wrapper
+//   delegated to another proxy's slot 228 and re-entered itself until the
+//   stack guard was hit. One wrapper per thread keeps each thread's saved
+//   original table pointing at the host table.
+JNIEnv_* host_env() {
+    thread_local JNIEnv_ env = [] {
+        JNIEnv_ e{};
+        e.functions = &g_host_native;
+        return e;
+    }();
+    return &env;
+}
+
+// Phase 1.11: one pending throwable per attached thread, matching the JNI
+//   contract (ExceptionOccurred/ExceptionClear/ExceptionCheck are per-thread).
+thread_local jthrowable g_pending_exception = nullptr;
+// Distinct from kObjectToken (0x73000000) so a thrown mock never aliases the
+// driver's shared receiver.
+constexpr uintptr_t kThrowableToken = 0x73000001ull;
 
 // Phase 1.9 class provider: interned class-reference tokens. These are opaque
 // JNI handles, never host pointers; the shim never dereferences them. One
@@ -185,6 +209,8 @@ enum NativeSlot : int {
     kFindClass = 6,
     kGetSuperclass = 10,
     kIsAssignableFrom = 11,
+    kThrow = 13,
+    kThrowNew = 14,
     kExceptionOccurred = 15,
     kExceptionDescribe = 16,
     kExceptionClear = 17,
@@ -276,7 +302,7 @@ jint host_invoke_AttachCurrentThread(JavaVM*, void** penv, void* args) {
     // JavaVMAttachArgs are accepted for contract fidelity but not interpreted.
     (void)args;
     if (penv != nullptr) {
-        *penv = static_cast<void*>(&g_host_env);
+        *penv = static_cast<void*>(host_env());
     }
     return JNI_OK;
 }
@@ -290,7 +316,7 @@ jint host_invoke_GetEnv(JavaVM*, void** penv, jint) {
     // Phase 1: bind the host JNIEnv wrapper into the caller context.
     // UNVERIFIED: benign stand-in behaviour; real ART would validate the version.
     if (penv != nullptr) {
-        *penv = static_cast<void*>(&g_host_env);
+        *penv = static_cast<void*>(host_env());
     }
     return JNI_OK;
 }
@@ -301,7 +327,7 @@ jint host_invoke_AttachCurrentThreadAsDaemon(JavaVM*, void** penv, void* args) {
     // JavaVMAttachArgs are accepted for contract fidelity but not interpreted.
     (void)args;
     if (penv != nullptr) {
-        *penv = static_cast<void*>(&g_host_env);
+        *penv = static_cast<void*>(host_env());
     }
     return JNI_OK;
 }
@@ -369,12 +395,34 @@ jboolean host_native_IsAssignableFrom(JNIEnv, jclass, jclass) {
 }
 
 jthrowable host_native_ExceptionOccurred(JNIEnv) {
-    return nullptr;
+    return g_pending_exception;
 }
 
-void host_native_ExceptionDescribe(JNIEnv) {}
+void host_native_ExceptionDescribe(JNIEnv) {
+    // Phase 1.11: the host has no Java throwable hierarchy to print; the
+    //   pending state is deliberately left intact (as ART does).
+}
 
-void host_native_ExceptionClear(JNIEnv) {}
+void host_native_ExceptionClear(JNIEnv) {
+    g_pending_exception = nullptr;
+}
+
+jint host_native_Throw(JNIEnv, jthrowable obj) {
+    if (obj != nullptr) {
+        g_pending_exception = obj;
+    }
+    return JNI_OK;
+}
+
+jint host_native_ThrowNew(JNIEnv, jclass, const char* message) {
+    // Phase 1.11: no Java throwable hierarchy yet; use the shared opaque
+    //   object token so ExceptionOccurred returns a non-null throwable and
+    //   ExceptionCheck observes the pending state. The message is not
+    //   retained (the mock throwable has no fields to model it yet).
+    (void)message;
+    g_pending_exception = reinterpret_cast<jthrowable>(kThrowableToken);
+    return JNI_OK;
+}
 
 jobject host_native_NewGlobalRef(JNIEnv, jobject obj) {
     // Phase 1: the host stand-in has no global-reference table; pass through.
@@ -560,8 +608,8 @@ jint host_native_GetJavaVM(JNIEnv, JavaVM** pvm) {
 }
 
 jboolean host_native_ExceptionCheck(JNIEnv) {
-    // Phase 1: the stand-in never raises a pending Java exception.
-    return JNI_FALSE;
+    // Phase 1.11: report the per-thread pending throwable.
+    return (g_pending_exception != nullptr) ? JNI_TRUE : JNI_FALSE;
 }
 
 jobject host_native_NewDirectByteBuffer(JNIEnv, void*, jlong) {
@@ -599,11 +647,10 @@ void* shim_lookup_registered_native(const char* name) {
 }
 
 JavaVM* JniState::g_vm = nullptr;
-JNIEnv JniState::g_env = nullptr;
+thread_local JNIEnv JniState::g_env = nullptr;
 
 void JniState::set(JavaVM* vm, JNIEnv env) {
-    // Phase 1: single-slot shared state. UNVERIFIED: JNIEnv is thread-local
-    //   in ART; single-slot storage is a Phase 1 stand-in.
+    // Phase 1.11: g_env is per-thread, matching ART's thread-local JNIEnv.
     g_vm = vm;
     g_env = env;
 }
@@ -652,6 +699,10 @@ JavaVM* JniState::hostJavaVM() {
         reinterpret_cast<JNIGenericFn>(&host_native_GetSuperclass);
     g_host_native.slots[kIsAssignableFrom] =
         reinterpret_cast<JNIGenericFn>(&host_native_IsAssignableFrom);
+    g_host_native.slots[kThrow] =
+        reinterpret_cast<JNIGenericFn>(&host_native_Throw);
+    g_host_native.slots[kThrowNew] =
+        reinterpret_cast<JNIGenericFn>(&host_native_ThrowNew);
     g_host_native.slots[kExceptionOccurred] =
         reinterpret_cast<JNIGenericFn>(&host_native_ExceptionOccurred);
     g_host_native.slots[kExceptionDescribe] =
@@ -762,10 +813,8 @@ JavaVM* JniState::hostJavaVM() {
     g_host_native.slots[kGetObjectRefType] =
         reinterpret_cast<JNIGenericFn>(&host_native_GetObjectRefType);
 
-    g_host_env.functions = &g_host_native;
-
     g_vm = &g_host_vm;
-    g_env = &g_host_env;
+    g_env = host_env();
     return g_vm;
 }
 

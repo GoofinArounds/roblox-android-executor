@@ -1,0 +1,27 @@
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7f9b2ef68eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7f9b350b9768, receiver=0x73000000)
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7f9b2e3b0035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7f9b350b9768, receiver=0x73000000)
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7f9b2e37cf75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7f9b350b9768, receiver=0x73000000)
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7f9b2e6926be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x7f9b350b9768, receiver=0x73000000)
+[stub] libandroid: ANativeWindow_fromSurface called
+
+[signal] SIGSEGV caught
+  frame  0: ./build/src/rbx_launcher+0x5244  ./build/src/rbx_launcher() [0x405244]
+  frame  1: /lib64/libc.so.6+0x94070  /lib64/libc.so.6(+0x94070) [0x7f9b35152070]
+  frame  2: recon/tmp/lib/x86_64/libroblox.unpacked.so+0x242cc9c  recon/tmp/lib/x86_64/libroblox.unpacked.so(+0x242cc9c) [0x7f9b2e6f0c9c]
+  frame  3: recon/tmp/lib/x86_64/libroblox.unpacked.so+0x242cadc  recon/tmp/lib/x86_64/libroblox.unpacked.so(+0x242cadc) [0x7f9b2e6f0adc]
+  frame  4: recon/tmp/lib/x86_64/libroblox.unpacked.so+0x2c7a4c0  recon/tmp/lib/x86_64/libroblox.unpacked.so(+0x2c7a4c0) [0x7f9b2ef3e4c0]
+  frame  5: recon/tmp/lib/x86_64/libroblox.unpacked.so+0x1fe04ae  recon/tmp/lib/x86_64/libroblox.unpacked.so(+0x1fe04ae) [0x7f9b2e2a44ae]
+  frame  6: recon/tmp/lib/x86_64/libroblox.unpacked.so+0x1fe0327  recon/tmp/lib/x86_64/libroblox.unpacked.so(+0x1fe0327) [0x7f9b2e2a4327]
+  frame  7: recon/tmp/lib/x86_64/libroblox.unpacked.so+0x1fe01e8  recon/tmp/lib/x86_64/libroblox.unpacked.so(+0x1fe01e8) [0x7f9b2e2a41e8]
+  frame  8: /lib64/libc.so.6+0xedc42  /lib64/libc.so.6(+0xedc42) [0x7f9b351abc42]
+  frame  9: /lib64/libc.so.6+0x17319c  /lib64/libc.so.6(+0x17319c) [0x7f9b3523119c]
+timeout: the monitored command dumped core

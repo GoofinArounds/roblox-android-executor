@@ -1,0 +1,326 @@
+Starting container...                   	[32m [ OK ]
+[0mInstalling basic packages...            	[32m [ OK ]
+[0mSetting up devpts mounts...             	[32m [ OK ]
+[0mSetting up read-only mounts...          	[32m [ OK ]
+[0mSetting up read-write mounts...         	[32m [ OK ]
+[0mSetting up host's sockets integration...	[32m [ OK ]
+[0mIntegrating host's themes, icons, fonts...	[32m [ OK ]
+[0mSetting up distrobox profile...         	[32m [ OK ]
+[0mSetting up sudo...                      	[32m [ OK ]
+[0mSetting up user's group list...         	[32m [ OK ]
+[0m
+Container Setup Complete!
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "JNI_OnLoad" not defined.
+Breakpoint 1 (JNI_OnLoad) pending.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Breakpoint 1, 0x00007ffff0b685be in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_11 BASE = 0x7fffeebc0000
+=== 1_11 LOOP-ENTER #1 tid=1 rsp=0x7fffffffd2f8 ret=0x7ffff0b69e34 rel=0x1fa9e34
+#0  0x00007ffff0b69f74 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff0b69e34 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b685e0 in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x000000000040491a in main ()
+=== 1_11 EXCCHECK-CALL #1 tid=1 table=0x40c360 slot228=0x405710 ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher rdi=0x40c348
+=== 1_11 EXC-CHECK #1 tid=1
+=== 1_11 LOOP-ENTER #2 tid=1 rsp=0x7fffffffd2b8 ret=0x7ffff0b69e34 rel=0x1fa9e34
+#0  0x00007ffff0b69f74 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff0b69e34 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b6a08d in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0b685ef in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x000000000040491a in main ()
+=== 1_11 EXCCHECK-CALL #2 tid=1 table=0x40c360 slot228=0x405710 ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher rdi=0x40c348
+=== 1_11 EXC-CHECK #2 tid=1
+=== 1_11 LOOP-ENTER #3 tid=1 rsp=0x7fffffffd298 ret=0x7ffff0b69e34 rel=0x1fa9e34
+#0  0x00007ffff0b69f74 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff0b69e34 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b6a4f9 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0b6a135 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0b685ef in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x000000000040491a in main ()
+=== 1_11 EXCCHECK-CALL #3 tid=1 table=0x40c360 slot228=0x405710 ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher rdi=0x40c348
+=== 1_11 EXC-CHECK #3 tid=1
+=== 1_11 LOOP-ENTER #4 tid=1 rsp=0x7fffffffd2b8 ret=0x7ffff0b69e34 rel=0x1fa9e34
+#0  0x00007ffff0b69f74 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff0b69e34 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b6a545 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0b685f4 in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x000000000040491a in main ()
+=== 1_11 EXCCHECK-CALL #4 tid=1 table=0x40c360 slot228=0x405710 ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher rdi=0x40c348
+=== 1_11 EXC-CHECK #4 tid=1
+=== 1_11 LOOP-ENTER #5 tid=1 rsp=0x7fffffffd298 ret=0x7ffff0b69e34 rel=0x1fa9e34
+#0  0x00007ffff0b69f74 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff0b69e34 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b6a4f9 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0b6a6e3 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0b685f4 in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x000000000040491a in main ()
+=== 1_11 EXCCHECK-CALL #5 tid=1 table=0x40c360 slot228=0x405710 ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher rdi=0x40c348
+=== 1_11 EXC-CHECK #5 tid=1
+=== 1_11 LOOP-ENTER #6 tid=1 rsp=0x7fffffffd2f8 ret=0x7ffff0b69e34 rel=0x1fa9e34
+#0  0x00007ffff0b69f74 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff0b69e34 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b68663 in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x000000000040491a in main ()
+=== 1_11 EXCCHECK-CALL #6 tid=1 table=0x40c360 slot228=0x405710 ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher rdi=0x40c348
+=== 1_11 EXC-CHECK #6 tid=1
+=== 1_11 EXCCHECK-CALL #7 tid=1 table=0x40c360 slot228=0x405710 ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher rdi=0x40c348
+=== 1_11 EXC-CHECK #7 tid=1
+=== 1_11 EXCCHECK-CALL #8 tid=1 table=0x40c360 slot228=0x405710 ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher rdi=0x40c348
+=== 1_11 EXC-CHECK #8 tid=1
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+=== 1_11 EXCCHECK-CALL #9 tid=1 table=0x40c360 slot228=0x405710 ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher rdi=0x40c348
+=== 1_11 EXCCHECK-CALL #10 tid=1 table=0x40c360 slot228=0x405710 ls::(anonymous namespace)::host_native_ExceptionCheck(JNIEnv_*) in section .text of /var/home/xvolfic/roblox-android-executor/build/src/rbx_launcher rdi=0x40c348
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7ffff1864eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x40c348, receiver=0x73000000)
+=== 1_11 LOOP-ENTER #24 tid=1 rsp=0x7fffffffce98 ret=0x7ffff4a90cb0 rel=0x5ed0cb0
+#0  0x00007ffff0b69f74 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff4a90cb0 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0cacdf5 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff18654c7 in Java_com_roblox_client_startup_MainGameActivity_nativeAppBridgeSetInitParams () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x0000000000404e00 in main ()
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7ffff0cac035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x40c348, receiver=0x73000000)
+=== 1_11 PTHREAD-CREATE #1 tid=1 start=0x7ffff0ba01af rel=0x1fe01af arg=0x7fffae6c1580 No symbol matches 0x7ffff0ba01af.
+#0  0x00007fffeeb6c380 in pthread_create () from build/android_stubs/libc.so
+#1  0x00007ffff4a8f6b9 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff567d418 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff17c9a31 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff06cee46 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_11 PTHREAD-CREATE #2 tid=1 start=0x7ffff0ba01af rel=0x1fe01af arg=0x7fffae6c1580 No symbol matches 0x7ffff0ba01af.
+#0  0x00007ffff7aa5e7f in pthread_create@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007ffff4a8f6b9 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff567d418 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff17c9a31 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff06cee46 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+[New Thread 0x7fffae00f6c0 (LWP 9801) (id 2)]
+=== 1_11 PTHREAD-CREATE #3 tid=2 start=0x7ffff5566a3c rel=0x69a6a3c arg=0x7fffaeea0220 No symbol matches 0x7ffff5566a3c.
+#0  0x00007fffeeb6c380 in pthread_create () from build/android_stubs/libc.so
+#1  0x00007ffff0bdcadf in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0bdc46f in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0bdc41c in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0cae265 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_11 PTHREAD-CREATE #4 tid=2 start=0x7ffff5566a3c rel=0x69a6a3c arg=0x7fffaeea0220 No symbol matches 0x7ffff5566a3c.
+#0  0x00007ffff7aa5e7f in pthread_create@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007ffff0bdcadf in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0bdc46f in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0bdc41c in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0cae265 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+[New Thread 0x7fffad80e6c0 (LWP 9802) (id 3)]
+[Thread 0x7fffad80e6c0 (LWP 9802) (id 3) exited]
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7ffff0c78f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x40c348, receiver=0x73000000)
+=== 1_11 PTHREAD-CREATE #5 tid=2 start=0x7ffff4c642eb rel=0x60a42eb arg=0x7fffaf500950 No symbol matches 0x7ffff4c642eb.
+#0  0x00007fffeeb6c380 in pthread_create () from build/android_stubs/libc.so
+#1  0x00007ffff4c63631 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff4c63332 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0c8c5d7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0c8a39d in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_11 PTHREAD-CREATE #6 tid=2 start=0x7ffff4c642eb rel=0x60a42eb arg=0x7fffaf500950 No symbol matches 0x7ffff4c642eb.
+#0  0x00007ffff7aa5e7f in pthread_create@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007ffff4c63631 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff4c63332 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0c8c5d7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0c8a39d in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+[New Thread 0x7fffad00d6c0 (LWP 9803) (id 4)]
+=== 1_11 PTHREAD-CREATE #7 tid=2 start=0x7ffff1881e90 rel=0x2cc1e90 arg=0x7fffaf1d0400 No symbol matches 0x7ffff1881e90.
+#0  0x00007fffeeb6c380 in pthread_create () from build/android_stubs/libc.so
+#1  0x00007ffff0bd67a6 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0bd6722 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0c1eabc in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0c1e788 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_11 PTHREAD-CREATE #8 tid=2 start=0x7ffff1881e90 rel=0x2cc1e90 arg=0x7fffaf1d0400 No symbol matches 0x7ffff1881e90.
+#0  0x00007ffff7aa5e7f in pthread_create@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007ffff0bd67a6 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0bd6722 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0c1eabc in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0c1e788 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+[New Thread 0x7fffac80c6c0 (LWP 9804) (id 5)]
+=== 1_11 PTHREAD-CREATE #9 tid=2 start=0x7ffff0ba6f02 rel=0x1fe6f02 arg=0x7fffaf500560 No symbol matches 0x7ffff0ba6f02.
+#0  0x00007fffeeb6c380 in pthread_create () from build/android_stubs/libc.so
+#1  0x00007ffff0ba5bd9 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0ba5b25 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff19bdb3b in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff4a25431 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_11 PTHREAD-CREATE #10 tid=2 start=0x7ffff0ba6f02 rel=0x1fe6f02 arg=0x7fffaf500560 No symbol matches 0x7ffff0ba6f02.
+#0  0x00007ffff7aa5e7f in pthread_create@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007ffff0ba5bd9 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0ba5b25 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff19bdb3b in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff4a25431 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+[New Thread 0x7fffa7fff6c0 (LWP 9805) (id 6)]
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7ffff0f8e6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x40c348, receiver=0x73000000)
+=== 1_11 PTHREAD-CREATE #11 tid=6 start=0x7ffff0ca00e5 rel=0x20e00e5 arg=0x7fffaf9d00e0 No symbol matches 0x7ffff0ca00e5.
+#0  0x00007fffeeb6c380 in pthread_create () from build/android_stubs/libc.so
+#1  0x00007ffff0c78427 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0c78286 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0c780e2 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0c77f75 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+[stub] libandroid: ANativeWindow_fromSurface called
+=== 1_11 PTHREAD-CREATE #12 tid=6 start=0x7ffff0ca00e5 rel=0x20e00e5 arg=0x7fffaf9d00e0 No symbol matches 0x7ffff0ca00e5.
+#0  0x00007ffff7aa5e7f in pthread_create@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007ffff0c78427 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0c78286 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0c780e2 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0c77f75 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+[New Thread 0x7fffad80e6c0 (LWP 9806) (id 7)]
+
+Thread 7 "HttpClient" received signal SIGSEGV, Segmentation fault.
+[Switching to thread 7 (Thread 0x7fffad80e6c0 (LWP 9806))]
+0x00007ffff0b69f9b in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_11 STOP ===
+=== 1_11 STOP-SIGNAL = 11
+=== 1_11 FAULT-ADDR = 0x7fffad00ef98 RSP = 0x7fffad00efa0 RBP = 0x7fffad00f070 FAULT-MINUS-RSP = -8
+=== 1_11 RIP = 0x7ffff0b69f9b RIP-BASE = 0x1fa9f9b
+=== 1_11 LOOP-ENTRIES-OBSERVED = 24 (>=24 disables the counter)
+=== 1_11 EXC-SEEN = {'EXC-CHECK': 8}
+=== 1_11 THREAD7-EXC-COUNT = 0
+=== 1_11 THREADS ===
+  Id   Target Id                                     Frame 
+  1    Thread 0x7ffff79b3780 (LWP 9794) "Main"       0x00007ffff7b28f0d in syscall () from /lib64/libc.so.6
+  2    Thread 0x7fffae00f6c0 (LWP 9801) "Main"       0x00007ffff0b69f9b in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+  4    Thread 0x7fffad00d6c0 (LWP 9803) "Main"       0x00007ffff7aae332 in __syscall_cancel_arch () from /lib64/libc.so.6
+  5    Thread 0x7fffac80c6c0 (LWP 9804) "Main"       0x00007ffff7b28f0d in syscall () from /lib64/libc.so.6
+  6    Thread 0x7fffa7fff6c0 (LWP 9805) "HttpClient" 0x00007ffff7aae332 in __syscall_cancel_arch () from /lib64/libc.so.6
+* 7    Thread 0x7fffad80e6c0 (LWP 9806) "HttpClient" 0x00007ffff0b69f9b in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_11 RBPCHAIN 0 rbp=0x7fffad00f070 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 1 rbp=0x7fffad00f150 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 2 rbp=0x7fffad00f230 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 3 rbp=0x7fffad00f310 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 4 rbp=0x7fffad00f3f0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 5 rbp=0x7fffad00f4d0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 6 rbp=0x7fffad00f5b0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 7 rbp=0x7fffad00f690 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 8 rbp=0x7fffad00f770 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 9 rbp=0x7fffad00f850 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 10 rbp=0x7fffad00f930 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 11 rbp=0x7fffad00fa10 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 12 rbp=0x7fffad00faf0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 13 rbp=0x7fffad00fbd0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 14 rbp=0x7fffad00fcb0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 15 rbp=0x7fffad00fd90 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 16 rbp=0x7fffad00fe70 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 17 rbp=0x7fffad00ff50 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 18 rbp=0x7fffad010030 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 19 rbp=0x7fffad010110 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 20 rbp=0x7fffad0101f0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 21 rbp=0x7fffad0102d0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 22 rbp=0x7fffad0103b0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 23 rbp=0x7fffad010490 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 24 rbp=0x7fffad010570 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 25 rbp=0x7fffad010650 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 26 rbp=0x7fffad010730 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 27 rbp=0x7fffad010810 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 28 rbp=0x7fffad0108f0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 29 rbp=0x7fffad0109d0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 30 rbp=0x7fffad010ab0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 31 rbp=0x7fffad010b90 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 32 rbp=0x7fffad010c70 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 33 rbp=0x7fffad010d50 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 34 rbp=0x7fffad010e30 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 35 rbp=0x7fffad010f10 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 36 rbp=0x7fffad010ff0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 37 rbp=0x7fffad0110d0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 38 rbp=0x7fffad0111b0 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RBPCHAIN 39 rbp=0x7fffad011290 ret=0x7ffff0b6a01a rel=0x1faa01a
+=== 1_11 RIP-WINDOW ===
+   0x7ffff0b69f8b:	(bad)
+   0x7ffff0b69f8c:	mov    %rax,-0x18(%rbp)
+   0x7ffff0b69f90:	lea    -0xc0(%rbp),%rdi
+   0x7ffff0b69f97:	xor    %esi,%esi
+   0x7ffff0b69f99:	xor    %edx,%edx
+=> 0x7ffff0b69f9b:	call   0x7ffff17c9e30
+   0x7ffff0b69fa0:	test   %al,%al
+   0x7ffff0b69fa2:	je     0x7ffff0b6a000
+=== 1_11 REGS ===
+rdi            0x7fffad00efb0      140736095907760
+rsi            0x0                 0
+rdx            0x0                 0
+rcx            0x7ffff7bae7c0      140737349609408
+rax            0x5a5a5a5a5a5a5a5a  6510615555426900570
+rbx            0x40c348            4244296
+rbp            0x7fffad00f070      0x7fffad00f070
+rsp            0x7fffad00efa0      0x7fffad00efa0
+r8             0x7fffafae1080      140736140808320
+r9             0x0                 0
+r12            0x7fffeeb91050      140737198493776
+r13            0x7fffad80cf31      140736104288049
+r14            0x7fffeeb91050      140737198493776
+r15            0x7fffeeb91050      140737198493776
+=== 1_11 ALL-BT ===
+
+Thread 7 (Thread 0x7fffad80e6c0 (LWP 9806) "HttpClient"):
+#0  0x00007ffff0b69f9b in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#7  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+
+Thread 6 (Thread 0x7fffa7fff6c0 (LWP 9805) "HttpClient"):
+#0  0x00007ffff7aae332 in __syscall_cancel_arch () from /lib64/libc.so.6
+#1  0x00007ffff7b1cc85 in poll () from /lib64/libc.so.6
+#2  0x00007ffff0bb9d3b in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff1ac1aa2 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0bb9263 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff0bb91cd in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff0ba7457 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#7  0x00007ffff0ba6f52 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+
+Thread 5 (Thread 0x7fffac80c6c0 (LWP 9804) "Main"):
+#0  0x00007ffff7b28f0d in syscall () from /lib64/libc.so.6
+#1  0x00007fffeeb75703 in syscall () from build/android_stubs/libc.so
+#2  0x00007ffff17c2dba in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff17cf5ea in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff17c5daf in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff17ca3aa in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff1896a41 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#7  0x00007ffff0c1fd01 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+
+Thread 4 (Thread 0x7fffad00d6c0 (LWP 9803) "Main"):
+#0  0x00007ffff7aae332 in __syscall_cancel_arch () from /lib64/libc.so.6
+#1  0x00007ffff7aa2889 in __futex_abstimed_wait_cancelable64 () from /lib64/libc.so.6
+#2  0x00007ffff7aa5302 in pthread_cond_timedwait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#3  0x00007ffff17e47bb in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff4c634b0 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff4c6433b in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff7aa5c42 in start_thread () from /lib64/libc.so.6
+#7  0x00007ffff7b2b19c in __clone3 () from /lib64/libc.so.6
+
+Thread 2 (Thread 0x7fffae00f6c0 (LWP 9801) "Main"):
+#0  0x00007ffff0b69f9b in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#7  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+
+Thread 1 (Thread 0x7ffff79b3780 (LWP 9794) "Main"):
+#0  0x00007ffff7b28f0d in syscall () from /lib64/libc.so.6
+#1  0x00007fffeeb75703 in syscall () from build/android_stubs/libc.so
+#2  0x00007ffff17c2e26 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff17cf5ea in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff17c5daf in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff17ca3aa in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff1896a41 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#7  0x00007ffff0ba0131 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
