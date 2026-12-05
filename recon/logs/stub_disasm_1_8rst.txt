@@ -1,0 +1,101 @@
+=== 1_8rst POST-FIX STUB SYMBOLS ===
+0000000000023550 T closedir
+0000000000012420 T fstat
+0000000000012ae0 T longjmp
+00000000000121e0 T lstat
+00000000000230f0 T opendir
+0000000000017cd0 T pthread_attr_init
+000000000000e2e0 T pthread_cond_init
+000000000000da60 T pthread_mutex_init
+000000000000f640 T pthread_sigmask
+0000000000023320 T readdir
+00000000000255b0 T select
+00000000000128a0 T setjmp
+0000000000025670 T sigaction
+0000000000025a20 T sigemptyset
+0000000000025a30 T sigfillset
+0000000000011fa0 T stat
+
+=== sigaction === 
+0000000000025670 <sigaction>:
+   25670:	53                   	push   %rbx
+   25671:	89 f9                	mov    %edi,%ecx
+   25673:	48 89 d3             	mov    %rdx,%rbx
+   25676:	48 81 ec 50 01 00 00 	sub    $0x150,%rsp
+   2567d:	0f b6 05 c4 ef 00 00 	movzbl 0xefc4(%rip),%eax        # 34648 <_ZGVZ9sigactionE1g>
+   25684:	84 c0                	test   %al,%al
+   25686:	0f 84 e4 00 00 00    	je     25770 <sigaction+0x100>
+   2568c:	48 8b 05 bd ef 00 00 	mov    0xefbd(%rip),%rax        # 34650 <_ZZ9sigactionE1g>
+   25693:	48 85 f6             	test   %rsi,%rsi
+   25696:	0f 84 34 01 00 00    	je     257d0 <sigaction+0x160>
+   2569c:	48 8b 56 08          	mov    0x8(%rsi),%rdx
+   256a0:	66 0f ef c0          	pxor   %xmm0,%xmm0
+   256a4:	48 c7 84 24 90 00 00 	movq   $0x0,0x90(%rsp)
+   256ab:	00 00 00 00 00 
+   256b0:	0f 29 44 24 20       	movaps %xmm0,0x20(%rsp)
+   256b5:	48 89 54 24 10       	mov    %rdx,0x10(%rsp)
+   256ba:	8b 16                	mov    (%rsi),%edx
+   256bc:	0f 29 44 24 30       	movaps %xmm0,0x30(%rsp)
+   256c1:	89 94 24 98 00 00 00 	mov    %edx,0x98(%rsp)
+   256c8:	48 8b 56 18          	mov    0x18(%rsi),%rdx
+   256cc:	0f 29 44 24 40       	movaps %xmm0,0x40(%rsp)
+   256d1:	48 89 94 24 a0 00 00 	mov    %rdx,0xa0(%rsp)
+   256d8:	00 
+   256d9:	48 8b 56 10          	mov    0x10(%rsi),%rdx
+   256dd:	0f 29 44 24 50       	movaps %xmm0,0x50(%rsp)
+   256e2:	48 89 54 24 18       	mov    %rdx,0x18(%rsp)
+   256e7:	0f 29 44 24 60       	movaps %xmm0,0x60(%rsp)
+   256ec:	0f 29 44 24 70       	movaps %xmm0,0x70(%rsp)
+   256f1:	0f 29 84 24 80 00 00 	movaps %xmm0,0x80(%rsp)
+   256f8:	00 
+
+=== pthread_sigmask ===
+000000000000f640 <pthread_sigmask>:
+    f640:	53                   	push   %rbx
+    f641:	89 f9                	mov    %edi,%ecx
+    f643:	48 89 d3             	mov    %rdx,%rbx
+    f646:	48 81 ec 10 01 00 00 	sub    $0x110,%rsp
+    f64d:	0f b6 05 f4 45 02 00 	movzbl 0x245f4(%rip),%eax        # 33c48 <_ZGVZ15pthread_sigmaskE1g>
+    f654:	84 c0                	test   %al,%al
+    f656:	0f 84 d4 00 00 00    	je     f730 <pthread_sigmask+0xf0>
+    f65c:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    f660:	48 8b 05 e9 45 02 00 	mov    0x245e9(%rip),%rax        # 33c50 <_ZZ15pthread_sigmaskE1g>
+    f667:	0f 29 44 24 10       	movaps %xmm0,0x10(%rsp)
+    f66c:	0f 29 44 24 20       	movaps %xmm0,0x20(%rsp)
+    f671:	0f 29 44 24 30       	movaps %xmm0,0x30(%rsp)
+    f676:	0f 29 44 24 40       	movaps %xmm0,0x40(%rsp)
+    f67b:	0f 29 44 24 50       	movaps %xmm0,0x50(%rsp)
+    f680:	0f 29 44 24 60       	movaps %xmm0,0x60(%rsp)
+    f685:	0f 29 44 24 70       	movaps %xmm0,0x70(%rsp)
+    f68a:	0f 29 84 24 80 00 00 	movaps %xmm0,0x80(%rsp)
+    f691:	00 
+    f692:	0f 29 84 24 90 00 00 	movaps %xmm0,0x90(%rsp)
+    f699:	00 
+    f69a:	0f 29 84 24 a0 00 00 	movaps %xmm0,0xa0(%rsp)
+    f6a1:	00 
+    f6a2:	0f 29 84 24 b0 00 00 	movaps %xmm0,0xb0(%rsp)
+    f6a9:	00 
+    f6aa:	0f 29 84 24 c0 00 00 	movaps %xmm0,0xc0(%rsp)
+    f6b1:	00 
+    f6b2:	0f 29 84 24 d0 00 00 	movaps %xmm0,0xd0(%rsp)
+    f6b9:	00 
+
+=== sigemptyset ===
+0000000000025a20 <sigemptyset>:
+   25a20:	48 85 ff             	test   %rdi,%rdi
+   25a23:	74 07                	je     25a2c <sigemptyset+0xc>
+   25a25:	48 c7 07 00 00 00 00 	movq   $0x0,(%rdi)
+   25a2c:	31 c0                	xor    %eax,%eax
+   25a2e:	c3                   	ret
+
+Disassembly of section .fini:
+
+=== sigfillset ===
+0000000000025a30 <sigfillset>:
+   25a30:	48 85 ff             	test   %rdi,%rdi
+   25a33:	74 07                	je     25a3c <sigfillset+0xc>
+   25a35:	48 c7 07 ff ff ff ff 	movq   $0xffffffffffffffff,(%rdi)
+   25a3c:	31 c0                	xor    %eax,%eax
+   25a3e:	c3                   	ret
+
+Disassembly of section .fini:

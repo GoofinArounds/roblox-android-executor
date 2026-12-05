@@ -1,0 +1,37 @@
+=== 1_8rst PREFLIGHT IMPORTS 2026-12-05T01:43:56Z HEAD a6ea6ae7a5e2b04ca42dc2cd82b0b48dc9a2cd72 ===
+total unique UND syms: 582
+--- pthread ---
+pthread_attr_destroy
+pthread_attr_getstack
+pthread_attr_init
+pthread_attr_setdetachstate
+pthread_attr_setschedparam
+pthread_attr_setstacksize
+pthread_cond_broadcast
+pthread_cond_destroy
+pthread_cond_init
+pthread_cond_signal
+pthread_cond_timedwait
+pthread_cond_wait
+pthread_mutex_destroy
+pthread_mutex_init
+pthread_mutex_lock
+pthread_mutex_trylock
+pthread_mutex_unlock
+--- stat/dir/select ---
+closedir
+fstat
+lstat
+opendir
+readdir
+select
+stat
+--- signal ---
+pthread_sigmask
+sigaction
+sigemptyset
+sigfillset
+--- jump ---
+longjmp
+setjmp
+(fd_set is a type; select is the imported symbol)

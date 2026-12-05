@@ -1,0 +1,1862 @@
+=== 1_8rst ALLOC SITES libroblox.unpacked.so ===
+
+########## pthread_mutex_init  total_callsites=34 ##########
+--- callsite 1 at 1f33815:	call   6abf960 <pth
+ 1f337b9:	lea    0x531bbf0(%rip),%rdi        # 724f3b0 <__stop_ls_rbx_dyninit5@@Base+0x17dff8>
+ 1f337c0:	lea    -0x1bc05cd(%rip),%rsi        # 3731fa <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x179eff6>
+ 1f337c7:	call   1f337da <Java_com_roblox_client_LocalStorageManager_initStorageManagerNative@@LIBROBLOX+0x40a43a>
+ 1f337cc:	movq   $0x0,0x531bbe1(%rip)        # 724f3b8 <__stop_ls_rbx_dyninit5@@Base+0x17e000>
+ 1f337d7:	pop    %rbp
+ 1f337d8:	ret
+ 1f337d9:	int3
+ 1f337da:	push   %rbp
+ 1f337db:	mov    %rsp,%rbp
+ 1f337de:	push   %r14
+ 1f337e0:	push   %rbx
+ 1f337e1:	mov    %rsi,%r14
+ 1f337e4:	mov    %rdi,%rbx
+ 1f337e7:	mov    $0x38,%edi
+ 1f337ec:	call   1ae94ea <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x28d06>
+ 1f337f1:	mov    %rax,(%rbx)
+ 1f337f4:	lea    0x28(%rax),%rdi
+ 1f337f8:	call   6abfd40 <pthread_mutexattr_init@plt>
+ 1f337fd:	mov    (%rbx),%rdi
+ 1f33800:	add    $0x28,%rdi
+ 1f33804:	mov    $0x1,%esi
+ 1f33809:	call   6abfd50 <pthread_mutexattr_settype@plt>
+ 1f3380e:	mov    (%rbx),%rdi
+ 1f33811:	lea    0x28(%rdi),%rsi
+ 1f33815:	call   6abf960 <pthread_mutex_init@plt>
+ 1f3381a:	mov    (%rbx),%rax
+ 1f3381d:	mov    %r14,0x30(%rax)
+ 1f33821:	pop    %rbx
+--- callsite 2 at 1ff7b1b:	call   6abf960 <pth
+ 1ff7aac:	mov    $0x1,%edi
+ 1ff7ab1:	mov    $0xa8,%esi
+ 1ff7ab6:	call   *(%rax)
+ 1ff7ab8:	mov    %rax,-0x38(%rbp)
+ 1ff7abc:	test   %rax,%rax
+ 1ff7abf:	je     1ff7bf5 <Java_com_roblox_engine_jni_NativeGLInterface_nativeUpdateAdapterInit@@LIBROBLOX+0x7378>
+ 1ff7ac5:	mov    %rax,%r12
+ 1ff7ac8:	mov    -0x39(%rbp),%al
+ 1ff7acb:	mov    %al,%r13b
+ 1ff7ace:	inc    %r13d
+ 1ff7ad1:	movq   $0x0,(%r12)
+ 1ff7ad9:	mov    %r15d,0x94(%r12)
+ 1ff7ae1:	movl   $0x1,0x9c(%r12)
+ 1ff7aed:	xor    %eax,%eax
+ 1ff7aef:	mov    %eax,0x48(%r12)
+ 1ff7af4:	mov    %r14d,0x4c(%r12)
+ 1ff7af9:	mov    %r13d,0x50(%r12)
+ 1ff7afe:	xorps  %xmm0,%xmm0
+ 1ff7b01:	movups %xmm0,0x54(%r12)
+ 1ff7b07:	movups %xmm0,0x64(%r12)
+ 1ff7b0d:	mov    %eax,0x74(%r12)
+ 1ff7b12:	mov    %r12,%rdi
+ 1ff7b15:	add    $0x10,%rdi
+ 1ff7b19:	xor    %esi,%esi
+ 1ff7b1b:	call   6abf960 <pthread_mutex_init@plt>
+ 1ff7b20:	xor    %edi,%edi
+ 1ff7b22:	mov    $0x80000,%esi
+ 1ff7b27:	call   6ac0550 <eventfd@plt>
+--- callsite 3 at 201659d:	call   6abf960 <pth
+ 201654c:	mov    %r12,%rdi
+ 201654f:	call   2cbed6c <Java_com_roblox_universalapp_widgets_JNIWidgetDataProtocol_getRecentlyPlayedWidgetVariant@@LIBROBLOX+0xf9b1>
+ 2016554:	jmp    2016559 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeSetPlatformHeadersWithIdfa@@LIBROBLOX+0x19981>
+ 2016556:	mov    %rax,%r15
+ 2016559:	mov    %r14,%rdi
+ 201655c:	call   2cbed46 <Java_com_roblox_universalapp_widgets_JNIWidgetDataProtocol_getRecentlyPlayedWidgetVariant@@LIBROBLOX+0xf98b>
+ 2016561:	jmp    2016566 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeSetPlatformHeadersWithIdfa@@LIBROBLOX+0x1998e>
+ 2016563:	mov    %rax,%r15
+ 2016566:	lea    0x20(%rbx),%rdi
+ 201656a:	call   1b07228 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0xafc8>
+ 201656f:	add    $0x10,%rbx
+ 2016573:	mov    %rbx,%rdi
+ 2016576:	call   2cbeda4 <Java_com_roblox_universalapp_widgets_JNIWidgetDataProtocol_getRecentlyPlayedWidgetVariant@@LIBROBLOX+0xf9e9>
+ 201657b:	mov    %r15,%rdi
+ 201657e:	call   2c705b0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x72860>
+ 2016583:	int3
+ 2016584:	push   %rbp
+ 2016585:	mov    %rsp,%rbp
+ 2016588:	push   %rbx
+ 2016589:	sub    $0x48,%rsp
+ 201658d:	mov    0x4fe006c(%rip),%rbx        # 6ff6600 <strncat@plt+0x534ea0>
+ 2016594:	mov    (%rbx),%rax
+ 2016597:	mov    %rax,-0x10(%rbp)
+ 201659b:	xor    %esi,%esi
+ 201659d:	call   6abf960 <pthread_mutex_init@plt>
+ 20165a2:	test   %eax,%eax
+ 20165a4:	jne    20165b6 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeSetPlatformHeadersWithIdfa@@LIBROBLOX+0x199de>
+ 20165a6:	mov    (%rbx),%rax
+--- callsite 4 at 201660c:	call   6abf960 <pth
+ 20165b6:	lea    -0x1adbfe6(%rip),%rdx        # 53a5d7 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x15d7c19>
+ 20165bd:	lea    -0x48(%rbp),%rbx
+ 20165c1:	mov    %rbx,%rdi
+ 20165c4:	mov    %eax,%esi
+ 20165c6:	call   2cbe442 <Java_com_roblox_universalapp_widgets_JNIWidgetDataProtocol_getRecentlyPlayedWidgetVariant@@LIBROBLOX+0xf087>
+ 20165cb:	mov    %rbx,%rdi
+ 20165ce:	call   2cbe388 <Java_com_roblox_universalapp_widgets_JNIWidgetDataProtocol_getRecentlyPlayedWidgetVariant@@LIBROBLOX+0xefcd>
+ 20165d3:	call   6ac10b0 <__stack_chk_fail@plt>
+ 20165d8:	mov    %rax,%rbx
+ 20165db:	lea    -0x48(%rbp),%rdi
+ 20165df:	call   2cbe494 <Java_com_roblox_universalapp_widgets_JNIWidgetDataProtocol_getRecentlyPlayedWidgetVariant@@LIBROBLOX+0xf0d9>
+ 20165e4:	mov    %rbx,%rdi
+ 20165e7:	call   2c705b0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x72860>
+ 20165ec:	push   %rbp
+ 20165ed:	mov    %rsp,%rbp
+ 20165f0:	push   %r15
+ 20165f2:	push   %r14
+ 20165f4:	push   %rbx
+ 20165f5:	sub    $0x48,%rsp
+ 20165f9:	mov    %rdi,%rbx
+ 20165fc:	mov    0x4fdfffd(%rip),%r15        # 6ff6600 <strncat@plt+0x534ea0>
+ 2016603:	mov    (%r15),%rax
+ 2016606:	mov    %rax,-0x20(%rbp)
+ 201660a:	xor    %esi,%esi
+ 201660c:	call   6abf960 <pthread_mutex_init@plt>
+ 2016611:	test   %eax,%eax
+ 2016613:	jne    2016638 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeSetPlatformHeadersWithIdfa@@LIBROBLOX+0x19a60>
+ 2016615:	lea    0x28(%rbx),%rdi
+
+########## pthread_cond_init  total_callsites=18 ##########
+--- callsite 1 at 201661b:	call   6abf970 <pth
+ 20165cb:	mov    %rbx,%rdi
+ 20165ce:	call   2cbe388 <Java_com_roblox_universalapp_widgets_JNIWidgetDataProtocol_getRecentlyPlayedWidgetVariant@@LIBROBLOX+0xefcd>
+ 20165d3:	call   6ac10b0 <__stack_chk_fail@plt>
+ 20165d8:	mov    %rax,%rbx
+ 20165db:	lea    -0x48(%rbp),%rdi
+ 20165df:	call   2cbe494 <Java_com_roblox_universalapp_widgets_JNIWidgetDataProtocol_getRecentlyPlayedWidgetVariant@@LIBROBLOX+0xf0d9>
+ 20165e4:	mov    %rbx,%rdi
+ 20165e7:	call   2c705b0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x72860>
+ 20165ec:	push   %rbp
+ 20165ed:	mov    %rsp,%rbp
+ 20165f0:	push   %r15
+ 20165f2:	push   %r14
+ 20165f4:	push   %rbx
+ 20165f5:	sub    $0x48,%rsp
+ 20165f9:	mov    %rdi,%rbx
+ 20165fc:	mov    0x4fdfffd(%rip),%r15        # 6ff6600 <strncat@plt+0x534ea0>
+ 2016603:	mov    (%r15),%rax
+ 2016606:	mov    %rax,-0x20(%rbp)
+ 201660a:	xor    %esi,%esi
+ 201660c:	call   6abf960 <pthread_mutex_init@plt>
+ 2016611:	test   %eax,%eax
+ 2016613:	jne    2016638 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeSetPlatformHeadersWithIdfa@@LIBROBLOX+0x19a60>
+ 2016615:	lea    0x28(%rbx),%rdi
+ 2016619:	xor    %esi,%esi
+ 201661b:	call   6abf970 <pthread_cond_init@plt>
+ 2016620:	test   %eax,%eax
+ 2016622:	jne    2016655 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeSetPlatformHeadersWithIdfa@@LIBROBLOX+0x19a7d>
+ 2016624:	mov    (%r15),%rax
+--- callsite 2 at 27d9dee:	call   6abf970 <pth
+ 27d9d87:	mov    %rsi,%rdi
+ 27d9d8a:	call   27db9c0 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x19d5a>
+ 27d9d8f:	test   %rax,%rax
+ 27d9d92:	je     27d9e3a <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x181d4>
+ 27d9d98:	mov    %rax,%r14
+ 27d9d9b:	lea    -0x22be249(%rip),%rsi        # 51bb59 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x15f6697>
+ 27d9da2:	mov    $0x108,%edi
+ 27d9da7:	mov    $0x220,%edx
+ 27d9dac:	call   27d1e70 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x1020a>
+ 27d9db1:	test   %rax,%rax
+ 27d9db4:	je     27d9e3a <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x181d4>
+ 27d9dba:	mov    %rax,%rbx
+ 27d9dbd:	mov    %r14,0x8(%rax)
+ 27d9dc1:	lea    0x30(%rax),%rdi
+ 27d9dc5:	xor    %esi,%esi
+ 27d9dc7:	call   6abf960 <pthread_mutex_init@plt>
+ 27d9dcc:	lea    0xb0(%rbx),%rdi
+ 27d9dd3:	xor    %esi,%esi
+ 27d9dd5:	call   6abf960 <pthread_mutex_init@plt>
+ 27d9dda:	lea    0x58(%rbx),%rdi
+ 27d9dde:	xor    %esi,%esi
+ 27d9de0:	call   6abf960 <pthread_mutex_init@plt>
+ 27d9de5:	lea    0xd8(%rbx),%rdi
+ 27d9dec:	xor    %esi,%esi
+ 27d9dee:	call   6abf970 <pthread_cond_init@plt>
+ 27d9df3:	mov    %rbx,%rdi
+ 27d9df6:	sub    $0xffffffffffffff80,%rdi
+ 27d9dfa:	xor    %esi,%esi
+--- callsite 3 at 27d9dfc:	call   6abf970 <pth
+ 27d9d98:	mov    %rax,%r14
+ 27d9d9b:	lea    -0x22be249(%rip),%rsi        # 51bb59 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x15f6697>
+ 27d9da2:	mov    $0x108,%edi
+ 27d9da7:	mov    $0x220,%edx
+ 27d9dac:	call   27d1e70 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x1020a>
+ 27d9db1:	test   %rax,%rax
+ 27d9db4:	je     27d9e3a <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x181d4>
+ 27d9dba:	mov    %rax,%rbx
+ 27d9dbd:	mov    %r14,0x8(%rax)
+ 27d9dc1:	lea    0x30(%rax),%rdi
+ 27d9dc5:	xor    %esi,%esi
+ 27d9dc7:	call   6abf960 <pthread_mutex_init@plt>
+ 27d9dcc:	lea    0xb0(%rbx),%rdi
+ 27d9dd3:	xor    %esi,%esi
+ 27d9dd5:	call   6abf960 <pthread_mutex_init@plt>
+ 27d9dda:	lea    0x58(%rbx),%rdi
+ 27d9dde:	xor    %esi,%esi
+ 27d9de0:	call   6abf960 <pthread_mutex_init@plt>
+ 27d9de5:	lea    0xd8(%rbx),%rdi
+ 27d9dec:	xor    %esi,%esi
+ 27d9dee:	call   6abf970 <pthread_cond_init@plt>
+ 27d9df3:	mov    %rbx,%rdi
+ 27d9df6:	sub    $0xffffffffffffff80,%rdi
+ 27d9dfa:	xor    %esi,%esi
+ 27d9dfc:	call   6abf970 <pthread_cond_init@plt>
+ 27d9e01:	mov    %r15d,%edi
+ 27d9e04:	shl    $0x3,%rdi
+ 27d9e08:	lea    -0x22be2b6(%rip),%rsi        # 51bb59 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x15f6697>
+--- callsite 4 at 2a65179:	call   6abf970 <pth
+ 2a65126:	call   6abf910 <pthread_mutex_destroy@plt>
+ 2a6512b:	mov    (%rbx),%rdi
+ 2a6512e:	lea    -0x27906a1(%rip),%rsi        # 2d4a94 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x183d75c>
+ 2a65135:	mov    $0x97,%edx
+ 2a6513a:	call   27d2120 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x104ba>
+ 2a6513f:	movq   $0x0,(%rbx)
+ 2a65146:	add    $0x8,%rsp
+ 2a6514a:	pop    %rbx
+ 2a6514b:	pop    %rbp
+ 2a6514c:	ret
+ 2a6514d:	nopl   (%rax)
+ 2a65150:	push   %rbp
+ 2a65151:	mov    %rsp,%rbp
+ 2a65154:	push   %rbx
+ 2a65155:	push   %rax
+ 2a65156:	lea    -0x27906c9(%rip),%rsi        # 2d4a94 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x183d75c>
+ 2a6515d:	mov    $0x30,%edi
+ 2a65162:	mov    $0x9f,%edx
+ 2a65167:	call   27d1e70 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x1020a>
+ 2a6516c:	test   %rax,%rax
+ 2a6516f:	je     2a65196 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x2a3530>
+ 2a65171:	mov    %rax,%rbx
+ 2a65174:	mov    %rax,%rdi
+ 2a65177:	xor    %esi,%esi
+ 2a65179:	call   6abf970 <pthread_cond_init@plt>
+ 2a6517e:	test   %eax,%eax
+ 2a65180:	je     2a65198 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x2a3532>
+ 2a65182:	lea    -0x27906f5(%rip),%rsi        # 2d4a94 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x183d75c>
+
+########## pthread_attr_init  total_callsites=8 ##########
+--- callsite 1 at 2a64eb4:	call   6abfd00 <pth
+ 2a64e74:	pop    %rbp
+ 2a64e75:	jmp    27d2120 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x104ba>
+ 2a64e7a:	ret
+ 2a64e7b:	int3
+ 2a64e7c:	int3
+ 2a64e7d:	int3
+ 2a64e7e:	int3
+ 2a64e7f:	int3
+ 2a64e80:	push   %rbp
+ 2a64e81:	mov    %rsp,%rbp
+ 2a64e84:	push   %r15
+ 2a64e86:	push   %r14
+ 2a64e88:	push   %r12
+ 2a64e8a:	push   %rbx
+ 2a64e8b:	sub    $0x40,%rsp
+ 2a64e8f:	mov    %rdi,%r14
+ 2a64e92:	lea    -0x2790405(%rip),%rsi        # 2d4a94 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x183d75c>
+ 2a64e99:	mov    $0x8,%edi
+ 2a64e9e:	mov    $0x29,%edx
+ 2a64ea3:	call   27d1e70 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x1020a>
+ 2a64ea8:	mov    %rax,%rbx
+ 2a64eab:	test   %rax,%rax
+ 2a64eae:	je     2a64ef7 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x2a3291>
+ 2a64eb0:	lea    -0x58(%rbp),%rdi
+ 2a64eb4:	call   6abfd00 <pthread_attr_init@plt>
+ 2a64eb9:	cmpl   $0x0,0x48(%r14)
+ 2a64ebe:	jne    2a64ece <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x2a3268>
+ 2a64ec0:	lea    -0x58(%rbp),%rdi
+--- callsite 2 at 2c010ff:	call   6abfd00 <pth
+ 2c01090:	call   6ac11d0 <pipe@plt>
+ 2c01095:	test   %eax,%eax
+ 2c01097:	je     2c010c9 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x3379>
+ 2c01099:	call   6abf750 <__errno@plt>
+ 2c0109e:	mov    (%rax),%edi
+ 2c010a0:	call   6abf800 <strerror@plt>
+ 2c010a5:	lea    -0x2949298(%rip),%rsi        # 2b7e14 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x185a3dc>
+ 2c010ac:	lea    -0x27afcf0(%rip),%rdx        # 4513c3 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x16c0e2d>
+ 2c010b3:	xor    %ebx,%ebx
+ 2c010b5:	mov    $0x6,%edi
+ 2c010ba:	mov    %rax,%rcx
+ 2c010bd:	xor    %eax,%eax
+ 2c010bf:	call   6abf6a0 <__android_log_print@plt>
+ 2c010c4:	jmp    2c0115c <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x340c>
+ 2c010c9:	mov    0x38(%rsp),%eax
+ 2c010cd:	mov    %eax,0x120(%rbx)
+ 2c010d3:	mov    0x3c(%rsp),%eax
+ 2c010d7:	mov    %eax,0x124(%rbx)
+ 2c010dd:	lea    0xefc(%rip),%rax        # 2c01fe0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x4290>
+ 2c010e4:	mov    %rax,0x170(%rbx)
+ 2c010eb:	lea    0xf1e(%rip),%rax        # 2c02010 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x42c0>
+ 2c010f2:	mov    %rax,0x178(%rbx)
+ 2c010f9:	mov    %rsp,%r12
+ 2c010fc:	mov    %r12,%rdi
+ 2c010ff:	call   6abfd00 <pthread_attr_init@plt>
+ 2c01104:	mov    %r12,%rdi
+ 2c01107:	mov    $0x1,%esi
+ 2c0110c:	call   6abfd10 <pthread_attr_setdetachstate@plt>
+--- callsite 3 at 2c02f22:	call   6abfd00 <pth
+ 2c02ed4:	push   %r15
+ 2c02ed6:	push   %r14
+ 2c02ed8:	push   %r12
+ 2c02eda:	push   %rbx
+ 2c02edb:	sub    $0x50,%rsp
+ 2c02edf:	mov    %rcx,%r14
+ 2c02ee2:	mov    %rdx,%r15
+ 2c02ee5:	mov    %rsi,%r12
+ 2c02ee8:	mov    %rdi,%rbx
+ 2c02eeb:	cmpq   $0x0,0x18(%rdi)
+ 2c02ef0:	setne  %cl
+ 2c02ef3:	mov    0x44a93ee(%rip),%rax        # 70ac2e8 <strncat@plt+0x5eab88>
+ 2c02efa:	test   %rax,%rax
+ 2c02efd:	setne  %dl
+ 2c02f00:	and    %cl,%dl
+ 2c02f02:	cmp    $0x1,%dl
+ 2c02f05:	jne    2c02f10 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x51c0>
+ 2c02f07:	lea    -0x280a327(%rip),%rdi        # 3f8be7 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x1719609>
+ 2c02f0e:	call   *%rax
+ 2c02f10:	mov    %r12,(%rbx)
+ 2c02f13:	mov    %r15,0x8(%rbx)
+ 2c02f17:	mov    %r14,0x10(%rbx)
+ 2c02f1b:	lea    -0x68(%rbp),%r14
+ 2c02f1f:	mov    %r14,%rdi
+ 2c02f22:	call   6abfd00 <pthread_attr_init@plt>
+ 2c02f27:	mov    $0x200000,%esi
+ 2c02f2c:	mov    %r14,%rdi
+ 2c02f2f:	call   6abfd20 <pthread_attr_setstacksize@plt>
+--- callsite 4 at 2c0982e:	call   6abfd00 <pth
+ 2c097cf:	sub    %ecx,%r12d
+ 2c097d2:	mov    %r13d,-0x2c(%rbp)
+ 2c097d6:	jmp    2c097f7 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0xbaa7>
+ 2c097d8:	nopl   0x0(%rax,%rax,1)
+ 2c097e0:	mov    -0x2c(%rbp),%r13d
+ 2c097e4:	inc    %r14
+ 2c097e7:	add    $0x1900,%r15
+ 2c097ee:	dec    %r12d
+ 2c097f1:	je     2c09688 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0xb938>
+ 2c097f7:	cmpq   $0x0,0x18(%r15)
+ 2c097fc:	setne  %cl
+ 2c097ff:	test   %rax,%rax
+ 2c09802:	setne  %dl
+ 2c09805:	and    %cl,%dl
+ 2c09807:	cmp    $0x1,%dl
+ 2c0980a:	jne    2c09815 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0xbac5>
+ 2c0980c:	lea    -0x2810c2c(%rip),%rdi        # 3f8be7 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x1719609>
+ 2c09813:	call   *%rax
+ 2c09815:	mov    %r14,(%r15)
+ 2c09818:	mov    %rbx,0x8(%r15)
+ 2c0981c:	lea    0x751d(%rip),%rax        # 2c10d40 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x12ff0>
+ 2c09823:	mov    %rax,0x10(%r15)
+ 2c09827:	lea    -0x80(%rbp),%r13
+ 2c0982b:	mov    %r13,%rdi
+ 2c0982e:	call   6abfd00 <pthread_attr_init@plt>
+ 2c09833:	mov    $0x200000,%esi
+ 2c09838:	mov    %r13,%rdi
+ 2c0983b:	call   6abfd20 <pthread_attr_setstacksize@plt>
+
+########## pthread_attr_getstack  total_callsites=2 ##########
+--- callsite 1 at 1af387c:	call   6ac1300 <pth
+ 1af381a:	cmpq   $0x0,0x10(%r12,%r15,1)
+ 1af3820:	je     1af3831 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x1e9bf>
+ 1af3822:	add    $0x28,%r12
+ 1af3826:	cmp    $0x1400,%r12
+ 1af382d:	jne    1af381a <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x1e9d6>
+ 1af382f:	jmp    1af389f <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x1e951>
+ 1af3831:	mov    $0xba,%edi
+ 1af3836:	xor    %eax,%eax
+ 1af3838:	call   6abfcf0 <syscall@plt>
+ 1af383d:	lea    (%r15,%r12,1),%rbx
+ 1af3841:	mov    %rax,0x10(%r12,%r15,1)
+ 1af3846:	call   2c1e4c0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x20770>
+ 1af384b:	xchg   %rax,(%r12,%r15,1)
+ 1af384f:	xor    %eax,%eax
+ 1af3851:	xchg   %al,0x8(%r12,%r15,1)
+ 1af3856:	cmpb   $0x0,0x5c4662b(%rip)        # 7739e88 <__stop_ls_rbx_dyninit5@@Base+0x668ad0>
+ 1af385d:	je     1af389f <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x1e951>
+ 1af385f:	call   6abf7f0 <pthread_self@plt>
+ 1af3864:	lea    -0x60(%rbp),%rsi
+ 1af3868:	mov    %rax,%rdi
+ 1af386b:	call   6ac12f0 <pthread_getattr_np@plt>
+ 1af3870:	lea    -0x60(%rbp),%rdi
+ 1af3874:	lea    -0x78(%rbp),%rsi
+ 1af3878:	lea    -0x80(%rbp),%rdx
+ 1af387c:	call   6ac1300 <pthread_attr_getstack@plt>
+ 1af3881:	lea    -0x60(%rbp),%rdi
+ 1af3885:	call   6abfd30 <pthread_attr_destroy@plt>
+ 1af388a:	mov    -0x78(%rbp),%rax
+--- callsite 2 at 6a60b23:	call   6ac1300 <pth
+ 6a60ac3:	push   %r12
+ 6a60ac5:	push   %rbx
+ 6a60ac6:	sub    $0x50,%rsp
+ 6a60aca:	mov    %rdi,%rbx
+ 6a60acd:	mov    0x595b2c(%rip),%r12        # 6ff6600 <strncat@plt+0x534ea0>
+ 6a60ad4:	mov    (%r12),%rax
+ 6a60ad8:	mov    %rax,-0x28(%rbp)
+ 6a60adc:	mov    0x1627c26(%rip),%edi        # 8088708 <__stop_ls_rbx_dyninit5@@Base+0xfb7350>
+ 6a60ae2:	lea    -0x5eb0107(%rip),%rsi        # bb09e2 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0xf6180e>
+ 6a60ae9:	call   6abf820 <pthread_setspecific@plt>
+ 6a60aee:	test   %eax,%eax
+ 6a60af0:	jne    6a60bc1 <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5b6f1f>
+ 6a60af6:	call   6abf7f0 <pthread_self@plt>
+ 6a60afb:	lea    -0x60(%rbp),%rsi
+ 6a60aff:	mov    %rax,%rdi
+ 6a60b02:	call   6ac12f0 <pthread_getattr_np@plt>
+ 6a60b07:	test   %eax,%eax
+ 6a60b09:	jne    6a60bb0 <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5b6f0e>
+ 6a60b0f:	xor    %eax,%eax
+ 6a60b11:	lea    -0x68(%rbp),%rsi
+ 6a60b15:	mov    %rax,(%rsi)
+ 6a60b18:	lea    -0x70(%rbp),%rdx
+ 6a60b1c:	mov    %rax,(%rdx)
+ 6a60b1f:	lea    -0x60(%rbp),%rdi
+ 6a60b23:	call   6ac1300 <pthread_attr_getstack@plt>
+ 6a60b28:	mov    %eax,%r14d
+ 6a60b2b:	lea    -0x60(%rbp),%rdi
+ 6a60b2f:	call   6abfd30 <pthread_attr_destroy@plt>
+
+########## stat  total_callsites=16 ##########
+--- callsite 1 at 1fcf261:	call   6ac01c0 <sta
+ 1fcf20c:	lea    -0x1d52116(%rip),%rsi        # 27d0fd <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x18950f3>
+ 1fcf213:	call   6a53cca <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5aa028>
+ 1fcf218:	jmp    1fcf21a <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeInitFastLog@@LIBROBLOX+0x1b26>
+ 1fcf21a:	mov    %rax,%rdi
+ 1fcf21d:	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 1fcf222:	push   %rbp
+ 1fcf223:	mov    %rsp,%rbp
+ 1fcf226:	push   %r15
+ 1fcf228:	push   %r14
+ 1fcf22a:	push   %r13
+ 1fcf22c:	push   %r12
+ 1fcf22e:	push   %rbx
+ 1fcf22f:	sub    $0xb8,%rsp
+ 1fcf236:	mov    %rsi,%r14
+ 1fcf239:	mov    %rdi,%rbx
+ 1fcf23c:	mov    0x50273bd(%rip),%r12        # 6ff6600 <strncat@plt+0x534ea0>
+ 1fcf243:	mov    (%r12),%rax
+ 1fcf247:	mov    %rax,-0x30(%rbp)
+ 1fcf24b:	testb  $0x1,(%rdi)
+ 1fcf24e:	je     1fcf256 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeInitFastLog@@LIBROBLOX+0x1b62>
+ 1fcf250:	mov    0x10(%rbx),%rdi
+ 1fcf254:	jmp    1fcf25a <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeInitFastLog@@LIBROBLOX+0x1b66>
+ 1fcf256:	lea    0x1(%rbx),%rdi
+ 1fcf25a:	lea    -0xc0(%rbp),%rsi
+ 1fcf261:	call   6ac01c0 <stat@plt>
+ 1fcf266:	test   %eax,%eax
+ 1fcf268:	je     1fcf2db <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeInitFastLog@@LIBROBLOX+0x1be7>
+ 1fcf26a:	call   6abf750 <__errno@plt>
+--- callsite 2 at 20c1193:	call   6ac01c0 <sta
+ 20c113a:	call   6a53cca <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5aa028>
+ 20c113f:	jmp    20c1141 <Java_com_roblox_universalapp_logging_JNILoggingProtocol_nativeLogRobloxTelemetryEvent@@LIBROBLOX+0x7d0d>
+ 20c1141:	mov    %rax,%rdi
+ 20c1144:	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 20c1149:	push   %rbp
+ 20c114a:	mov    %rsp,%rbp
+ 20c114d:	push   %r15
+ 20c114f:	push   %r14
+ 20c1151:	push   %r13
+ 20c1153:	push   %r12
+ 20c1155:	push   %rbx
+ 20c1156:	sub    $0xd8,%rsp
+ 20c115d:	mov    %rdx,%r15
+ 20c1160:	mov    %rsi,-0xf0(%rbp)
+ 20c1167:	mov    %rdi,%r14
+ 20c116a:	mov    0x4f3548f(%rip),%rax        # 6ff6600 <strncat@plt+0x534ea0>
+ 20c1171:	mov    (%rax),%rax
+ 20c1174:	mov    %rax,-0x30(%rbp)
+ 20c1178:	inc    %rdi
+ 20c117b:	testb  $0x1,(%r14)
+ 20c117f:	mov    %rdi,-0xf8(%rbp)
+ 20c1186:	je     20c118c <Java_com_roblox_universalapp_logging_JNILoggingProtocol_nativeLogRobloxTelemetryEvent@@LIBROBLOX+0x7d58>
+ 20c1188:	mov    0x10(%r14),%rdi
+ 20c118c:	lea    -0xc0(%rbp),%rsi
+ 20c1193:	call   6ac01c0 <stat@plt>
+ 20c1198:	mov    %eax,%r13d
+ 20c119b:	xor    %r12d,%r12d
+ 20c119e:	test   %eax,%eax
+--- callsite 3 at 2105bf0:	call   6ac01c0 <sta
+ 2105b9c:	lea    -0x1ddc8e5(%rip),%rsi        # 3292be <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x17e8f32>
+ 2105ba3:	call   6a53cca <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5aa028>
+ 2105ba8:	jmp    2105baa <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x19b75>
+ 2105baa:	mov    %rax,%rdi
+ 2105bad:	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 2105bb2:	push   %rbp
+ 2105bb3:	mov    %rsp,%rbp
+ 2105bb6:	push   %r15
+ 2105bb8:	push   %r14
+ 2105bba:	push   %r13
+ 2105bbc:	push   %r12
+ 2105bbe:	push   %rbx
+ 2105bbf:	sub    $0xb8,%rsp
+ 2105bc6:	mov    %rsi,%r14
+ 2105bc9:	mov    %rdi,%r15
+ 2105bcc:	mov    0x4ef0a2d(%rip),%rax        # 6ff6600 <strncat@plt+0x534ea0>
+ 2105bd3:	mov    (%rax),%rax
+ 2105bd6:	mov    %rax,-0x30(%rbp)
+ 2105bda:	testb  $0x1,(%rdi)
+ 2105bdd:	je     2105be5 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x19bb0>
+ 2105bdf:	mov    0x10(%r15),%rdi
+ 2105be3:	jmp    2105be9 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x19bb4>
+ 2105be5:	lea    0x1(%r15),%rdi
+ 2105be9:	lea    -0xc0(%rbp),%rsi
+ 2105bf0:	call   6ac01c0 <stat@plt>
+ 2105bf5:	mov    %eax,%ebx
+ 2105bf7:	xor    %r12d,%r12d
+ 2105bfa:	test   %eax,%eax
+--- callsite 4 at 21fb55f:	call   6ac01c0 <sta
+ 21fb50b:	lea    -0x1f9c3da(%rip),%rsi        # 25f138 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x18b30b8>
+ 21fb512:	call   6a53cca <Java_com_roblox_protocols_telemetrybindingsplatforminterface_generated_TelemetryBridge_telemetryData@@LIBROBLOX+0x5aa028>
+ 21fb517:	jmp    21fb519 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x92aac>
+ 21fb519:	mov    %rax,%rdi
+ 21fb51c:	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 21fb521:	push   %rbp
+ 21fb522:	mov    %rsp,%rbp
+ 21fb525:	push   %r15
+ 21fb527:	push   %r14
+ 21fb529:	push   %r13
+ 21fb52b:	push   %r12
+ 21fb52d:	push   %rbx
+ 21fb52e:	sub    $0xc8,%rsp
+ 21fb535:	mov    %rsi,%rbx
+ 21fb538:	mov    %rdi,%r14
+ 21fb53b:	mov    0x4dfb0be(%rip),%rax        # 6ff6600 <strncat@plt+0x534ea0>
+ 21fb542:	mov    (%rax),%rax
+ 21fb545:	mov    %rax,-0x30(%rbp)
+ 21fb549:	testb  $0x1,(%rdi)
+ 21fb54c:	je     21fb554 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x92ae7>
+ 21fb54e:	mov    0x10(%r14),%rdi
+ 21fb552:	jmp    21fb558 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x92aeb>
+ 21fb554:	lea    0x1(%r14),%rdi
+ 21fb558:	lea    -0xc0(%rbp),%rsi
+ 21fb55f:	call   6ac01c0 <stat@plt>
+ 21fb564:	mov    %eax,%r12d
+ 21fb567:	xor    %r15d,%r15d
+ 21fb56a:	test   %eax,%eax
+
+########## lstat  total_callsites=4 ##########
+--- callsite 1 at 20f7dba:	call   6ac03f0 <lst
+ 20f7d69:	mov    %rbx,%rdi
+ 20f7d6c:	call   2c705b0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x72860>
+ 20f7d71:	jmp    20f7d73 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0xbd3e>
+ 20f7d73:	mov    %rax,%rdi
+ 20f7d76:	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 20f7d7b:	push   %rbp
+ 20f7d7c:	mov    %rsp,%rbp
+ 20f7d7f:	push   %r15
+ 20f7d81:	push   %r14
+ 20f7d83:	push   %r13
+ 20f7d85:	push   %r12
+ 20f7d87:	push   %rbx
+ 20f7d88:	sub    $0xb8,%rsp
+ 20f7d8f:	mov    %rsi,%r14
+ 20f7d92:	mov    %rdi,%rbx
+ 20f7d95:	mov    0x4efe864(%rip),%r12        # 6ff6600 <strncat@plt+0x534ea0>
+ 20f7d9c:	mov    (%r12),%rax
+ 20f7da0:	mov    %rax,-0x30(%rbp)
+ 20f7da4:	testb  $0x1,(%rdi)
+ 20f7da7:	je     20f7daf <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0xbd7a>
+ 20f7da9:	mov    0x10(%rbx),%rdi
+ 20f7dad:	jmp    20f7db3 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0xbd7e>
+ 20f7daf:	lea    0x1(%rbx),%rdi
+ 20f7db3:	lea    -0xc0(%rbp),%rsi
+ 20f7dba:	call   6ac03f0 <lstat@plt>
+ 20f7dbf:	test   %eax,%eax
+ 20f7dc1:	je     20f7e10 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0xbddb>
+ 20f7dc3:	call   6abf750 <__errno@plt>
+--- callsite 2 at 2be483c:	call   6ac03f0 <lst
+ 2be47f9:	int3
+ 2be47fa:	int3
+ 2be47fb:	int3
+ 2be47fc:	int3
+ 2be47fd:	int3
+ 2be47fe:	int3
+ 2be47ff:	int3
+ 2be4800:	push   %rbp
+ 2be4801:	mov    %rsp,%rbp
+ 2be4804:	push   %r15
+ 2be4806:	push   %r14
+ 2be4808:	push   %r12
+ 2be480a:	push   %rbx
+ 2be480b:	sub    $0x1d0,%rsp
+ 2be4812:	mov    %rsi,%r12
+ 2be4815:	mov    %rdi,%rbx
+ 2be4818:	mov    %fs:0x28,%rax
+ 2be4821:	mov    %rax,-0x28(%rbp)
+ 2be4825:	lea    0x1(%rdi),%r14
+ 2be4829:	testb  $0x1,(%rdi)
+ 2be482c:	mov    %r14,%rdi
+ 2be482f:	je     2be4835 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x422bcf>
+ 2be4831:	mov    0x10(%rbx),%rdi
+ 2be4835:	lea    -0xb8(%rbp),%rsi
+ 2be483c:	call   6ac03f0 <lstat@plt>
+ 2be4841:	mov    %eax,%r15d
+ 2be4844:	test   %eax,%eax
+ 2be4846:	je     2be48b9 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x422c53>
+--- callsite 3 at 2be4b0d:	call   6ac03f0 <lst
+ 2be4a9a:	je     2be4aa0 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x422e3a>
+ 2be4a9c:	mov    0x10(%r14),%rdi
+ 2be4aa0:	test   %esi,%esi
+ 2be4aa2:	je     2be4b06 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x422ea0>
+ 2be4aa4:	lea    -0xb0(%rbp),%rsi
+ 2be4aab:	call   6ac01c0 <stat@plt>
+ 2be4ab0:	test   %eax,%eax
+ 2be4ab2:	je     2be4b3a <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x422ed4>
+ 2be4ab8:	call   6abf750 <__errno@plt>
+ 2be4abd:	mov    (%rax),%r9d
+ 2be4ac0:	cmp    $0x2,%r9d
+ 2be4ac4:	je     2be4b24 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x422ebe>
+ 2be4ac6:	lea    -0x2702a0f(%rip),%rsi        # 4e20be <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x1630132>
+ 2be4acd:	lea    -0x273c69e(%rip),%rdx        # 4a8436 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x1669dba>
+ 2be4ad4:	lea    -0x1e0(%rbp),%r15
+ 2be4adb:	mov    %r15,%rdi
+ 2be4ade:	mov    $0x5a,%ecx
+ 2be4ae3:	mov    $0x2,%r8d
+ 2be4ae9:	call   2b8c2e0 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x3ca67a>
+ 2be4aee:	lea    -0x1d8(%rbp),%rdi
+ 2be4af5:	lea    -0x292ce05(%rip),%rsi        # 2b7cf7 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x185a4f9>
+ 2be4afc:	mov    $0x5,%edx
+ 2be4b01:	jmp    2be4ba5 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x422f3f>
+ 2be4b06:	lea    -0xb0(%rbp),%rsi
+ 2be4b0d:	call   6ac03f0 <lstat@plt>
+ 2be4b12:	test   %eax,%eax
+ 2be4b14:	je     2be4b3a <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x422ed4>
+ 2be4b16:	call   6abf750 <__errno@plt>
+--- callsite 4 at 2be4d87:	call   6ac03f0 <lst
+ 2be4d47:	int3
+ 2be4d48:	int3
+ 2be4d49:	int3
+ 2be4d4a:	int3
+ 2be4d4b:	int3
+ 2be4d4c:	int3
+ 2be4d4d:	int3
+ 2be4d4e:	int3
+ 2be4d4f:	int3
+ 2be4d50:	push   %rbp
+ 2be4d51:	mov    %rsp,%rbp
+ 2be4d54:	push   %r15
+ 2be4d56:	push   %r14
+ 2be4d58:	push   %rbx
+ 2be4d59:	sub    $0x1c8,%rsp
+ 2be4d60:	mov    %rdi,%rbx
+ 2be4d63:	mov    %fs:0x28,%rax
+ 2be4d6c:	mov    %rax,-0x20(%rbp)
+ 2be4d70:	lea    0x1(%rdi),%r14
+ 2be4d74:	testb  $0x1,(%rdi)
+ 2be4d77:	mov    %r14,%rdi
+ 2be4d7a:	je     2be4d80 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x42311a>
+ 2be4d7c:	mov    0x10(%rbx),%rdi
+ 2be4d80:	lea    -0xb0(%rbp),%rsi
+ 2be4d87:	call   6ac03f0 <lstat@plt>
+ 2be4d8c:	test   %eax,%eax
+ 2be4d8e:	je     2be4db4 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x42314e>
+ 2be4d90:	call   6abf750 <__errno@plt>
+
+########## fstat  total_callsites=14 ##########
+--- callsite 1 at 1fe0d31:	call   6ac0210 <fst
+ 1fe0cd4:	jne    1fe0de6 <Java_com_roblox_engine_jni_NativeGLInterface_nativeGameGlobalInit@@LIBROBLOX+0x1992>
+ 1fe0cda:	mov    %r15,%rdi
+ 1fe0cdd:	mov    $0x1,%esi
+ 1fe0ce2:	mov    $0xffffffff,%edx
+ 1fe0ce7:	call   6abff20 <poll@plt>
+ 1fe0cec:	test   %eax,%eax
+ 1fe0cee:	js     1fe0cca <Java_com_roblox_engine_jni_NativeGLInterface_nativeGameGlobalInit@@LIBROBLOX+0x1876>
+ 1fe0cf0:	cmp    $0x1,%eax
+ 1fe0cf3:	jne    1fe0de6 <Java_com_roblox_engine_jni_NativeGLInterface_nativeGameGlobalInit@@LIBROBLOX+0x1992>
+ 1fe0cf9:	mov    %r14d,%edi
+ 1fe0cfc:	call   6abffd0 <close@plt>
+ 1fe0d01:	test   %eax,%eax
+ 1fe0d03:	jne    1fe0d70 <Java_com_roblox_engine_jni_NativeGLInterface_nativeGameGlobalInit@@LIBROBLOX+0x191c>
+ 1fe0d05:	lea    0x4c4aa24(%rip),%r13        # 6c2b730 <strncat@plt+0x169fd0>
+ 1fe0d0c:	lea    -0x1b00615(%rip),%r12        # 4e06fe <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x1631af2>
+ 1fe0d13:	lea    -0xc0(%rbp),%r14
+ 1fe0d1a:	mov    %r12,%rdi
+ 1fe0d1d:	xor    %esi,%esi
+ 1fe0d1f:	call   6ac0400 <__open_2@plt>
+ 1fe0d24:	cmp    $0xffffffff,%eax
+ 1fe0d27:	je     1fe0d58 <Java_com_roblox_engine_jni_NativeGLInterface_nativeGameGlobalInit@@LIBROBLOX+0x1904>
+ 1fe0d29:	mov    %eax,%r15d
+ 1fe0d2c:	mov    %eax,%edi
+ 1fe0d2e:	mov    %r14,%rsi
+ 1fe0d31:	call   6ac0210 <fstat@plt>
+ 1fe0d36:	test   %eax,%eax
+ 1fe0d38:	jne    1fe0d4e <Java_com_roblox_engine_jni_NativeGLInterface_nativeGameGlobalInit@@LIBROBLOX+0x18fa>
+ 1fe0d3a:	mov    -0xa8(%rbp),%eax
+--- callsite 2 at 21efc42:	call   6ac0210 <fst
+ 21efbe8:	call   1fc2353 <Java_com_roblox_engine_jni_NativeGLInterface_readLocalFlags@@LIBROBLOX+0x170>
+ 21efbed:	jmp    21efd9a <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x8732d>
+ 21efbf2:	mov    %rsi,%r12
+ 21efbf5:	mov    %rdi,%r13
+ 21efbf8:	mov    %rcx,-0xd0(%rbp)
+ 21efbff:	lea    0x1(%rsi),%rdi
+ 21efc03:	testb  $0x1,(%rsi)
+ 21efc06:	mov    %rdi,-0xc8(%rbp)
+ 21efc0d:	je     21efc14 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x871a7>
+ 21efc0f:	mov    0x10(%r12),%rdi
+ 21efc14:	xor    %esi,%esi
+ 21efc16:	xor    %edx,%edx
+ 21efc18:	xor    %eax,%eax
+ 21efc1a:	call   6ac0240 <open@plt>
+ 21efc1f:	mov    %eax,%r15d
+ 21efc22:	test   %eax,%eax
+ 21efc24:	js     21efc9c <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x8722f>
+ 21efc26:	lea    -0xc0(%rbp),%rbx
+ 21efc2d:	mov    $0x90,%edx
+ 21efc32:	mov    %rbx,%rdi
+ 21efc35:	xor    %esi,%esi
+ 21efc37:	call   6abfeb0 <memset@plt>
+ 21efc3c:	mov    %r15d,%edi
+ 21efc3f:	mov    %rbx,%rsi
+ 21efc42:	call   6ac0210 <fstat@plt>
+ 21efc47:	test   %eax,%eax
+ 21efc49:	je     21efcfc <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x8728f>
+ 21efc4f:	mov    %r15d,%edi
+--- callsite 3 at 282e45d:	call   6ac0210 <fst
+ 282e400:	mov    0x47c7991(%rip),%rax        # 6ff5d98 <strncat@plt+0x534638>
+ 282e407:	ret
+ 282e408:	int3
+ 282e409:	int3
+ 282e40a:	int3
+ 282e40b:	int3
+ 282e40c:	int3
+ 282e40d:	int3
+ 282e40e:	int3
+ 282e40f:	int3
+ 282e410:	movl   $0xffffffff,0x48a34d6(%rip)        # 70d18f0 <__stop_ls_rbx_dyninit5@@Base+0x538>
+ 282e41a:	movl   $0xffffffff,0x48a34f4(%rip)        # 70d1918 <__stop_ls_rbx_dyninit5@@Base+0x560>
+ 282e424:	movl   $0xffffffff,0x48a3512(%rip)        # 70d1940 <__stop_ls_rbx_dyninit5@@Base+0x588>
+ 282e42e:	movl   $0xffffffff,0x48a3530(%rip)        # 70d1968 <__stop_ls_rbx_dyninit5@@Base+0x5b0>
+ 282e438:	mov    $0x1,%eax
+ 282e43d:	ret
+ 282e43e:	xchg   %ax,%ax
+ 282e440:	push   %rbp
+ 282e441:	mov    %rsp,%rbp
+ 282e444:	sub    $0x90,%rsp
+ 282e44b:	mov    0x48a349f(%rip),%edi        # 70d18f0 <__stop_ls_rbx_dyninit5@@Base+0x538>
+ 282e451:	cmp    $0xffffffff,%edi
+ 282e454:	je     282e4af <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6c849>
+ 282e456:	lea    -0x90(%rbp),%rsi
+ 282e45d:	call   6ac0210 <fstat@plt>
+ 282e462:	cmp    $0xffffffff,%eax
+ 282e465:	je     282e4af <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6c849>
+ 282e467:	mov    0x48a348a(%rip),%rax        # 70d18f8 <__stop_ls_rbx_dyninit5@@Base+0x540>
+--- callsite 4 at 282e4cb:	call   6ac0210 <fst
+ 282e456:	lea    -0x90(%rbp),%rsi
+ 282e45d:	call   6ac0210 <fstat@plt>
+ 282e462:	cmp    $0xffffffff,%eax
+ 282e465:	je     282e4af <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6c849>
+ 282e467:	mov    0x48a348a(%rip),%rax        # 70d18f8 <__stop_ls_rbx_dyninit5@@Base+0x540>
+ 282e46e:	cmp    -0x90(%rbp),%rax
+ 282e475:	jne    282e4af <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6c849>
+ 282e477:	mov    0x48a3482(%rip),%rax        # 70d1900 <__stop_ls_rbx_dyninit5@@Base+0x548>
+ 282e47e:	cmp    -0x88(%rbp),%rax
+ 282e485:	jne    282e4af <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6c849>
+ 282e487:	mov    -0x78(%rbp),%eax
+ 282e48a:	xor    0x48a3478(%rip),%eax        # 70d1908 <__stop_ls_rbx_dyninit5@@Base+0x550>
+ 282e490:	cmp    $0x200,%eax
+ 282e495:	jae    282e4af <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6c849>
+ 282e497:	mov    0x48a3472(%rip),%rax        # 70d1910 <__stop_ls_rbx_dyninit5@@Base+0x558>
+ 282e49e:	cmp    -0x68(%rbp),%rax
+ 282e4a2:	jne    282e4af <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6c849>
+ 282e4a4:	mov    0x48a3446(%rip),%edi        # 70d18f0 <__stop_ls_rbx_dyninit5@@Base+0x538>
+ 282e4aa:	call   6abffd0 <close@plt>
+ 282e4af:	movl   $0xffffffff,0x48a3437(%rip)        # 70d18f0 <__stop_ls_rbx_dyninit5@@Base+0x538>
+ 282e4b9:	mov    0x48a3459(%rip),%edi        # 70d1918 <__stop_ls_rbx_dyninit5@@Base+0x560>
+ 282e4bf:	cmp    $0xffffffff,%edi
+ 282e4c2:	je     282e51d <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6c8b7>
+ 282e4c4:	lea    -0x90(%rbp),%rsi
+ 282e4cb:	call   6ac0210 <fstat@plt>
+ 282e4d0:	cmp    $0xffffffff,%eax
+ 282e4d3:	je     282e51d <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6c8b7>
+ 282e4d5:	mov    0x48a3444(%rip),%rax        # 70d1920 <__stop_ls_rbx_dyninit5@@Base+0x568>
+
+########## opendir  total_callsites=7 ##########
+--- callsite 1 at 2088065:	call   6ac01e0 <ope
+ 2087ffe:	lea    -0x1bde4fd(%rip),%rsi        # 4a9b08 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x16686e8>
+ 2088005:	lea    -0x50(%rbp),%r13
+ 2088009:	mov    %r13,%rdi
+ 208800c:	call   1af337e <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x1ee72>
+ 2088011:	lea    0x50a7840(%rip),%rsi        # 712f858 <__stop_ls_rbx_dyninit5@@Base+0x5e4a0>
+ 2088018:	mov    %ebx,%edi
+ 208801a:	mov    %r12,%rdx
+ 208801d:	mov    -0xc0(%rbp),%rcx
+ 2088024:	mov    %r13,%r8
+ 2088027:	call   2ea0b90 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0xca6d6>
+ 208802c:	testb  $0x1,-0x50(%rbp)
+ 2088030:	je     208803b <Java_com_roblox_engine_jni_NativeGLInterface_nativePostClientSettingsLoadedInitialization3@@LIBROBLOX+0x6d78e>
+ 2088032:	mov    -0x40(%rbp),%rdi
+ 2088036:	call   1aef3f2 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x22dfe>
+ 208803b:	test   %r14,%r14
+ 208803e:	je     2088384 <Java_com_roblox_engine_jni_NativeGLInterface_nativePostClientSettingsLoadedInitialization3@@LIBROBLOX+0x6dad7>
+ 2088044:	movb   $0x0,-0x34(%rbp)
+ 2088048:	movl   $0x0,-0x38(%rbp)
+ 208804f:	mov    (%r15),%rbx
+ 2088052:	testb  $0x1,(%r12)
+ 2088057:	je     2088060 <Java_com_roblox_engine_jni_NativeGLInterface_nativePostClientSettingsLoadedInitialization3@@LIBROBLOX+0x6d7b3>
+ 2088059:	mov    0x10(%r12),%rdi
+ 208805e:	jmp    2088065 <Java_com_roblox_engine_jni_NativeGLInterface_nativePostClientSettingsLoadedInitialization3@@LIBROBLOX+0x6d7b8>
+ 2088060:	lea    0x1(%r12),%rdi
+ 2088065:	call   6ac01e0 <opendir@plt>
+ 208806a:	mov    %rax,0x28(%rbx)
+ 208806e:	test   %rax,%rax
+ 2088071:	je     20880c2 <Java_com_roblox_engine_jni_NativeGLInterface_nativePostClientSettingsLoadedInitialization3@@LIBROBLOX+0x6d815>
+--- callsite 2 at 2107e22:	call   6ac01e0 <ope
+ 2107dcd:	mov    -0x58(%rbp),%rdi
+ 2107dd1:	call   1aef3f2 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x22dfe>
+ 2107dd6:	mov    %rbx,%rdi
+ 2107dd9:	call   2c705b0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x72860>
+ 2107dde:	jmp    2107de0 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x1bdab>
+ 2107de0:	mov    %rax,%rdi
+ 2107de3:	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 2107de8:	push   %rbp
+ 2107de9:	mov    %rsp,%rbp
+ 2107dec:	push   %r15
+ 2107dee:	push   %r14
+ 2107df0:	push   %r13
+ 2107df2:	push   %r12
+ 2107df4:	push   %rbx
+ 2107df5:	sub    $0x48,%rsp
+ 2107df9:	mov    %rsi,%r12
+ 2107dfc:	mov    %rdi,%rbx
+ 2107dff:	mov    0x4eee7fa(%rip),%r14        # 6ff6600 <strncat@plt+0x534ea0>
+ 2107e06:	mov    (%r14),%rax
+ 2107e09:	mov    %rax,-0x30(%rbp)
+ 2107e0d:	xorps  %xmm0,%xmm0
+ 2107e10:	movups %xmm0,(%rdi)
+ 2107e13:	movq   $0x0,0x10(%rdi)
+ 2107e1b:	lea    -0x15698d5(%rip),%rdi        # b9e54d <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0xf73ca3>
+ 2107e22:	call   6ac01e0 <opendir@plt>
+ 2107e27:	test   %rax,%rax
+ 2107e2a:	je     2108046 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x1c011>
+ 2107e30:	mov    %rax,%r15
+--- callsite 3 at 27c0750:	call   6ac01e0 <ope
+ 27c0712:	mov    %r8d,(%r9,%r15,4)
+ 27c0716:	incl   (%rdi)
+ 27c0718:	xor    %edx,%edx
+ 27c071a:	or     %rdx,%r15
+ 27c071d:	or     %rcx,%r15
+ 27c0720:	mov    %r15,%rax
+ 27c0723:	add    $0x48,%rsp
+ 27c0727:	pop    %rbx
+ 27c0728:	pop    %r12
+ 27c072a:	pop    %r13
+ 27c072c:	pop    %r14
+ 27c072e:	pop    %r15
+ 27c0730:	pop    %rbp
+ 27c0731:	ret
+ 27c0732:	push   %rbp
+ 27c0733:	mov    %rsp,%rbp
+ 27c0736:	push   %r15
+ 27c0738:	push   %r14
+ 27c073a:	push   %rbx
+ 27c073b:	push   %rax
+ 27c073c:	mov    $0xb,%edi
+ 27c0741:	call   6abf8e0 <sysconf@plt>
+ 27c0746:	mov    %rax,%rbx
+ 27c0749:	lea    -0x2479d83(%rip),%rdi        # 3469cd <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x17cb823>
+ 27c0750:	call   6ac01e0 <opendir@plt>
+ 27c0755:	test   %rax,%rax
+ 27c0758:	je     27c077e <Java_com_roblox_engine_jni_NativeGLInterface_screenTimeStartByGuac@@LIBROBLOX+0x37433>
+ 27c075a:	mov    %rax,%r14
+--- callsite 4 at 282dc67:	call   6ac01e0 <ope
+ 282dc19:	mov    $0x1001,%edx
+ 282dc1e:	mov    %rax,%rsi
+ 282dc21:	call   27d7980 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x15d1a>
+ 282dc26:	mov    (%rbx),%rax
+ 282dc29:	add    $0x8,%rax
+ 282dc2d:	jmp    282dc38 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6bfd2>
+ 282dc2f:	movl   $0x16,(%r14)
+ 282dc36:	xor    %eax,%eax
+ 282dc38:	add    $0x8,%rsp
+ 282dc3c:	pop    %rbx
+ 282dc3d:	pop    %r14
+ 282dc3f:	pop    %r15
+ 282dc41:	pop    %rbp
+ 282dc42:	ret
+ 282dc43:	mov    $0x1010,%edi
+ 282dc48:	call   1ae98ce <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x28922>
+ 282dc4d:	mov    %rax,(%rbx)
+ 282dc50:	test   %rax,%rax
+ 282dc53:	je     282dc94 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6c02e>
+ 282dc55:	mov    $0x1010,%edx
+ 282dc5a:	mov    %rax,%rdi
+ 282dc5d:	xor    %esi,%esi
+ 282dc5f:	call   6abfeb0 <memset@plt>
+ 282dc64:	mov    %r15,%rdi
+ 282dc67:	call   6ac01e0 <opendir@plt>
+ 282dc6c:	mov    (%rbx),%rcx
+ 282dc6f:	mov    %rax,(%rcx)
+ 282dc72:	mov    (%rbx),%rax
+
+########## readdir  total_callsites=9 ##########
+--- callsite 1 at 20884e5:	call   6ac01f0 <rea
+ 2088477:	push   %r14
+ 2088479:	push   %r13
+ 208847b:	push   %r12
+ 208847d:	push   %rbx
+ 208847e:	sub    $0x78,%rsp
+ 2088482:	mov    %rsi,%rbx
+ 2088485:	mov    %rdi,%r15
+ 2088488:	mov    0x4f6e171(%rip),%rax        # 6ff6600 <strncat@plt+0x534ea0>
+ 208848f:	mov    (%rax),%rax
+ 2088492:	mov    %rax,-0x30(%rbp)
+ 2088496:	xorps  %xmm0,%xmm0
+ 2088499:	lea    -0x4f(%rbp),%rax
+ 208849d:	movaps %xmm0,-0x1(%rax)
+ 20884a1:	movq   $0x0,0xf(%rax)
+ 20884a9:	call   1c59039 <Java_com_roblox_client_LocalStorageManager_initStorageManagerNative@@LIBROBLOX+0x12fc99>
+ 20884ae:	call   6abf750 <__errno@plt>
+ 20884b3:	mov    %rax,%r14
+ 20884b6:	mov    %r15,-0xa0(%rbp)
+ 20884bd:	mov    (%r15),%r12
+ 20884c0:	mov    0x28(%r12),%rdi
+ 20884c5:	movl   $0x0,-0x98(%rbp)
+ 20884cf:	movl   $0x0,-0x94(%rbp)
+ 20884d9:	mov    0x30(%r12),%r15
+ 20884de:	movl   $0x0,(%r14)
+ 20884e5:	call   6ac01f0 <readdir@plt>
+ 20884ea:	test   %rax,%rax
+ 20884ed:	je     208855e <Java_com_roblox_engine_jni_NativeGLInterface_nativePostClientSettingsLoadedInitialization3@@LIBROBLOX+0x6dcb1>
+ 20884ef:	lea    0x13(%r15),%r13
+--- callsite 2 at 2107e4f:	call   6ac01f0 <rea
+ 2107df0:	push   %r13
+ 2107df2:	push   %r12
+ 2107df4:	push   %rbx
+ 2107df5:	sub    $0x48,%rsp
+ 2107df9:	mov    %rsi,%r12
+ 2107dfc:	mov    %rdi,%rbx
+ 2107dff:	mov    0x4eee7fa(%rip),%r14        # 6ff6600 <strncat@plt+0x534ea0>
+ 2107e06:	mov    (%r14),%rax
+ 2107e09:	mov    %rax,-0x30(%rbp)
+ 2107e0d:	xorps  %xmm0,%xmm0
+ 2107e10:	movups %xmm0,(%rdi)
+ 2107e13:	movq   $0x0,0x10(%rdi)
+ 2107e1b:	lea    -0x15698d5(%rip),%rdi        # b9e54d <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0xf73ca3>
+ 2107e22:	call   6ac01e0 <opendir@plt>
+ 2107e27:	test   %rax,%rax
+ 2107e2a:	je     2108046 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x1c011>
+ 2107e30:	mov    %rax,%r15
+ 2107e33:	mov    %r12,-0x58(%rbp)
+ 2107e37:	lea    0x1(%r12),%rax
+ 2107e3c:	mov    %rax,-0x70(%rbp)
+ 2107e40:	lea    0x10(%rbx),%rax
+ 2107e44:	mov    %rax,-0x60(%rbp)
+ 2107e48:	mov    %rbx,-0x50(%rbp)
+ 2107e4c:	mov    %r15,%rdi
+ 2107e4f:	call   6ac01f0 <readdir@plt>
+ 2107e54:	mov    %rax,%r12
+ 2107e57:	test   %rax,%rax
+ 2107e5a:	je     210803e <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x1c009>
+--- callsite 3 at 27c0767:	call   6ac01f0 <rea
+ 27c0723:	add    $0x48,%rsp
+ 27c0727:	pop    %rbx
+ 27c0728:	pop    %r12
+ 27c072a:	pop    %r13
+ 27c072c:	pop    %r14
+ 27c072e:	pop    %r15
+ 27c0730:	pop    %rbp
+ 27c0731:	ret
+ 27c0732:	push   %rbp
+ 27c0733:	mov    %rsp,%rbp
+ 27c0736:	push   %r15
+ 27c0738:	push   %r14
+ 27c073a:	push   %rbx
+ 27c073b:	push   %rax
+ 27c073c:	mov    $0xb,%edi
+ 27c0741:	call   6abf8e0 <sysconf@plt>
+ 27c0746:	mov    %rax,%rbx
+ 27c0749:	lea    -0x2479d83(%rip),%rdi        # 3469cd <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x17cb823>
+ 27c0750:	call   6ac01e0 <opendir@plt>
+ 27c0755:	test   %rax,%rax
+ 27c0758:	je     27c077e <Java_com_roblox_engine_jni_NativeGLInterface_screenTimeStartByGuac@@LIBROBLOX+0x37433>
+ 27c075a:	mov    %rax,%r14
+ 27c075d:	mov    $0xffffffffffffffff,%r15
+ 27c0764:	mov    %r14,%rdi
+ 27c0767:	call   6ac01f0 <readdir@plt>
+ 27c076c:	inc    %r15
+ 27c076f:	test   %rax,%rax
+ 27c0772:	jne    27c0764 <Java_com_roblox_engine_jni_NativeGLInterface_screenTimeStartByGuac@@LIBROBLOX+0x37419>
+--- callsite 4 at 282dc04:	call   6ac01f0 <rea
+ 282dbca:	ret
+ 282dbcb:	xor    %eax,%eax
+ 282dbcd:	ret
+ 282dbce:	int3
+ 282dbcf:	int3
+ 282dbd0:	push   %rbp
+ 282dbd1:	mov    %rsp,%rbp
+ 282dbd4:	push   %r15
+ 282dbd6:	push   %r14
+ 282dbd8:	push   %rbx
+ 282dbd9:	push   %rax
+ 282dbda:	mov    %rsi,%r15
+ 282dbdd:	mov    %rdi,%rbx
+ 282dbe0:	call   6abf750 <__errno@plt>
+ 282dbe5:	mov    %rax,%r14
+ 282dbe8:	test   %rbx,%rbx
+ 282dbeb:	je     282dc2f <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6bfc9>
+ 282dbed:	test   %r15,%r15
+ 282dbf0:	je     282dc2f <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6bfc9>
+ 282dbf2:	movl   $0x0,(%r14)
+ 282dbf9:	mov    (%rbx),%rax
+ 282dbfc:	test   %rax,%rax
+ 282dbff:	je     282dc43 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6bfdd>
+ 282dc01:	mov    (%rax),%rdi
+ 282dc04:	call   6ac01f0 <readdir@plt>
+ 282dc09:	test   %rax,%rax
+ 282dc0c:	je     282dc36 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6bfd0>
+ 282dc0e:	mov    (%rbx),%rdi
+
+########## closedir  total_callsites=7 ##########
+--- callsite 1 at 2088f28:	call   6ac01d0 <clo
+ 2088ee1:	jne    2088ef0 <Java_com_roblox_engine_jni_NativeGLInterface_nativePostClientSettingsLoadedInitialization3@@LIBROBLOX+0x6e643>
+ 2088ee3:	mov    %ebx,%eax
+ 2088ee5:	add    $0x28,%rsp
+ 2088ee9:	pop    %rbx
+ 2088eea:	pop    %r14
+ 2088eec:	pop    %r15
+ 2088eee:	pop    %rbp
+ 2088eef:	ret
+ 2088ef0:	call   6ac10b0 <__stack_chk_fail@plt>
+ 2088ef5:	mov    %rax,%rdi
+ 2088ef8:	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 2088efd:	push   %rbp
+ 2088efe:	mov    %rsp,%rbp
+ 2088f01:	push   %r14
+ 2088f03:	push   %rbx
+ 2088f04:	mov    %rsi,%r14
+ 2088f07:	mov    %rdi,%rbx
+ 2088f0a:	mov    (%rsi),%rdi
+ 2088f0d:	call   1aeea13 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x237dd>
+ 2088f12:	movq   $0x0,(%r14)
+ 2088f19:	mov    (%rbx),%rdi
+ 2088f1c:	test   %rdi,%rdi
+ 2088f1f:	je     2088f3a <Java_com_roblox_engine_jni_NativeGLInterface_nativePostClientSettingsLoadedInitialization3@@LIBROBLOX+0x6e68d>
+ 2088f21:	movq   $0x0,(%rbx)
+ 2088f28:	call   6ac01d0 <closedir@plt>
+ 2088f2d:	test   %eax,%eax
+ 2088f2f:	je     2088f49 <Java_com_roblox_engine_jni_NativeGLInterface_nativePostClientSettingsLoadedInitialization3@@LIBROBLOX+0x6e69c>
+ 2088f31:	call   6abf750 <__errno@plt>
+--- callsite 2 at 2108041:	call   6ac01d0 <clo
+ 2107fe3:	call   6abfea0 <memcpy@plt>
+ 2107fe8:	mov    (%r14),%rdi
+ 2107feb:	mov    %r13,(%r14)
+ 2107fee:	mov    %rbx,0x8(%r14)
+ 2107ff2:	mov    -0x68(%rbp),%rax
+ 2107ff6:	mov    %rax,0x10(%r14)
+ 2107ffa:	test   %rdi,%rdi
+ 2107ffd:	je     210800d <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x1bfd8>
+ 2107fff:	call   1aef3f2 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x22dfe>
+ 2108004:	mov    0x4eee5f5(%rip),%r14        # 6ff6600 <strncat@plt+0x534ea0>
+ 210800b:	jmp    2108014 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x1bfdf>
+ 210800d:	mov    0x4eee5ec(%rip),%r14        # 6ff6600 <strncat@plt+0x534ea0>
+ 2108014:	mov    -0x50(%rbp),%rax
+ 2108018:	mov    %rbx,0x8(%rax)
+ 210801c:	mov    %rax,%rbx
+ 210801f:	mov    -0x48(%rbp),%cl
+ 2108022:	and    $0x1,%cl
+ 2108025:	test   %cl,%cl
+ 2108027:	je     2107e4c <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x1be17>
+ 210802d:	mov    -0x38(%rbp),%r13
+ 2108031:	mov    %r13,%rdi
+ 2108034:	call   1aef3f2 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x22dfe>
+ 2108039:	jmp    2107e4c <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x1be17>
+ 210803e:	mov    %r15,%rdi
+ 2108041:	call   6ac01d0 <closedir@plt>
+ 2108046:	mov    (%r14),%rax
+ 2108049:	cmp    -0x30(%rbp),%rax
+ 210804d:	jne    2108061 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x1c02c>
+--- callsite 3 at 27c0777:	call   6ac01d0 <clo
+ 27c072e:	pop    %r15
+ 27c0730:	pop    %rbp
+ 27c0731:	ret
+ 27c0732:	push   %rbp
+ 27c0733:	mov    %rsp,%rbp
+ 27c0736:	push   %r15
+ 27c0738:	push   %r14
+ 27c073a:	push   %rbx
+ 27c073b:	push   %rax
+ 27c073c:	mov    $0xb,%edi
+ 27c0741:	call   6abf8e0 <sysconf@plt>
+ 27c0746:	mov    %rax,%rbx
+ 27c0749:	lea    -0x2479d83(%rip),%rdi        # 3469cd <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x17cb823>
+ 27c0750:	call   6ac01e0 <opendir@plt>
+ 27c0755:	test   %rax,%rax
+ 27c0758:	je     27c077e <Java_com_roblox_engine_jni_NativeGLInterface_screenTimeStartByGuac@@LIBROBLOX+0x37433>
+ 27c075a:	mov    %rax,%r14
+ 27c075d:	mov    $0xffffffffffffffff,%r15
+ 27c0764:	mov    %r14,%rdi
+ 27c0767:	call   6ac01f0 <readdir@plt>
+ 27c076c:	inc    %r15
+ 27c076f:	test   %rax,%rax
+ 27c0772:	jne    27c0764 <Java_com_roblox_engine_jni_NativeGLInterface_screenTimeStartByGuac@@LIBROBLOX+0x37419>
+ 27c0774:	mov    %r14,%rdi
+ 27c0777:	call   6ac01d0 <closedir@plt>
+ 27c077c:	jmp    27c0784 <Java_com_roblox_engine_jni_NativeGLInterface_screenTimeStartByGuac@@LIBROBLOX+0x37439>
+ 27c077e:	mov    $0xffffffff,%r15d
+ 27c0784:	shl    $0x20,%rbx
+--- callsite 4 at 282dcba:	call   6ac01d0 <clo
+ 282dc72:	mov    (%rbx),%rax
+ 282dc75:	mov    (%rax),%rdi
+ 282dc78:	test   %rdi,%rdi
+ 282dc7b:	jne    282dc04 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6bf9e>
+ 282dc7d:	mov    (%r14),%r15d
+ 282dc80:	mov    %rax,%rdi
+ 282dc83:	call   1aeea13 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x237dd>
+ 282dc88:	movq   $0x0,(%rbx)
+ 282dc8f:	mov    %r15d,(%r14)
+ 282dc92:	jmp    282dc36 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6bfd0>
+ 282dc94:	movl   $0xc,(%r14)
+ 282dc9b:	jmp    282dc36 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6bfd0>
+ 282dc9d:	nopl   (%rax)
+ 282dca0:	push   %rbp
+ 282dca1:	mov    %rsp,%rbp
+ 282dca4:	push   %r14
+ 282dca6:	push   %rbx
+ 282dca7:	test   %rdi,%rdi
+ 282dcaa:	je     282dcd5 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6c06f>
+ 282dcac:	mov    %rdi,%rbx
+ 282dcaf:	mov    (%rdi),%rax
+ 282dcb2:	test   %rax,%rax
+ 282dcb5:	je     282dcd5 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x6c06f>
+ 282dcb7:	mov    (%rax),%rdi
+ 282dcba:	call   6ac01d0 <closedir@plt>
+ 282dcbf:	mov    %eax,%r14d
+ 282dcc2:	mov    (%rbx),%rdi
+ 282dcc5:	call   1aeea13 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x237dd>
+
+########## sigaction  total_callsites=81 ##########
+--- callsite 1 at 1fdb102:	call   6ac02a0 <sig
+ 1fdb0b3:	push   %rbp
+ 1fdb0b4:	mov    %rsp,%rbp
+ 1fdb0b7:	push   %r14
+ 1fdb0b9:	push   %rbx
+ 1fdb0ba:	sub    $0x60,%rsp
+ 1fdb0be:	mov    0x501b53b(%rip),%r14        # 6ff6600 <strncat@plt+0x534ea0>
+ 1fdb0c5:	mov    (%r14),%rax
+ 1fdb0c8:	mov    %rax,-0x18(%rbp)
+ 1fdb0cc:	mov    %rdi,-0x48(%rbp)
+ 1fdb0d0:	test   %rdi,%rdi
+ 1fdb0d3:	je     1fdb14f <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeGetCookiesInNetscapeFormat@@LIBROBLOX+0x2ee2>
+ 1fdb0d5:	cmpl   $0xc0dedbad,(%rdi)
+ 1fdb0db:	jne    1fdb14f <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeGetCookiesInNetscapeFormat@@LIBROBLOX+0x2ee2>
+ 1fdb0dd:	mov    0x733(%rdi),%eax
+ 1fdb0e3:	mov    %eax,%ecx
+ 1fdb0e5:	shr    $0x16,%ecx
+ 1fdb0e8:	and    $0x1,%cl
+ 1fdb0eb:	mov    %cl,-0x50(%rbp)
+ 1fdb0ee:	bt     $0x16,%eax
+ 1fdb0f2:	jb     1fdb130 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeGetCookiesInNetscapeFormat@@LIBROBLOX+0x2ec3>
+ 1fdb0f4:	lea    -0x70(%rbp),%rbx
+ 1fdb0f8:	mov    $0xd,%edi
+ 1fdb0fd:	xor    %esi,%esi
+ 1fdb0ff:	mov    %rbx,%rdx
+ 1fdb102:	call   6ac02a0 <sigaction@plt>
+ 1fdb107:	movups (%rbx),%xmm0
+ 1fdb10a:	movups 0x10(%rbx),%xmm1
+ 1fdb10e:	lea    -0x40(%rbp),%rsi
+--- callsite 2 at 1fdb12b:	call   6ac02a0 <sig
+ 1fdb0d3:	je     1fdb14f <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeGetCookiesInNetscapeFormat@@LIBROBLOX+0x2ee2>
+ 1fdb0d5:	cmpl   $0xc0dedbad,(%rdi)
+ 1fdb0db:	jne    1fdb14f <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeGetCookiesInNetscapeFormat@@LIBROBLOX+0x2ee2>
+ 1fdb0dd:	mov    0x733(%rdi),%eax
+ 1fdb0e3:	mov    %eax,%ecx
+ 1fdb0e5:	shr    $0x16,%ecx
+ 1fdb0e8:	and    $0x1,%cl
+ 1fdb0eb:	mov    %cl,-0x50(%rbp)
+ 1fdb0ee:	bt     $0x16,%eax
+ 1fdb0f2:	jb     1fdb130 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeGetCookiesInNetscapeFormat@@LIBROBLOX+0x2ec3>
+ 1fdb0f4:	lea    -0x70(%rbp),%rbx
+ 1fdb0f8:	mov    $0xd,%edi
+ 1fdb0fd:	xor    %esi,%esi
+ 1fdb0ff:	mov    %rbx,%rdx
+ 1fdb102:	call   6ac02a0 <sigaction@plt>
+ 1fdb107:	movups (%rbx),%xmm0
+ 1fdb10a:	movups 0x10(%rbx),%xmm1
+ 1fdb10e:	lea    -0x40(%rbp),%rsi
+ 1fdb112:	movaps %xmm0,(%rsi)
+ 1fdb115:	movaps %xmm1,0x10(%rsi)
+ 1fdb119:	movq   $0x1,0x8(%rsi)
+ 1fdb121:	andb   $0xfb,(%rsi)
+ 1fdb124:	mov    $0xd,%edi
+ 1fdb129:	xor    %edx,%edx
+ 1fdb12b:	call   6ac02a0 <sigaction@plt>
+ 1fdb130:	lea    -0x48(%rbp),%rdi
+ 1fdb134:	call   1fdb166 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeGetCookiesInNetscapeFormat@@LIBROBLOX+0x2ef9>
+ 1fdb139:	testb  $0x1,-0x50(%rbp)
+--- callsite 3 at 1fdb14a:	call   6ac02a0 <sig
+ 1fdb0ee:	bt     $0x16,%eax
+ 1fdb0f2:	jb     1fdb130 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeGetCookiesInNetscapeFormat@@LIBROBLOX+0x2ec3>
+ 1fdb0f4:	lea    -0x70(%rbp),%rbx
+ 1fdb0f8:	mov    $0xd,%edi
+ 1fdb0fd:	xor    %esi,%esi
+ 1fdb0ff:	mov    %rbx,%rdx
+ 1fdb102:	call   6ac02a0 <sigaction@plt>
+ 1fdb107:	movups (%rbx),%xmm0
+ 1fdb10a:	movups 0x10(%rbx),%xmm1
+ 1fdb10e:	lea    -0x40(%rbp),%rsi
+ 1fdb112:	movaps %xmm0,(%rsi)
+ 1fdb115:	movaps %xmm1,0x10(%rsi)
+ 1fdb119:	movq   $0x1,0x8(%rsi)
+ 1fdb121:	andb   $0xfb,(%rsi)
+ 1fdb124:	mov    $0xd,%edi
+ 1fdb129:	xor    %edx,%edx
+ 1fdb12b:	call   6ac02a0 <sigaction@plt>
+ 1fdb130:	lea    -0x48(%rbp),%rdi
+ 1fdb134:	call   1fdb166 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeGetCookiesInNetscapeFormat@@LIBROBLOX+0x2ef9>
+ 1fdb139:	testb  $0x1,-0x50(%rbp)
+ 1fdb13d:	jne    1fdb14f <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeGetCookiesInNetscapeFormat@@LIBROBLOX+0x2ee2>
+ 1fdb13f:	lea    -0x70(%rbp),%rsi
+ 1fdb143:	mov    $0xd,%edi
+ 1fdb148:	xor    %edx,%edx
+ 1fdb14a:	call   6ac02a0 <sigaction@plt>
+ 1fdb14f:	mov    (%r14),%rax
+ 1fdb152:	cmp    -0x18(%rbp),%rax
+ 1fdb156:	jne    1fdb161 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeGetCookiesInNetscapeFormat@@LIBROBLOX+0x2ef4>
+--- callsite 4 at 27b253b:	call   6ac02a0 <sig
+ 27b24e3:	mov    %rax,-0x30(%rbp)
+ 27b24e7:	xor    %eax,%eax
+ 27b24e9:	lea    -0x58(%rbp),%rsi
+ 27b24ed:	mov    %rax,(%rsi)
+ 27b24f0:	mov    %rax,(%rcx)
+ 27b24f3:	call   2ef84a5 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x121feb>
+ 27b24f8:	test   %eax,%eax
+ 27b24fa:	jne    27b25d2 <Java_com_roblox_engine_jni_NativeGLInterface_screenTimeStartByGuac@@LIBROBLOX+0x29287>
+ 27b2500:	cmpq   $0x0,0x20(%r12)
+ 27b2506:	jne    27b2514 <Java_com_roblox_engine_jni_NativeGLInterface_screenTimeStartByGuac@@LIBROBLOX+0x291c9>
+ 27b2508:	mov    -0x58(%rbp),%rsi
+ 27b250c:	mov    %r12,%rdi
+ 27b250f:	call   1ff6c18 <Java_com_roblox_engine_jni_NativeGLInterface_nativeUpdateAdapterInit@@LIBROBLOX+0x639b>
+ 27b2514:	mov    0x733(%r12),%eax
+ 27b251c:	mov    %eax,%ecx
+ 27b251e:	shr    $0x16,%ecx
+ 27b2521:	and    $0x1,%cl
+ 27b2524:	mov    %cl,-0x60(%rbp)
+ 27b2527:	bt     $0x16,%eax
+ 27b252b:	jb     27b2573 <Java_com_roblox_engine_jni_NativeGLInterface_screenTimeStartByGuac@@LIBROBLOX+0x29228>
+ 27b252d:	lea    -0x80(%rbp),%r13
+ 27b2531:	mov    $0xd,%edi
+ 27b2536:	xor    %esi,%esi
+ 27b2538:	mov    %r13,%rdx
+ 27b253b:	call   6ac02a0 <sigaction@plt>
+ 27b2540:	movups 0x0(%r13),%xmm0
+ 27b2545:	movups 0x10(%r13),%xmm1
+ 27b254a:	mov    0x48440af(%rip),%r13        # 6ff6600 <strncat@plt+0x534ea0>
+
+########## sigemptyset  total_callsites=3 ##########
+--- callsite 1 at 2be58e1:	call   6ac11a0 <sig
+ 2be5897:	shl    $0x5,%rax
+ 2be589b:	add    %rdi,%rax
+ 2be589e:	add    $0xffffffffffffffe0,%rax
+ 2be58a2:	add    $0x10,%rsp
+ 2be58a6:	pop    %rbp
+ 2be58a7:	ret
+ 2be58a8:	call   6ac10b0 <__stack_chk_fail@plt>
+ 2be58ad:	int3
+ 2be58ae:	int3
+ 2be58af:	int3
+ 2be58b0:	push   %rbp
+ 2be58b1:	mov    %rsp,%rbp
+ 2be58b4:	push   %r15
+ 2be58b6:	push   %r14
+ 2be58b8:	push   %r12
+ 2be58ba:	push   %rbx
+ 2be58bb:	sub    $0x160,%rsp
+ 2be58c2:	mov    %rcx,%r14
+ 2be58c5:	mov    %edx,%r15d
+ 2be58c8:	mov    %rsi,%r12
+ 2be58cb:	mov    %edi,%ebx
+ 2be58cd:	mov    %fs:0x28,%rax
+ 2be58d6:	mov    %rax,-0x28(%rbp)
+ 2be58da:	lea    -0x168(%rbp),%rdi
+ 2be58e1:	call   6ac11a0 <sigemptyset@plt>
+ 2be58e6:	or     $0x4,%r15d
+ 2be58ea:	mov    %r15d,-0x178(%rbp)
+ 2be58f1:	mov    %r12,-0x170(%rbp)
+--- callsite 2 at 2be5ee4:	call   6ac11a0 <sig
+ 2be5eb3:	int3
+ 2be5eb4:	int3
+ 2be5eb5:	int3
+ 2be5eb6:	int3
+ 2be5eb7:	int3
+ 2be5eb8:	int3
+ 2be5eb9:	int3
+ 2be5eba:	int3
+ 2be5ebb:	int3
+ 2be5ebc:	int3
+ 2be5ebd:	int3
+ 2be5ebe:	int3
+ 2be5ebf:	int3
+ 2be5ec0:	push   %rbp
+ 2be5ec1:	mov    %rsp,%rbp
+ 2be5ec4:	push   %r15
+ 2be5ec6:	push   %r14
+ 2be5ec8:	push   %rbx
+ 2be5ec9:	sub    $0x48,%rsp
+ 2be5ecd:	mov    %rsi,%r15
+ 2be5ed0:	mov    %rdi,%rbx
+ 2be5ed3:	mov    %fs:0x28,%rax
+ 2be5edc:	mov    %rax,-0x20(%rbp)
+ 2be5ee0:	lea    -0x50(%rbp),%rdi
+ 2be5ee4:	call   6ac11a0 <sigemptyset@plt>
+ 2be5ee9:	movl   $0x0,-0x60(%rbp)
+ 2be5ef0:	movq   $0x0,-0x58(%rbp)
+ 2be5ef8:	test   %r15,%r15
+--- callsite 3 at 2be5f39:	call   6ac11a0 <sig
+ 2be5ee0:	lea    -0x50(%rbp),%rdi
+ 2be5ee4:	call   6ac11a0 <sigemptyset@plt>
+ 2be5ee9:	movl   $0x0,-0x60(%rbp)
+ 2be5ef0:	movq   $0x0,-0x58(%rbp)
+ 2be5ef8:	test   %r15,%r15
+ 2be5efb:	lea    -0x60(%rbp),%rsi
+ 2be5eff:	cmovne %r15,%rsi
+ 2be5f03:	mov    (%rbx),%r14d
+ 2be5f06:	mov    %r14d,%edi
+ 2be5f09:	xor    %edx,%edx
+ 2be5f0b:	call   6ac02a0 <sigaction@plt>
+ 2be5f10:	test   %r15,%r15
+ 2be5f13:	je     2be5f2f <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x4242c9>
+ 2be5f15:	test   %eax,%eax
+ 2be5f17:	je     2be5f2f <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x4242c9>
+ 2be5f19:	lea    -0x60(%rbp),%rsi
+ 2be5f1d:	mov    %r14d,%edi
+ 2be5f20:	xor    %edx,%edx
+ 2be5f22:	call   6ac02a0 <sigaction@plt>
+ 2be5f27:	test   %eax,%eax
+ 2be5f29:	jne    2be5fe9 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x424383>
+ 2be5f2f:	cmp    $0x6,%r14d
+ 2be5f33:	je     2be5f65 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeOverrideChannelPlatformName2@@LIBROBLOX+0x4242ff>
+ 2be5f35:	lea    -0x30(%rbp),%rdi
+ 2be5f39:	call   6ac11a0 <sigemptyset@plt>
+ 2be5f3e:	movl   $0x0,-0x40(%rbp)
+ 2be5f45:	movq   $0x0,-0x38(%rbp)
+ 2be5f4d:	lea    -0x40(%rbp),%rsi
+
+########## sigfillset  total_callsites=2 ##########
+--- callsite 1 at 2f7c288:	call   6ac0610 <sig
+ 2f7c230:	ret
+ 2f7c231:	lea    0x41b4260(%rip),%rdi        # 7130498 <__stop_ls_rbx_dyninit5@@Base+0x5f0e0>
+ 2f7c238:	call   2f75349 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x19ee8f>
+ 2f7c23d:	jmp    2f7c0db <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1a5c21>
+ 2f7c242:	call   6ac10b0 <__stack_chk_fail@plt>
+ 2f7c247:	mov    %rax,%rdi
+ 2f7c24a:	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 2f7c24f:	push   %rbp
+ 2f7c250:	mov    %rsp,%rbp
+ 2f7c253:	push   %r15
+ 2f7c255:	push   %r14
+ 2f7c257:	push   %r12
+ 2f7c259:	push   %rbx
+ 2f7c25a:	sub    $0x20,%rsp
+ 2f7c25e:	mov    %rdi,%rbx
+ 2f7c261:	mov    0x407a398(%rip),%r12        # 6ff6600 <strncat@plt+0x534ea0>
+ 2f7c268:	mov    (%r12),%rax
+ 2f7c26c:	mov    %rax,-0x28(%rbp)
+ 2f7c270:	mov    %rsi,-0x30(%rbp)
+ 2f7c274:	mov    0x41b630a(%rip),%eax        # 7132584 <__stop_ls_rbx_dyninit5@@Base+0x611cc>
+ 2f7c27a:	cmp    $0xdd,%eax
+ 2f7c27f:	jne    2f7c2d5 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1a5e1b>
+ 2f7c281:	lea    -0x38(%rbp),%r14
+ 2f7c285:	mov    %r14,%rdi
+ 2f7c288:	call   6ac0610 <sigfillset@plt>
+ 2f7c28d:	lea    -0x40(%rbp),%r15
+ 2f7c291:	mov    $0x2,%edi
+ 2f7c296:	mov    %r14,%rsi
+--- callsite 2 at 2f7ccb5:	call   6ac0610 <sig
+ 2f7cc67:	add    $0x30,%rbx
+ 2f7cc6b:	mov    $0xf0,%edx
+ 2f7cc70:	mov    %rbx,%rdi
+ 2f7cc73:	xor    %esi,%esi
+ 2f7cc75:	pop    %rbx
+ 2f7cc76:	pop    %r14
+ 2f7cc78:	pop    %rbp
+ 2f7cc79:	jmp    6abfeb0 <memset@plt>
+ 2f7cc7e:	push   %rbp
+ 2f7cc7f:	mov    %rsp,%rbp
+ 2f7cc82:	push   %r15
+ 2f7cc84:	push   %r14
+ 2f7cc86:	push   %rbx
+ 2f7cc87:	sub    $0x18,%rsp
+ 2f7cc8b:	mov    0x407996e(%rip),%r15        # 6ff6600 <strncat@plt+0x534ea0>
+ 2f7cc92:	mov    (%r15),%rax
+ 2f7cc95:	mov    %rax,-0x20(%rbp)
+ 2f7cc99:	movw   $0x0,(%rdi)
+ 2f7cc9e:	mov    %rsi,0x10(%rdi)
+ 2f7cca2:	testb  $0x2,0x124(%rsi)
+ 2f7cca9:	je     2f7ccd2 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1a6818>
+ 2f7ccab:	mov    %rdi,%rbx
+ 2f7ccae:	lea    -0x28(%rbp),%r14
+ 2f7ccb2:	mov    %r14,%rdi
+ 2f7ccb5:	call   6ac0610 <sigfillset@plt>
+ 2f7ccba:	lea    0x8(%rbx),%rdx
+ 2f7ccbe:	xor    %edi,%edi
+ 2f7ccc0:	mov    %r14,%rsi
+
+########## pthread_sigmask  total_callsites=4 ##########
+--- callsite 1 at 2f7c29c:	call   6ac0620 <pth
+ 2f7c247:	mov    %rax,%rdi
+ 2f7c24a:	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 2f7c24f:	push   %rbp
+ 2f7c250:	mov    %rsp,%rbp
+ 2f7c253:	push   %r15
+ 2f7c255:	push   %r14
+ 2f7c257:	push   %r12
+ 2f7c259:	push   %rbx
+ 2f7c25a:	sub    $0x20,%rsp
+ 2f7c25e:	mov    %rdi,%rbx
+ 2f7c261:	mov    0x407a398(%rip),%r12        # 6ff6600 <strncat@plt+0x534ea0>
+ 2f7c268:	mov    (%r12),%rax
+ 2f7c26c:	mov    %rax,-0x28(%rbp)
+ 2f7c270:	mov    %rsi,-0x30(%rbp)
+ 2f7c274:	mov    0x41b630a(%rip),%eax        # 7132584 <__stop_ls_rbx_dyninit5@@Base+0x611cc>
+ 2f7c27a:	cmp    $0xdd,%eax
+ 2f7c27f:	jne    2f7c2d5 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1a5e1b>
+ 2f7c281:	lea    -0x38(%rbp),%r14
+ 2f7c285:	mov    %r14,%rdi
+ 2f7c288:	call   6ac0610 <sigfillset@plt>
+ 2f7c28d:	lea    -0x40(%rbp),%r15
+ 2f7c291:	mov    $0x2,%edi
+ 2f7c296:	mov    %r14,%rsi
+ 2f7c299:	mov    %r15,%rdx
+ 2f7c29c:	call   6ac0620 <pthread_sigmask@plt>
+ 2f7c2a1:	mov    0x41b62d9(%rip),%edi        # 7132580 <__stop_ls_rbx_dyninit5@@Base+0x611c8>
+ 2f7c2a7:	mov    %rbx,%rsi
+ 2f7c2aa:	call   6abf820 <pthread_setspecific@plt>
+--- callsite 2 at 2f7c2b9:	call   6ac0620 <pth
+ 2f7c259:	push   %rbx
+ 2f7c25a:	sub    $0x20,%rsp
+ 2f7c25e:	mov    %rdi,%rbx
+ 2f7c261:	mov    0x407a398(%rip),%r12        # 6ff6600 <strncat@plt+0x534ea0>
+ 2f7c268:	mov    (%r12),%rax
+ 2f7c26c:	mov    %rax,-0x28(%rbp)
+ 2f7c270:	mov    %rsi,-0x30(%rbp)
+ 2f7c274:	mov    0x41b630a(%rip),%eax        # 7132584 <__stop_ls_rbx_dyninit5@@Base+0x611cc>
+ 2f7c27a:	cmp    $0xdd,%eax
+ 2f7c27f:	jne    2f7c2d5 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1a5e1b>
+ 2f7c281:	lea    -0x38(%rbp),%r14
+ 2f7c285:	mov    %r14,%rdi
+ 2f7c288:	call   6ac0610 <sigfillset@plt>
+ 2f7c28d:	lea    -0x40(%rbp),%r15
+ 2f7c291:	mov    $0x2,%edi
+ 2f7c296:	mov    %r14,%rsi
+ 2f7c299:	mov    %r15,%rdx
+ 2f7c29c:	call   6ac0620 <pthread_sigmask@plt>
+ 2f7c2a1:	mov    0x41b62d9(%rip),%edi        # 7132580 <__stop_ls_rbx_dyninit5@@Base+0x611c8>
+ 2f7c2a7:	mov    %rbx,%rsi
+ 2f7c2aa:	call   6abf820 <pthread_setspecific@plt>
+ 2f7c2af:	mov    $0x2,%edi
+ 2f7c2b4:	mov    %r15,%rsi
+ 2f7c2b7:	xor    %edx,%edx
+ 2f7c2b9:	call   6ac0620 <pthread_sigmask@plt>
+ 2f7c2be:	mov    (%r12),%rax
+ 2f7c2c2:	cmp    -0x28(%rbp),%rax
+ 2f7c2c6:	jne    2f7c2f3 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1a5e39>
+--- callsite 3 at 2f7ccc3:	call   6ac0620 <pth
+ 2f7cc75:	pop    %rbx
+ 2f7cc76:	pop    %r14
+ 2f7cc78:	pop    %rbp
+ 2f7cc79:	jmp    6abfeb0 <memset@plt>
+ 2f7cc7e:	push   %rbp
+ 2f7cc7f:	mov    %rsp,%rbp
+ 2f7cc82:	push   %r15
+ 2f7cc84:	push   %r14
+ 2f7cc86:	push   %rbx
+ 2f7cc87:	sub    $0x18,%rsp
+ 2f7cc8b:	mov    0x407996e(%rip),%r15        # 6ff6600 <strncat@plt+0x534ea0>
+ 2f7cc92:	mov    (%r15),%rax
+ 2f7cc95:	mov    %rax,-0x20(%rbp)
+ 2f7cc99:	movw   $0x0,(%rdi)
+ 2f7cc9e:	mov    %rsi,0x10(%rdi)
+ 2f7cca2:	testb  $0x2,0x124(%rsi)
+ 2f7cca9:	je     2f7ccd2 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1a6818>
+ 2f7ccab:	mov    %rdi,%rbx
+ 2f7ccae:	lea    -0x28(%rbp),%r14
+ 2f7ccb2:	mov    %r14,%rdi
+ 2f7ccb5:	call   6ac0610 <sigfillset@plt>
+ 2f7ccba:	lea    0x8(%rbx),%rdx
+ 2f7ccbe:	xor    %edi,%edi
+ 2f7ccc0:	mov    %r14,%rsi
+ 2f7ccc3:	call   6ac0620 <pthread_sigmask@plt>
+ 2f7ccc8:	test   %eax,%eax
+ 2f7ccca:	sete   0x1(%rbx)
+ 2f7ccce:	mov    0x10(%rbx),%rsi
+--- callsite 4 at 2f7cd32:	call   6ac0620 <pth
+ 2f7ccf3:	pop    %r14
+ 2f7ccf5:	pop    %r15
+ 2f7ccf7:	pop    %rbp
+ 2f7ccf8:	ret
+ 2f7ccf9:	mov    %rsi,%rdi
+ 2f7ccfc:	call   2f7d1e8 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1a6d2e>
+ 2f7cd01:	jmp    2f7cce5 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1a682b>
+ 2f7cd03:	call   6ac10b0 <__stack_chk_fail@plt>
+ 2f7cd08:	push   %rbp
+ 2f7cd09:	mov    %rsp,%rbp
+ 2f7cd0c:	push   %rbx
+ 2f7cd0d:	push   %rax
+ 2f7cd0e:	mov    %rdi,%rbx
+ 2f7cd11:	mov    0x10(%rdi),%rdi
+ 2f7cd15:	mov    (%rdi),%esi
+ 2f7cd17:	and    $0x2,%esi
+ 2f7cd1a:	xchg   %esi,(%rdi)
+ 2f7cd1c:	cmp    $0x8,%esi
+ 2f7cd1f:	jae    2f7cd45 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1a688b>
+ 2f7cd21:	cmpb   $0x0,0x1(%rbx)
+ 2f7cd25:	je     2f7cd3b <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1a6881>
+ 2f7cd27:	lea    0x8(%rbx),%rsi
+ 2f7cd2b:	mov    $0x2,%edi
+ 2f7cd30:	xor    %edx,%edx
+ 2f7cd32:	call   6ac0620 <pthread_sigmask@plt>
+ 2f7cd37:	test   %eax,%eax
+ 2f7cd39:	jne    2f7cd4c <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1a6892>
+ 2f7cd3b:	movb   $0x1,(%rbx)
+
+########## select  total_callsites=5 ##########
+--- callsite 1 at 2f033b1:	call   6ac0540 <sel
+ 2f03358:	mov    %rsp,%rbp
+ 2f0335b:	push   %rbx
+ 2f0335c:	sub    $0x18,%rsp
+ 2f03360:	mov    0x40f3299(%rip),%rbx        # 6ff6600 <strncat@plt+0x534ea0>
+ 2f03367:	mov    (%rbx),%rax
+ 2f0336a:	mov    %rax,-0x10(%rbp)
+ 2f0336e:	test   %rdi,%rdi
+ 2f03371:	je     2f033d0 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x12cf16>
+ 2f03373:	js     2f033d4 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x12cf1a>
+ 2f03375:	mov    %rdi,%rax
+ 2f03378:	shr    $0x3,%rax
+ 2f0337c:	movabs $0x20c49ba5e353f7cf,%rcx
+ 2f03386:	mul    %rcx
+ 2f03389:	shr    $0x4,%rdx
+ 2f0338d:	imul   $0x3e8,%rdx,%rax
+ 2f03394:	sub    %rax,%rdi
+ 2f03397:	imul   $0x3e8,%rdi,%rax
+ 2f0339e:	lea    -0x20(%rbp),%r8
+ 2f033a2:	mov    %rdx,(%r8)
+ 2f033a5:	mov    %rax,0x8(%r8)
+ 2f033a9:	xor    %edi,%edi
+ 2f033ab:	xor    %esi,%esi
+ 2f033ad:	xor    %edx,%edx
+ 2f033af:	xor    %ecx,%ecx
+ 2f033b1:	call   6ac0540 <select@plt>
+ 2f033b6:	test   %eax,%eax
+ 2f033b8:	je     2f033e4 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x12cf2a>
+ 2f033ba:	cmp    $0xffffffff,%eax
+--- callsite 2 at 42f46cc:	call   6ac0540 <sel
+ 42f466d:	movapd %xmm0,0x10(%r15)
+ 42f4673:	movapd %xmm0,(%r15)
+ 42f4678:	mov    $0x80,%edx
+ 42f467d:	mov    %r13d,%edi
+ 42f4680:	mov    %r15,%rsi
+ 42f4683:	call   6ac0520 <__FD_SET_chk@plt>
+ 42f4688:	movslq 0x2d47629(%rip),%rax        # 703bcb8 <strncat@plt+0x57a558>
+ 42f468f:	imul   $0x10624dd3,%rax,%rcx
+ 42f4696:	mov    %rcx,%rdx
+ 42f4699:	shr    $0x3f,%rdx
+ 42f469d:	sar    $0x26,%rcx
+ 42f46a1:	add    %edx,%ecx
+ 42f46a3:	movslq %ecx,%rcx
+ 42f46a6:	lea    -0x40(%rbp),%r8
+ 42f46aa:	mov    %rcx,(%r8)
+ 42f46ad:	imul   $0x3e8,%ecx,%ecx
+ 42f46b3:	sub    %ecx,%eax
+ 42f46b5:	imul   $0x3e8,%eax,%eax
+ 42f46bb:	cltq
+ 42f46bd:	mov    %rax,0x8(%r8)
+ 42f46c1:	lea    0x1(%r13),%edi
+ 42f46c5:	mov    %r15,%rsi
+ 42f46c8:	xor    %edx,%edx
+ 42f46ca:	xor    %ecx,%ecx
+ 42f46cc:	call   6ac0540 <select@plt>
+ 42f46d1:	test   %eax,%eax
+ 42f46d3:	jle    42f4783 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x151e2c9>
+ 42f46d9:	lea    -0xf0(%rbp),%rsi
+--- callsite 3 at 4bff83a:	call   6ac0540 <sel
+ 4bff7c3:	or     -0x1b0(%rbp),%al
+ 4bff7c9:	test   $0x1,%al
+ 4bff7cb:	jne    4c006db <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1e2a221>
+ 4bff7d1:	movq   $0x0,-0xd8(%rbp)
+ 4bff7dc:	movq   $0x2710,-0xd0(%rbp)
+ 4bff7e7:	xorps  %xmm0,%xmm0
+ 4bff7ea:	movaps %xmm0,-0x40(%rbp)
+ 4bff7ee:	movaps %xmm0,-0x50(%rbp)
+ 4bff7f2:	movaps %xmm0,-0x60(%rbp)
+ 4bff7f6:	movaps %xmm0,-0x70(%rbp)
+ 4bff7fa:	movaps %xmm0,-0x80(%rbp)
+ 4bff7fe:	movaps %xmm0,-0x90(%rbp)
+ 4bff805:	movaps %xmm0,-0xa0(%rbp)
+ 4bff80c:	movaps %xmm0,-0xb0(%rbp)
+ 4bff813:	mov    $0x80,%edx
+ 4bff818:	mov    %r12d,%edi
+ 4bff81b:	lea    -0xb0(%rbp),%r15
+ 4bff822:	mov    %r15,%rsi
+ 4bff825:	call   6ac0520 <__FD_SET_chk@plt>
+ 4bff82a:	mov    %ebx,%edi
+ 4bff82c:	mov    %r15,%rsi
+ 4bff82f:	xor    %edx,%edx
+ 4bff831:	xor    %ecx,%ecx
+ 4bff833:	lea    -0xd8(%rbp),%r8
+ 4bff83a:	call   6ac0540 <select@plt>
+ 4bff83f:	test   %eax,%eax
+ 4bff841:	jg     4bff8ba <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1e29400>
+ 4bff843:	js     4bff84d <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x1e29393>
+--- callsite 4 at 5c80b5f:	call   6ac0540 <sel
+ 5c80af4:	add    %rax,%rcx
+ 5c80af7:	mov    %rbx,%rax
+ 5c80afa:	movabs $0x112e0be826d694b3,%rdx
+ 5c80b04:	imul   %rdx
+ 5c80b07:	mov    %rdx,%rax
+ 5c80b0a:	shr    $0x3f,%rax
+ 5c80b0e:	sar    $0x1a,%rdx
+ 5c80b12:	add    %rax,%rdx
+ 5c80b15:	mov    %rdx,-0xf0(%rbp)
+ 5c80b1c:	mov    %rcx,%rax
+ 5c80b1f:	movabs $0x431bde82d7b634db,%rdx
+ 5c80b29:	imul   %rdx
+ 5c80b2c:	mov    %rdx,%rax
+ 5c80b2f:	shr    $0x3f,%rax
+ 5c80b33:	sar    $0x12,%rdx
+ 5c80b37:	add    %rax,%rdx
+ 5c80b3a:	imul   $0xf4240,%rdx,%rax
+ 5c80b41:	sub    %rax,%rcx
+ 5c80b44:	mov    %rcx,-0xe8(%rbp)
+ 5c80b4b:	mov    -0x12c(%rbp),%edi
+ 5c80b51:	mov    %r13,%rsi
+ 5c80b54:	xor    %edx,%edx
+ 5c80b56:	xor    %ecx,%ecx
+ 5c80b58:	lea    -0xf0(%rbp),%r8
+ 5c80b5f:	call   6ac0540 <select@plt>
+ 5c80b64:	mov    %r14,%r12
+ 5c80b67:	test   %eax,%eax
+ 5c80b69:	jle    5c80dc0 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x2eaa906>
+
+########## setjmp  total_callsites=26 ##########
+--- callsite 1 at 21e9894:	call   6ac0700 <set
+ 21e981b:	mov    %ecx,-0xf4(%rbp)
+ 21e9821:	mov    %r14,-0xd8(%rbp)
+ 21e9828:	mov    -0xd8(%rbp),%rax
+ 21e982f:	cmpq   $0x0,(%rax)
+ 21e9833:	je     21e98f6 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x80e89>
+ 21e9839:	mov    -0xd8(%rbp),%rax
+ 21e9840:	mov    (%rax),%rax
+ 21e9843:	mov    %rax,-0xf0(%rbp)
+ 21e984a:	mov    -0xf0(%rbp),%rax
+ 21e9851:	mov    0x50(%rax),%eax
+ 21e9854:	cmp    -0xf4(%rbp),%eax
+ 21e985a:	je     21e9866 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x80df9>
+ 21e985c:	addq   $0x8,-0xd8(%rbp)
+ 21e9864:	jmp    21e9828 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x80dbb>
+ 21e9866:	xor    %ecx,%ecx
+ 21e9868:	mov    %ecx,-0xe4(%rbp)
+ 21e986e:	mov    -0xe0(%rbp),%rax
+ 21e9875:	mov    %rax,-0x50(%rbp)
+ 21e9879:	mov    %r12,-0x48(%rbp)
+ 21e987d:	mov    %ecx,-0x40(%rbp)
+ 21e9880:	mov    %ecx,-0x3c(%rbp)
+ 21e9883:	movzwl 0x1d0(%rbx),%eax
+ 21e988a:	mov    %eax,-0x38(%rbp)
+ 21e988d:	lea    -0xa8(%rbp),%rdi
+ 21e9894:	call   6ac0700 <setjmp@plt>
+ 21e9899:	test   %eax,%eax
+ 21e989b:	jne    21e98bb <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x80e4e>
+ 21e989d:	mov    -0xf0(%rbp),%rax
+--- callsite 2 at 261464a:	call   6ac0700 <set
+ 26145e1:	test   %al,%al
+ 26145e3:	jne    261497a <Java_com_roblox_universalapp_activitylifecyclecallbacks_JNIActivityLifecycleCallbacks_nativeOnDestroyed@@LIBROBLOX+0x1e6df5>
+ 26145e9:	lea    0x4a08e70(%rip),%rax        # 701d460 <strncat@plt+0x55bd00>
+ 26145f0:	cmpb   $0x0,(%rax)
+ 26145f3:	je     2614605 <Java_com_roblox_universalapp_activitylifecyclecallbacks_JNIActivityLifecycleCallbacks_nativeOnDestroyed@@LIBROBLOX+0x1e6a80>
+ 26145f5:	mov    %rbx,%rdi
+ 26145f8:	mov    %r14,%rsi
+ 26145fb:	call   2614ed8 <Java_com_roblox_universalapp_activitylifecyclecallbacks_JNIActivityLifecycleCallbacks_nativeOnDestroyed@@LIBROBLOX+0x1e7353>
+ 2614600:	jmp    261497a <Java_com_roblox_universalapp_activitylifecyclecallbacks_JNIActivityLifecycleCallbacks_nativeOnDestroyed@@LIBROBLOX+0x1e6df5>
+ 2614605:	mov    %rsp,%rax
+ 2614608:	lea    -0x424621(%rip),%rcx        # 21effee <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x87581>
+ 261460f:	mov    %rcx,(%rax)
+ 2614612:	lea    -0x2063ded(%rip),%rdi        # 5b082c <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x15619c4>
+ 2614619:	lea    0xa38279(%rip),%rdx        # 304c899 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x2763df>
+ 2614620:	lea    -0xaeb287(%rip),%rcx        # 1b293a0 <Java_com_roblox_client_LocalStorageManager_initStorageManagerNative@@LIBROBLOX>
+ 2614627:	lea    0x80321c(%rip),%r9        # 2e1784a <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x41390>
+ 261462e:	xor    %eax,%eax
+ 2614630:	mov    %eax,%esi
+ 2614632:	mov    %rsi,%r8
+ 2614635:	call   305c46e <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x285fb4>
+ 261463a:	mov    %rax,-0x38(%rbp)
+ 261463e:	test   %rax,%rax
+ 2614641:	je     26149c1 <Java_com_roblox_universalapp_activitylifecyclecallbacks_JNIActivityLifecycleCallbacks_nativeOnDestroyed@@LIBROBLOX+0x1e6e3c>
+ 2614647:	mov    %rax,%rdi
+ 261464a:	call   6ac0700 <setjmp@plt>
+ 261464f:	test   %eax,%eax
+ 2614651:	jne    2614a3d <Java_com_roblox_universalapp_activitylifecyclecallbacks_JNIActivityLifecycleCallbacks_nativeOnDestroyed@@LIBROBLOX+0x1e6eb8>
+ 2614657:	mov    -0x38(%rbp),%rdi
+--- callsite 3 at 304bbb5:	call   6ac0700 <set
+ 304bb3f:	cmpl   $0x0,0x14(%rbx)
+ 304bb43:	jle    304c071 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x275bb7>
+ 304bb49:	mov    0x18(%rbx),%eax
+ 304bb4c:	test   %eax,%eax
+ 304bb4e:	jle    304c113 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x275c59>
+ 304bb54:	cmp    $0x20000000,%eax
+ 304bb59:	jae    304c1bb <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x275d01>
+ 304bb5f:	movl   $0x1,0x2c(%r15)
+ 304bb67:	movb   $0x0,0x28(%r15)
+ 304bb6c:	sub    $0x8,%rsp
+ 304bb70:	lea    -0xe5bb89(%rip),%rax        # 21effee <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x87581>
+ 304bb77:	lea    -0x2a9b352(%rip),%rdi        # 5b082c <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x15619c4>
+ 304bb7e:	lea    0xd14(%rip),%rdx        # 304c899 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x2763df>
+ 304bb85:	lea    -0x15227ec(%rip),%rcx        # 1b293a0 <Java_com_roblox_client_LocalStorageManager_initStorageManagerNative@@LIBROBLOX>
+ 304bb8c:	lea    -0x234349(%rip),%r9        # 2e1784a <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x41390>
+ 304bb93:	xor    %esi,%esi
+ 304bb95:	mov    %rsi,%r8
+ 304bb98:	push   %rax
+ 304bb99:	call   3054840 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x27e386>
+ 304bb9e:	add    $0x10,%rsp
+ 304bba2:	mov    %rax,-0x138(%rbp)
+ 304bba9:	test   %rax,%rax
+ 304bbac:	je     304c25c <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x275da2>
+ 304bbb2:	mov    %rax,%rdi
+ 304bbb5:	call   6ac0700 <setjmp@plt>
+ 304bbba:	test   %eax,%eax
+ 304bbbc:	jne    304c2fd <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x275e43>
+ 304bbc2:	mov    -0x138(%rbp),%rdi
+--- callsite 4 at 304c9cc:	call   6ac0700 <set
+ 304c957:	call   30684c4 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x29200a>
+ 304c95c:	jmp    304cdac <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x2768f2>
+ 304c961:	mov    %rcx,-0x2c8(%rbp)
+ 304c968:	lea    -0xb8(%rbp),%r13
+ 304c96f:	xor    %r14d,%r14d
+ 304c972:	mov    $0x1,%ecx
+ 304c977:	mov    %r13,%rdi
+ 304c97a:	mov    %r14d,%r8d
+ 304c97d:	mov    %ecx,%r9d
+ 304c980:	call   2605ef8 <Java_com_roblox_universalapp_activitylifecyclecallbacks_JNIActivityLifecycleCallbacks_nativeOnDestroyed@@LIBROBLOX+0x1d8373>
+ 304c985:	mov    %rsp,%rax
+ 304c988:	lea    -0xe5c9a1(%rip),%rcx        # 21effee <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x87581>
+ 304c98f:	mov    %rcx,(%rax)
+ 304c992:	lea    -0x2a9c16d(%rip),%rdi        # 5b082c <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x15619c4>
+ 304c999:	lea    -0x107(%rip),%rdx        # 304c899 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x2763df>
+ 304c9a0:	lea    -0x1523607(%rip),%rcx        # 1b293a0 <Java_com_roblox_client_LocalStorageManager_initStorageManagerNative@@LIBROBLOX>
+ 304c9a7:	lea    -0x235164(%rip),%r9        # 2e1784a <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x41390>
+ 304c9ae:	mov    %r14d,%esi
+ 304c9b1:	mov    %rsi,%r8
+ 304c9b4:	call   305c46e <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x285fb4>
+ 304c9b9:	mov    %rax,-0xc0(%rbp)
+ 304c9c0:	test   %rax,%rax
+ 304c9c3:	je     304cdcf <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x276915>
+ 304c9c9:	mov    %rax,%rdi
+ 304c9cc:	call   6ac0700 <setjmp@plt>
+ 304c9d1:	test   %eax,%eax
+ 304c9d3:	jne    304ce69 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x2769af>
+ 304c9d9:	mov    -0xc0(%rbp),%rdi
+
+########## longjmp  total_callsites=5 ##########
+--- callsite 1 at 304c8a9:	call   6ac0710 <lon
+ 304c854:	mov    %r14,%rax
+ 304c857:	mov    %rax,%rdi
+ 304c85a:	call   2c705b0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x72860>
+ 304c85f:	mov    %rax,%r14
+ 304c862:	mov    %rbx,%rdi
+ 304c865:	call   2c6eb60 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70e10>
+ 304c86a:	mov    %r14,%rdi
+ 304c86d:	call   2c705b0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x72860>
+ 304c872:	mov    %rax,%rbx
+ 304c875:	jmp    304c87f <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x2763c5>
+ 304c877:	mov    %rax,%rbx
+ 304c87a:	jmp    304c87f <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x2763c5>
+ 304c87c:	mov    %rax,%rbx
+ 304c87f:	mov    %r14,%rdi
+ 304c882:	call   2c6eb60 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x70e10>
+ 304c887:	mov    %rbx,%rdi
+ 304c88a:	call   2c705b0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x72860>
+ 304c88f:	jmp    304c891 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x2763d7>
+ 304c891:	mov    %rax,%rdi
+ 304c894:	call   2c7428a <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x7653a>
+ 304c899:	push   %rbp
+ 304c89a:	mov    %rsp,%rbp
+ 304c89d:	mov    %rsi,0x80(%rdi)
+ 304c8a4:	mov    $0x1,%esi
+ 304c8a9:	call   6ac0710 <longjmp@plt>
+ 304c8ae:	mov    0x98(%rdi),%rdi
+ 304c8b5:	jmp    304d94e <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x277494>
+ 304c8ba:	push   %rbp
+--- callsite 2 at 304c908:	call   6ac0710 <lon
+ 304c8b5:	jmp    304d94e <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x277494>
+ 304c8ba:	push   %rbp
+ 304c8bb:	mov    %rsp,%rbp
+ 304c8be:	push   %r14
+ 304c8c0:	push   %rbx
+ 304c8c1:	mov    0x98(%rdi),%r14
+ 304c8c8:	mov    0x58(%r14),%rax
+ 304c8cc:	lea    (%rax,%rdx,1),%rcx
+ 304c8d0:	add    0x38(%r14),%rcx
+ 304c8d4:	cmp    0x40(%r14),%rcx
+ 304c8d8:	jg     304c8f5 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x27643b>
+ 304c8da:	mov    %rdx,%rbx
+ 304c8dd:	add    0x50(%r14),%rax
+ 304c8e1:	mov    %rsi,%rdi
+ 304c8e4:	mov    %rax,%rsi
+ 304c8e7:	call   6abfea0 <memcpy@plt>
+ 304c8ec:	add    %rbx,0x58(%r14)
+ 304c8f0:	pop    %rbx
+ 304c8f1:	pop    %r14
+ 304c8f3:	pop    %rbp
+ 304c8f4:	ret
+ 304c8f5:	lea    -0x2ca8d83(%rip),%rax        # 3a3b79 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x176e677>
+ 304c8fc:	mov    %rax,0x80(%rdi)
+ 304c903:	mov    $0x1,%esi
+ 304c908:	call   6ac0710 <longjmp@plt>
+ 304c90d:	push   %rbp
+ 304c90e:	mov    %rsp,%rbp
+ 304c911:	push   %r15
+--- callsite 3 at 30ef9cb:	call   6ac0710 <lon
+ 30ef971:	lea    -0xe0(%rbp),%rax
+ 30ef978:	lea    -0x30(%rbp),%rcx
+ 30ef97c:	mov    %rax,0x10(%rcx)
+ 30ef980:	lea    0x10(%rbp),%rax
+ 30ef984:	mov    %rax,0x8(%rcx)
+ 30ef988:	movabs $0x3000000018,%rax
+ 30ef992:	mov    %rax,(%rcx)
+ 30ef995:	lea    0x8(%rbx),%rdi
+ 30ef999:	mov    $0x4f,%esi
+ 30ef99e:	call   6abf860 <vsnprintf@plt>
+ 30ef9a3:	movb   $0x0,0x57(%rbx)
+ 30ef9a7:	cmpl   $0x0,0x58(%rbx)
+ 30ef9ab:	jne    30ef9c2 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x319508>
+ 30ef9ad:	mov    (%r14),%rax
+ 30ef9b0:	cmp    -0x18(%rbp),%rax
+ 30ef9b4:	jne    30ef9d0 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x319516>
+ 30ef9b6:	add    $0xd0,%rsp
+ 30ef9bd:	pop    %rbx
+ 30ef9be:	pop    %r14
+ 30ef9c0:	pop    %rbp
+ 30ef9c1:	ret
+ 30ef9c2:	mov    (%rbx),%esi
+ 30ef9c4:	add    $0x60,%rbx
+ 30ef9c8:	mov    %rbx,%rdi
+ 30ef9cb:	call   6ac0710 <longjmp@plt>
+ 30ef9d0:	call   6ac10b0 <__stack_chk_fail@plt>
+ 30ef9d5:	push   %rbp
+ 30ef9d6:	mov    %rsp,%rbp
+--- callsite 4 at 31da6ba:	call   6ac0710 <lon
+ 31da65b:	jne    31da681 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x4041c7>
+ 31da65d:	lea    0x3112(%rbx),%rdi
+ 31da664:	lea    0x2cb9(%rbx),%rsi
+ 31da66b:	mov    $0x459,%edx
+ 31da670:	call   6abfea0 <memcpy@plt>
+ 31da675:	mov    -0x1bc(%rbp),%eax
+ 31da67b:	mov    %eax,0x389c(%rbx)
+ 31da681:	mov    0x3e1bf78(%rip),%rax        # 6ff6600 <strncat@plt+0x534ea0>
+ 31da688:	mov    (%rax),%rax
+ 31da68b:	cmp    -0x30(%rbp),%rax
+ 31da68f:	jne    31da6a6 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x4041ec>
+ 31da691:	mov    %r14d,%eax
+ 31da694:	add    $0x208,%rsp
+ 31da69b:	pop    %rbx
+ 31da69c:	pop    %r12
+ 31da69e:	pop    %r13
+ 31da6a0:	pop    %r14
+ 31da6a2:	pop    %r15
+ 31da6a4:	pop    %rbp
+ 31da6a5:	ret
+ 31da6a6:	call   6ac10b0 <__stack_chk_fail@plt>
+ 31da6ab:	add    $0x13e0,%rbx
+ 31da6b2:	mov    %rbx,%rdi
+ 31da6b5:	mov    $0x7,%esi
+ 31da6ba:	call   6ac0710 <longjmp@plt>
+ 31da6bf:	push   %rbp
+ 31da6c0:	mov    %rsp,%rbp
+ 31da6c3:	push   %r14

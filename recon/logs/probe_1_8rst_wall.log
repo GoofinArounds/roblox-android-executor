@@ -1,0 +1,89 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+=== 1_8rst HEAD a6ea6ae7a5e2b04ca42dc2cd82b0b48dc9a2cd72 LAUNCHER 2e20e1ea20d1d3b08be090eccb20428d52d812118449cae3d5f41c60c148f52e
+Catchpoint 1 (load)
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib64/libthread_db.so.1".
+
+Catchpoint 1
+  Inferior loaded recon/tmp/lib/x86_64/libroblox.unpacked.so
+    build/android_stubs/libandroid.so
+    build/android_stubs/liblog.so
+    build/android_stubs/libOpenMAXAL.so
+    build/android_stubs/libmediandk.so
+    build/android_stubs/libGLESv2.so
+    build/android_stubs/libEGL.so
+    build/android_stubs/libOpenSLES.so
+    build/android_stubs/libdl.so
+    build/android_stubs/libm.so
+    build/android_stubs/libc.so
+dl_open_worker_begin (a=0x7fffffffd0f0) at dl-open.c:733
+warning: 733	dl-open.c: No such file or directory
+=== 1_8rst WALL-BASE = 0x7fffeeba8000
+=== 1_8rst WALL-SOLIB stub_base=0x7fffeeb46000 glibc_base=0x7ffff79a0000
+[liblog] W JNIMain: Failed to find LoggingProtocol class, process timestamps will be inaccurate. Check proguard config.
+[liblog] W JNIMain: DeviceStaticParams is null.
+[liblog] E rbx.jni: cant find class com/roblox/engine/jni/video/MediaCodecInfoUtils
+RBXCRASH: HardAssert (Failed to get a class loader from Java class com/roblox/engine/jni/NativeGLJavaInterface, because the class itself cannot be found.)
+
+Program received signal SIGTRAP, Trace/breakpoint trap.
+0x00007ffff55fbeb5 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_8rst WALL-AT-STOP ===
+=== 1_8rst WALL-RIP = 0x7ffff55fbeb5 RIP-BASE = 0x6a53eb5
+=== 1_8rst WALL-int3-byte ===
+0x7ffff55fbeb4:	0xcc
+=== 1_8rst WALL-x/10i ===
+   0x7ffff55fbeab:	add    %al,(%rax)
+   0x7ffff55fbead:	je     0x7ffff55fbeb4
+   0x7ffff55fbeaf:	call   0x7ffff5667830 <abort@plt>
+   0x7ffff55fbeb4:	int3
+=> 0x7ffff55fbeb5:	mov    %eax,%eax
+   0x7ffff55fbeb7:	call   0x7ffff5667830 <abort@plt>
+   0x7ffff55fbebc:	jmp    0x7ffff55fbf08
+   0x7ffff55fbebe:	jmp    0x7ffff55fbf08
+   0x7ffff55fbec0:	mov    %rax,%rbx
+   0x7ffff55fbec3:	testb  $0x1,-0x60(%rbp)
+=== 1_8rst WALL-REGS ===
+rax            0x0                 0
+rbx            0x7fffffffd2e0      140737488343776
+rcx            0xc000000000000000  -4611686018427387904
+rdx            0x0                 0
+rsi            0x0                 0
+rdi            0xfffffc01          4294966273
+rbp            0x7fffffffd340      0x7fffffffd340
+rsp            0x7fffffffd2e0      0x7fffffffd2e0
+r8             0x7ffff7a3abe0      140737348086752
+r9             0x7ffff79a650c      140737347478796
+r10            0x7ffff79b4d40      140737347538240
+r11            0xffff800008659b48  -140737347478712
+r12            0x7fffeeb79050      140737198395472
+r13            0x7fffffffd601      140737488344577
+r14            0x7fffae090440      140736113214528
+r15            0x7fffeefa0f13      140737202753299
+rip            0x7ffff55fbeb5      0x7ffff55fbeb5
+eflags         0x246               [ PF ZF IF ]
+cs             0x33                51
+ss             0x2b                43
+ds             0x0                 0
+es             0x0                 0
+fs             0x0                 0
+gs             0x0                 0
+fs_base        0x7ffff799b780      140737347434368
+gs_base        0x0                 0
+=== 1_8rst WALL-BT ===
+#0  0x00007ffff55fbeb5 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff55fbcca in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b61f8f in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0b508ac in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x000000000040245a in main ()
+=== 1_8rst WALL-SIGNAL = 5
+=== 1_8rst WALL-STOP-BYTE-RIP-1 = 0xcc
+=== 1_8rst WALL = B2-HARDASSERT

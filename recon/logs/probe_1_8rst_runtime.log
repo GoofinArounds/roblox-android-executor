@@ -1,0 +1,89 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+=== 1_8rst HEAD a6ea6ae7a5e2b04ca42dc2cd82b0b48dc9a2cd72 LAUNCHER 2e20e1ea20d1d3b08be090eccb20428d52d812118449cae3d5f41c60c148f52e
+Catchpoint 1 (load)
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib64/libthread_db.so.1".
+
+Catchpoint 1
+  Inferior loaded recon/tmp/lib/x86_64/libroblox.unpacked.so
+    build/android_stubs/libandroid.so
+    build/android_stubs/liblog.so
+    build/android_stubs/libOpenMAXAL.so
+    build/android_stubs/libmediandk.so
+    build/android_stubs/libGLESv2.so
+    build/android_stubs/libEGL.so
+    build/android_stubs/libOpenSLES.so
+    build/android_stubs/libdl.so
+    build/android_stubs/libm.so
+    build/android_stubs/libc.so
+dl_open_worker_begin (a=0x7fffffffd0f0) at dl-open.c:733
+warning: 733	dl-open.c: No such file or directory
+=== 1_8rst BASE = 0x7fffeeba8000
+=== 1_8rst SOLIB stub_base=0x7fffeeb46000 glibc_base=0x7ffff79a0000
+=== 1_8rst RT-BP pthread_mutex_lock     stub+0xd160   = 0x7fffeeb53160
+=== 1_8rst RT-BP pthread_mutex_init     stub+0xda60   = 0x7fffeeb53a60
+=== 1_8rst RT-BP pthread_cond_wait      stub+0xdb00   = 0x7fffeeb53b00
+=== 1_8rst RT-BP pthread_cond_init      stub+0xe2e0   = 0x7fffeeb542e0
+=== 1_8rst RT-BP pthread_attr_init      stub+0x17cd0  = 0x7fffeeb5dcd0
+=== 1_8rst RT-BP pthread_attr_getstack  stub+0x17c30  = 0x7fffeeb5dc30
+=== 1_8rst RT-BP sigaction              stub+0x25670  = 0x7fffeeb6b670
+=== 1_8rst RT-BP sigemptyset            stub+0x25a20  = 0x7fffeeb6ba20
+=== 1_8rst RT-BP sigfillset             stub+0x25a30  = 0x7fffeeb6ba30
+=== 1_8rst RT-BP pthread_sigmask        stub+0xf640   = 0x7fffeeb55640
+=== 1_8rst RT-BP stat                   stub+0x11fa0  = 0x7fffeeb57fa0
+=== 1_8rst RT-BP fstat                  stub+0x12420  = 0x7fffeeb58420
+=== 1_8rst RT-BP lstat                  stub+0x121e0  = 0x7fffeeb581e0
+=== 1_8rst RT-BP opendir                stub+0x230f0  = 0x7fffeeb690f0
+=== 1_8rst RT-BP readdir                stub+0x23320  = 0x7fffeeb69320
+=== 1_8rst RT-BP closedir               stub+0x23550  = 0x7fffeeb69550
+=== 1_8rst RT-BP select                 stub+0x255b0  = 0x7fffeeb6b5b0
+=== 1_8rst RT-BP setjmp                 stub+0x128a0  = 0x7fffeeb588a0
+=== 1_8rst RT-BP longjmp                stub+0x12ae0  = 0x7fffeeb58ae0
+=== 1_8rst RT-ENTRY pthread_mutex_lock     #1 rdi=0x7ffff5c97110
+=== 1_8rst RT-ENTRY pthread_mutex_lock     #2 rdi=0x7ffff5c97110
+=== 1_8rst RT-ENTRY pthread_mutex_lock     #3 rdi=0x7ffff5c97110
+=== 1_8rst RT-ENTRY pthread_mutex_lock     #4 rdi=0x7ffff5c97110
+=== 1_8rst RT-ENTRY pthread_mutex_init     #1 rdi=0x7ffff6c30f58
+=== 1_8rst RT-ENTRY pthread_mutex_init     #2 rdi=0x7ffff6c30cc8
+=== 1_8rst RT-ENTRY pthread_mutex_init     #3 rdi=0x7fffae0dcc00
+[liblog] W JNIMain: Failed to find LoggingProtocol class, process timestamps will be inaccurate. Check proguard config.
+=== 1_8rst RT-ENTRY pthread_attr_getstack  #1 rdi=0x7fffffffce00
+[liblog] W JNIMain: DeviceStaticParams is null.
+[liblog] E rbx.jni: cant find class com/roblox/engine/jni/video/MediaCodecInfoUtils
+RBXCRASH: HardAssert (Failed to get a class loader from Java class com/roblox/engine/jni/NativeGLJavaInterface, because the class itself cannot be found.)
+
+Program received signal SIGTRAP, Trace/breakpoint trap.
+0x00007ffff55fbeb5 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_8rst RT-STOP ===
+=== 1_8rst RT-RIP = 0x7ffff55fbeb5 RIP-BASE = 0x6a53eb5
+=== 1_8rst RT-int3-byte ===
+0x7ffff55fbeb4:	0xcc
+=== 1_8rst RT-x/8i ===
+   0x7ffff55fbead:	je     0x7ffff55fbeb4
+   0x7ffff55fbeaf:	call   0x7ffff5667830 <abort@plt>
+   0x7ffff55fbeb4:	int3
+=> 0x7ffff55fbeb5:	mov    %eax,%eax
+   0x7ffff55fbeb7:	call   0x7ffff5667830 <abort@plt>
+   0x7ffff55fbebc:	jmp    0x7ffff55fbf08
+   0x7ffff55fbebe:	jmp    0x7ffff55fbf08
+   0x7ffff55fbec0:	mov    %rax,%rbx
+=== 1_8rst RT-BT ===
+#0  0x00007ffff55fbeb5 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff55fbcca in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b61f8f in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0b508ac in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x000000000040245a in main ()
+=== 1_8rst RT-HITS pthread_attr_getstack  1
+=== 1_8rst RT-HITS pthread_mutex_init     3
+=== 1_8rst RT-HITS pthread_mutex_lock     73
+=== 1_8rst RT-SIGNAL = 5
+=== 1_8rst RT-NEXT-WALL = B2-HARDASSERT
