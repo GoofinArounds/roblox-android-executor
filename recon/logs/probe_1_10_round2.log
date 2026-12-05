@@ -1,0 +1,33 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "JNI_OnLoad" not defined.
+Breakpoint 1 (JNI_OnLoad) pending.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Breakpoint 1, 0x00007ffff0b685be in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_10 R2 BASE = 0x7fffeebc0000 ENTRY = 0x7ffff0d28a6d (rel 0x2168a6d)
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeStartLuaAppDM=0x7ffff0d28a6d
+[1.10] driver: call nativeAppBridgeStartLuaAppDM(env=0x40c348, receiver=0x73000000)
+=== 1_10 R2-ARMED at StartLuaAppDM entry
+[New Thread 0x7fffae00f6c0 (LWP 57283) (id 2)]
+
+Thread 2 "Main" received signal SIGSEGV, Segmentation fault.
+[Switching to thread 2 (Thread 0x7fffae00f6c0 (LWP 57283))]
+0x00007ffff17c32f4 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_10 R2 STOP ===
+=== 1_10 R2 STOP-SIGNAL = 11
+=== 1_10 R2 RIP = 0x7ffff17c32f4 RIP-BASE = 0x2c032f4
+=== 1_10 R2 HARDSTOP-HITS = []
+=== 1_10 R2 JNI-COUNT = {}
+=== 1_10 R2 LAST-JNI = []

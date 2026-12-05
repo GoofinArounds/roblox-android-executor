@@ -1,0 +1,5 @@
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeStartLuaAppDM=0x7f965b52ca6d
+[1.10] driver: call nativeAppBridgeStartLuaAppDM(env=0x40c348, receiver=0x73000000)
+timeout: the monitored command dumped core

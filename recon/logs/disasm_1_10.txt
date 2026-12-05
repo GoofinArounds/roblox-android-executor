@@ -1,0 +1,51 @@
+=== 1_10 DISASM SetInitParams 0x2ca4eca
+ 2ca4ede:	49 89 d4             	mov    %rdx,%r12
+ 2ca4ee1:	49 89 fe             	mov    %rdi,%r14
+=== 1_10 DISASM V2InitWithParams 0x20ec035
+ 20ec049:	48 89 d3             	mov    %rdx,%rbx
+ 20ec04c:	49 89 fe             	mov    %rdi,%r14
+=== 1_10 DISASM AppStart 0x20b8f75
+ 20b8f87:	49 89 ce             	mov    %rcx,%r14
+ 20b8f8a:	49 89 d7             	mov    %rdx,%r15
+ 20b8f8d:	48 89 fb             	mov    %rdi,%rbx
+=== 1_10 DISASM V2StartAppWithParams 0x23ce6be
+ 23ce6d2:	49 89 d6             	mov    %rdx,%r14
+ 23ce6d5:	48 89 fb             	mov    %rdi,%rbx
+=== 1_10 DISASM StartLuaAppDM 0x2168a6d
+ 2168a6d:	55                   	push   %rbp
+ 2168a6e:	48 89 e5             	mov    %rsp,%rbp
+=== 1_10 R4 DISASM $b+0x1fa9f9b
+ 1fa9f90:	48 8d bd 40 ff ff ff 	lea    -0xc0(%rbp),%rdi
+ 1fa9f97:	31 f6                	xor    %esi,%esi
+ 1fa9f99:	31 d2                	xor    %edx,%edx
+ 1fa9f9b:	e8 90 fe c5 00       	call   2c09e30 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0xc0e0>
+ 1fa9fa0:	84 c0                	test   %al,%al
+=== 1_10 DISASM StartLuaAppDM entry to first call 0x2168a6d
+0000000002168a6d <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX>:
+2168a6d:	55                   	push   %rbp
+2168a6e:	48 89 e5             	mov    %rsp,%rbp
+2168a71:	53                   	push   %rbx
+2168a72:	48 83 ec 48          	sub    $0x48,%rsp
+2168a76:	48 8b 1d 83 db e8 04 	mov    0x4e8db83(%rip),%rbx        # 6ff6600 <strncat@plt+0x534ea0>
+2168a7d:	48 8b 03             	mov    (%rbx),%rax
+2168a80:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+2168a84:	48 8b 3d 2d 8f e9 04 	mov    0x4e98f2d(%rip),%rdi        # 70019b8 <strncat@plt+0x540258>
+2168a8b:	40 80 ff 06          	cmp    $0x6,%dil
+2168a8f:	0f 92 c0             	setb   %al
+2168a92:	f7 c7 00 fc 00 00    	test   $0xfc00,%edi
+2168a98:	0f 94 c1             	sete   %cl
+2168a9b:	08 c1                	or     %al,%cl
+2168a9d:	75 3c                	jne    2168adb <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM@@LIBROBLOX+0x6e>
+2168a9f:	48 8b 35 1a 8f e9 04 	mov    0x4e98f1a(%rip),%rsi        # 70019c0 <strncat@plt+0x540260>
+2168aa6:	48 c7 45 c0 00 00 00 	movq   $0x0,-0x40(%rbp)
+2168aad:	00	
+2168aae:	48 8d 45 e0          	lea    -0x20(%rbp),%rax
+2168ab2:	48 89 45 c8          	mov    %rax,-0x38(%rbp)
+2168ab6:	0f 10 45 c0          	movups -0x40(%rbp),%xmm0
+2168aba:	0f 11 04 24          	movups %xmm0,(%rsp)
+2168abe:	48 8d 0d c6 60 25 fe 	lea    -0x1da9f3a(%rip),%rcx        # 3beb8b <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x1753665>
+2168ac5:	41 b8 5b 00 00 00    	mov    $0x5b,%r8d
+2168acb:	ba 04 00 00 00       	mov    $0x4,%edx
+2168ad0:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+2168ad6:	e8 2a 57 e6 ff       	call   1fce205 <Java_com_roblox_engine_jni_NativeSettingsInterface_nativeInitFastLog@@LIBROBLOX+0xb11>
+2168adb:	0f                   	.byte 0xf

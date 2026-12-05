@@ -108,6 +108,20 @@ const std::string* string_from_token(uintptr_t v) {
     return (it != store.end()) ? &it->second : nullptr;
 }
 
+// Phase 1.10 Path B: a native entry point registered through
+// JNIEnv::RegisterNatives. The driver can resolve these by Java name when the
+// library does not export a matching Java_* symbol (Path A).
+struct JNINativeMethodRecord {
+    const char* name;
+    const char* signature;
+    void* fnPtr;
+};
+
+std::unordered_map<std::string, void*>& registered_natives() {
+    static std::unordered_map<std::string, void*> m;
+    return m;
+}
+
 std::unordered_map<std::string, uintptr_t>& member_tokens() {
     static std::unordered_map<std::string, uintptr_t> m;
     return m;
@@ -223,6 +237,7 @@ enum NativeSlot : int {
     kGetStringUTFLength = 168,
     kGetStringUTFChars = 169,
     kReleaseStringUTFChars = 170,
+    kRegisterNatives = 215,
     kGetJavaVM = 219,
     kGetStringRegion = 220,
     kGetStringUTFRegion = 221,
@@ -301,6 +316,24 @@ jint host_invoke_AttachCurrentThreadAsDaemon(JavaVM*, void** penv, void* args) {
 
 jint host_native_Unimplemented() {
     return 0;
+}
+
+// Phase 1.10 Path B: record every (name, signature, fnPtr) triplet the library
+// registers during JNI_OnLoad. Recording is side-effect-free; the driver only
+// calls a recorded entry point when Path A has no exported symbol.
+jint host_native_RegisterNatives(JNIEnv, jclass, const JNINativeMethodRecord* methods,
+                                 jint n) {
+    if (methods == nullptr || n <= 0) {
+        return JNI_OK;
+    }
+    std::lock_guard<std::mutex> lock(token_mutex());
+    auto& map = registered_natives();
+    for (jint i = 0; i < n; ++i) {
+        if (methods[i].name != nullptr) {
+            map[methods[i].name] = methods[i].fnPtr;
+        }
+    }
+    return JNI_OK;
 }
 
 jint host_native_GetVersion(JNIEnv, jint* result) {
@@ -549,6 +582,22 @@ jint host_native_GetObjectRefType(JNIEnv, jobject) {
 
 }  // namespace
 
+jobject shim_shared_object() {
+    // The same non-null opaque token every object-returning JNI call yields.
+    // The driver passes it as the Java receiver; the shim never dereferences it.
+    return reinterpret_cast<jobject>(kObjectToken);
+}
+
+void* shim_lookup_registered_native(const char* name) {
+    if (name == nullptr) {
+        return nullptr;
+    }
+    std::lock_guard<std::mutex> lock(token_mutex());
+    const auto& map = registered_natives();
+    const auto it = map.find(name);
+    return (it != map.end()) ? it->second : nullptr;
+}
+
 JavaVM* JniState::g_vm = nullptr;
 JNIEnv JniState::g_env = nullptr;
 
@@ -698,6 +747,8 @@ JavaVM* JniState::hostJavaVM() {
         reinterpret_cast<JNIGenericFn>(&host_native_GetStringRegion);
     g_host_native.slots[kGetStringUTFRegion] =
         reinterpret_cast<JNIGenericFn>(&host_native_GetStringUTFRegion);
+    g_host_native.slots[kRegisterNatives] =
+        reinterpret_cast<JNIGenericFn>(&host_native_RegisterNatives);
     g_host_native.slots[kGetJavaVM] =
         reinterpret_cast<JNIGenericFn>(&host_native_GetJavaVM);
     g_host_native.slots[kExceptionCheck] =

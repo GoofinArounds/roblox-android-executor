@@ -1,0 +1,80 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "JNI_OnLoad" not defined.
+Breakpoint 1 (JNI_OnLoad) pending.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Breakpoint 1, 0x00007ffff0b685be in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_10 R3 BASE = 0x7fffeebc0000
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7ffff1864eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x40c348, receiver=0x73000000)
+=== 1_10 R3-ENTER SetInitParams
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7ffff0cac035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x40c348, receiver=0x73000000)
+=== 1_10 R3-ENTER V2InitWithParams
+[New Thread 0x7fffae00f6c0 (LWP 57454) (id 2)]
+[New Thread 0x7fffad80e6c0 (LWP 57455) (id 3)]
+[Thread 0x7fffad80e6c0 (LWP 57455) (id 3) exited]
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7ffff0c78f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x40c348, receiver=0x73000000)
+=== 1_10 R3-ENTER AppStart
+[New Thread 0x7fffad00d6c0 (LWP 57456) (id 4)]
+[New Thread 0x7fffac80c6c0 (LWP 57457) (id 5)]
+[New Thread 0x7fffa7fff6c0 (LWP 57458) (id 6)]
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7ffff0f8e6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x40c348, receiver=0x73000000)
+=== 1_10 R3-ENTER V2StartAppWithParams
+[New Thread 0x7fffad80e6c0 (LWP 57459) (id 7)]
+=== 1_10 R3-HARDSTOP-HIT ANativeWindow_fromSurface
+[stub] libandroid: ANativeWindow_fromSurface called
+
+Thread 2 "Main" received signal SIGSEGV, Segmentation fault.
+[Switching to thread 2 (Thread 0x7fffae00f6c0 (LWP 57454))]
+0x00007ffff17c3362 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_10 R3 STOP ===
+=== 1_10 R3 STOP-SIGNAL = 11
+=== 1_10 R3 RIP = 0x7ffff17c3362 RIP-BASE = 0x2c03362
+=== 1_10 R3 STEPS-ENTERED = ['SetInitParams', 'V2InitWithParams', 'AppStart', 'V2StartAppWithParams']
+=== 1_10 R3 HARDSTOP-HITS = ['ANativeWindow_fromSurface']
+=== 1_10 R3 BT ===
+#0  0x00007ffff17c3362 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#1  0x00007ffff17c9e44 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0b69fa0 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#7  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#8  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#9  0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#10 0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#11 0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#12 0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#13 0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#14 0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#15 0x00007ffff0b6a01a in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_10 R3 REGS ===
+rax            0x2                 2
+rbx            0x0                 0
+rcx            0x7ffff7bae7c0      140737349609408
+rdx            0x0                 0
+rsi            0x0                 0
+rdi            0x0                 0
+rbp            0x7fffad810020      0x7fffad810020
+rsp            0x7fffad810000      0x7fffad810000
+r8             0x7ffff7a52be0      140737348185056
+r9             0x7ffff79be50c      140737347577100

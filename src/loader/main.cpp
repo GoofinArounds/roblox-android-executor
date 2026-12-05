@@ -88,18 +88,97 @@ extern "C" jint ls_launch_rbx(JavaVM* vm, JNIEnv env) {
     return g_jni_on_load(vm, nullptr);
 }
 
+namespace {
+
+// Phase 1.10 app-lifecycle driver. Path A: libroblox exports the
+// Java_com_roblox_*_nativeAppBridge* entry points directly, so the driver
+// resolves them with dlsym and calls them after JNI_OnLoad. The JNI receiver is
+// the shim's shared opaque object token; the shim never dereferences it.
+using AppBridgeFn = void (*)(JNIEnv, jobject, void*, void*, void*, void*, void*, void*);
+
+struct DriverStep {
+    const char* label;
+    const char* symbol;
+};
+
+// The plausible Roblox Android startup order. The Activity calls SetInitParams,
+// then the GL/app bridge initialises and starts the app, then the Lua/DataModel
+// side is started. Round 1/2 called only the last step; Round 3 calls the chain.
+const DriverStep kStartOnlySteps[] = {
+    {"nativeAppBridgeStartLuaAppDM",
+     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM"},
+};
+
+const DriverStep kFullStartupSteps[] = {
+    {"nativeAppBridgeSetInitParams",
+     "Java_com_roblox_client_startup_MainGameActivity_nativeAppBridgeSetInitParams"},
+    {"nativeAppBridgeV2InitWithParams",
+     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams"},
+    {"nativeAppBridgeAppStart",
+     "Java_com_roblox_engine_jni_NativeAppBridgeInterface_nativeAppBridgeAppStart__"
+     "Ljava_lang_String_2Ljava_lang_String_2ZLjava_lang_String_2Ljava_lang_String_2"
+     "Ljava_lang_String_2"},
+    {"nativeAppBridgeV2StartAppWithParams",
+     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2StartAppWithParams"},
+    {"nativeAppBridgeStartLuaAppDM",
+     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM"},
+};
+
+void drive_steps(void* handle, JNIEnv env, const DriverStep* steps, size_t count) {
+    const jobject receiver = ls::shim_shared_object();
+    fprintf(stderr, "[1.10] driver: path=A (exported Java_* symbols)\n");
+    for (size_t i = 0; i < count; ++i) {
+        const DriverStep& step = steps[i];
+        dlerror();
+        void* sym = dlsym(handle, step.symbol);
+        const char* err = dlerror();
+        if (sym == nullptr) {
+            fprintf(stderr, "[1.10] driver: dlsym(%s) failed: %s\n", step.label,
+                    err ? err : "symbol not found");
+            continue;
+        }
+        fprintf(stderr, "[1.10] driver: %s=%p\n", step.label, sym);
+        fprintf(stderr, "[1.10] driver: call %s(env=%p, receiver=%p)\n", step.label,
+                static_cast<void*>(env), receiver);
+        auto fn = reinterpret_cast<AppBridgeFn>(sym);
+        // Extra arguments are ABI-harmless; JNI integer/object parameters use
+        // the integer registers, and the unused slots are never read.
+        fn(env, receiver, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
+        fprintf(stderr, "[1.10] driver: return %s\n", step.label);
+    }
+}
+
+void drive_app(void* handle, JNIEnv env, bool full_chain) {
+    if (full_chain) {
+        drive_steps(handle, env, kFullStartupSteps,
+                    sizeof(kFullStartupSteps) / sizeof(kFullStartupSteps[0]));
+    } else {
+        drive_steps(handle, env, kStartOnlySteps,
+                    sizeof(kStartOnlySteps) / sizeof(kStartOnlySteps[0]));
+    }
+}
+
+}  // namespace
+
 int main(int argc, char** argv) {
     // Phase 1.8b: install signal handlers BEFORE dlopen
     install_signal_handlers();
 
     std::string lib_path = "/usr/lib/libroblox.so";
     std::string lib_dir = "/usr/lib";
+    bool drive_app_flag = false;
+    bool drive_start_only = false;
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
         if (arg == "--lib" && i + 1 < argc) {
             lib_path = argv[++i];
         } else if (arg == "--lib-dir" && i + 1 < argc) {
             lib_dir = argv[++i];
+        } else if (arg == "--drive-app") {
+            drive_app_flag = true;
+        } else if (arg == "--drive-app-start") {
+            drive_app_flag = true;
+            drive_start_only = true;
         }
     }
     ls::init(lib_dir);
@@ -141,6 +220,12 @@ int main(int argc, char** argv) {
     if (rc != JNI_VERSION_1_6) {
         fprintf(stderr, "[rbx_launcher] libroblox JNI_OnLoad returned unsupported JNI version %d\n", rc);
         return 3;
+    }
+
+    // Phase 1.10: optionally drive the Android Activity lifecycle entry points.
+    // Kept behind a flag so the default launcher/smoke path is unchanged.
+    if (drive_app_flag) {
+        drive_app(handle, env, !drive_start_only);
     }
 
     // Phase 1: entry point accepted; the library continues its own init flow.

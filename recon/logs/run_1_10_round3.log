@@ -1,0 +1,15 @@
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7fa66c410eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x40c348, receiver=0x73000000)
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7fa66b858035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x40c348, receiver=0x73000000)
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7fa66b824f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x40c348, receiver=0x73000000)
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7fa66bb3a6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x40c348, receiver=0x73000000)
+[stub] libandroid: ANativeWindow_fromSurface called
+timeout: the monitored command dumped core

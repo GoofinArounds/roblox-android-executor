@@ -22,4 +22,17 @@ private:
     static JNIEnv g_env;
 };
 
+// Phase 1.10 app-lifecycle driver support.
+
+// A non-null opaque jobject token the shim hands out for every object-returning
+// JNI call. The driver uses it as the receiver for the exported
+// Java_com_roblox_*_nativeAppBridge* entry points.
+jobject shim_shared_object();
+
+// Path B discovery: returns the function pointer registered through
+// JNIEnv::RegisterNatives for `name`, or nullptr if no such native was
+// registered during JNI_OnLoad. Only used when Path A (exported Java_* symbols)
+// does not cover an entry point.
+void* shim_lookup_registered_native(const char* name);
+
 }  // namespace ls

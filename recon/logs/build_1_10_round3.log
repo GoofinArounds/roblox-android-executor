@@ -1,0 +1,19 @@
+[ 10%] Built target binder_shim
+[ 10%] Built target stub_log
+[ 20%] Built target linker_shim
+[ 20%] Built target stub_openmaxal
+[ 25%] Built target stub_android
+[ 35%] Built target stub_medialndk
+[ 35%] Built target stub_glesv2
+[ 41%] Built target jni_shim
+[ 51%] Built target provider_libdl
+[ 51%] Built target stub_egl
+[ 56%] Built target stub_opensles
+[ 61%] Built target provider_libm
+[ 69%] Built target provider_libc
+[ 84%] Built target rbx_offsets_core
+[ 87%] Building CXX object src/CMakeFiles/rbx_launcher.dir/loader/main.cpp.o
+[ 92%] Built target stub_roblox
+[ 97%] Built target dump_offsets
+[100%] Linking CXX executable rbx_launcher
+[100%] Built target rbx_launcher

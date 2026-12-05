@@ -1,0 +1,15 @@
+$ git rev-parse HEAD
+9a62abb6c819d3493845ede24ffa598546e81275
+$ git log --oneline -8
+9a62abb 1.9: Android JNI capability surface; class-loader HardAssert cleared, NEXT-WALL=other
+e5f7508 1.8rst evidence: Track A ABI audit (7 settled, jmp_buf BLOCKED), Track B=B2, 1.9 kickoff
+a6ea6ae 1.8rst: translate bionic sigset_t/sigaction to host widths
+f5b221e Phase 1.8q evidence: NEXT-WALL=OTHER (JNI HardAssert); C1-C4 and C5 FILE* fixed
+584428f 1.8q: settle host-symbol resolution and bionic ABI forwarding
+8b9213d Phase 1.8p evidence: H1-CONFIRMED bionic __sF FILE* into glibc fflush; verifier reprobe pending
+8ddfeca Phase 1.8p: stub fflush must translate bionic __sF standard streams
+04734cf Phase 1.8o evidence: H1-CONFIRMED pthread_t truncation; fix verified, new wall in fflush
+$ sha256sum build/src/rbx_launcher build/android_stubs/libc.so recon/tmp/lib/x86_64/libroblox.unpacked.so
+5e6781a5a009ac6efe8053789bc60d5593363083e66b0e87d030f87fda06f2fc  build/src/rbx_launcher
+f05136b0151dcc7e74894dbc78aea552d47e0868a5f93d5128afc0287349a7d9  build/android_stubs/libc.so
+8711043e42fcd1380d681fecd3719488f9164aaece18b82f78460dc8cdc07a9b  recon/tmp/lib/x86_64/libroblox.unpacked.so
