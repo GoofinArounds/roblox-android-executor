@@ -1,7 +1,11 @@
 #include "jni_shim.h"
 
 #include <cstddef>
+#include <cstdint>
 #include <mutex>
+#include <string>
+#include <unordered_map>
+#include <vector>
 
 namespace ls {
 
@@ -12,11 +16,161 @@ JNIInvokeInterface_ g_host_invoke;
 JNINativeInterface_ g_host_native;
 JNIEnv_ g_host_env;
 
+// Phase 1.9 class provider: interned class-reference tokens. These are opaque
+// JNI handles, never host pointers; the shim never dereferences them. One
+// stable token per class name keeps IsSameObject/GetObjectClass consistent.
+constexpr uintptr_t kClassTokenBase = 0x70000000ull;
+constexpr uintptr_t kClassTokenLimit = kClassTokenBase + 0x100000ull;
+
+std::mutex& token_mutex() {
+    static std::mutex m;
+    return m;
+}
+
+std::unordered_map<std::string, uintptr_t>& class_tokens() {
+    static std::unordered_map<std::string, uintptr_t> m;
+    return m;
+}
+
+std::vector<std::string>& class_names() {
+    static std::vector<std::string> v;
+    return v;
+}
+
+uintptr_t intern_class(const char* name) {
+    const std::string key = (name != nullptr) ? name : "";
+    std::lock_guard<std::mutex> lock(token_mutex());
+    auto& map = class_tokens();
+    const auto it = map.find(key);
+    if (it != map.end()) {
+        return it->second;
+    }
+    auto& names = class_names();
+    const uintptr_t token = kClassTokenBase + (names.size() + 1) * 0x10ull;
+    names.push_back(key);
+    map.emplace(key, token);
+    return token;
+}
+
+bool is_class_token(uintptr_t v) {
+    return v >= kClassTokenBase && v < kClassTokenLimit;
+}
+
+// Phase 1.9 member-ID provider: interned method/field tokens. A method token
+// records the declaring class, name and signature so later rounds can dispatch
+// Call*Method by name instead of dereferencing the token as a host pointer.
+constexpr uintptr_t kMethodTokenBase = 0x71000000ull;
+constexpr uintptr_t kFieldTokenBase = 0x72000000ull;
+constexpr uintptr_t kObjectToken = 0x73000000ull;
+constexpr uintptr_t kMemberTokenLimit = 0x73000000ull;
+constexpr uintptr_t kStringTokenBase = 0x74000000ull;
+
+enum class MemberKind : int { Method = 0, StaticMethod = 1, Field = 2, StaticField = 3 };
+
+struct MemberDesc {
+    MemberKind kind;
+    uintptr_t clazz;
+    std::string name;
+    std::string sig;
+};
+
+// Phase 1.9 string provider: interned jstring tokens. The backing strings live
+// in a node-based map so c_str() pointers stay valid while the program runs.
+std::unordered_map<uintptr_t, std::string>& string_storage() {
+    static std::unordered_map<uintptr_t, std::string> m;
+    return m;
+}
+
+std::unordered_map<std::string, uintptr_t>& string_tokens() {
+    static std::unordered_map<std::string, uintptr_t> m;
+    return m;
+}
+
+uintptr_t intern_string(const char* s) {
+    const std::string key = (s != nullptr) ? s : "";
+    std::lock_guard<std::mutex> lock(token_mutex());
+    auto& ids = string_tokens();
+    const auto it = ids.find(key);
+    if (it != ids.end()) {
+        return it->second;
+    }
+    auto& store = string_storage();
+    const uintptr_t token = kStringTokenBase + (store.size() + 1) * 0x10ull;
+    store.emplace(token, key);
+    ids.emplace(key, token);
+    return token;
+}
+
+const std::string* string_from_token(uintptr_t v) {
+    std::lock_guard<std::mutex> lock(token_mutex());
+    auto& store = string_storage();
+    const auto it = store.find(v);
+    return (it != store.end()) ? &it->second : nullptr;
+}
+
+std::unordered_map<std::string, uintptr_t>& member_tokens() {
+    static std::unordered_map<std::string, uintptr_t> m;
+    return m;
+}
+
+std::vector<MemberDesc>& member_table() {
+    static std::vector<MemberDesc> v;
+    return v;
+}
+
+std::string member_key(MemberKind kind, uintptr_t clazz, const char* name, const char* sig) {
+    std::string key = std::to_string(static_cast<int>(kind));
+    key += '|';
+    key += std::to_string(clazz);
+    key += '|';
+    key += (name != nullptr) ? name : "";
+    key += '|';
+    key += (sig != nullptr) ? sig : "";
+    return key;
+}
+
+uintptr_t intern_member(MemberKind kind, uintptr_t clazz, const char* name, const char* sig) {
+    const std::string key = member_key(kind, clazz, name, sig);
+    std::lock_guard<std::mutex> lock(token_mutex());
+    auto& map = member_tokens();
+    const auto it = map.find(key);
+    if (it != map.end()) {
+        return it->second;
+    }
+    auto& table = member_table();
+    const bool field = (kind == MemberKind::Field || kind == MemberKind::StaticField);
+    const uintptr_t token =
+        (field ? kFieldTokenBase : kMethodTokenBase) + (table.size() + 1) * 0x10ull;
+    table.push_back(MemberDesc{kind, clazz, (name != nullptr) ? name : "",
+                               (sig != nullptr) ? sig : ""});
+    map.emplace(key, token);
+    return token;
+}
+
+bool member_info(uintptr_t v, MemberDesc& out) {
+    const bool field = v >= kFieldTokenBase && v < kMemberTokenLimit;
+    const bool method = v >= kMethodTokenBase && v < kFieldTokenBase;
+    if (!field && !method) {
+        return false;
+    }
+    const uintptr_t base = field ? kFieldTokenBase : kMethodTokenBase;
+    const uintptr_t index = (v - base) / 0x10ull;
+    std::lock_guard<std::mutex> lock(token_mutex());
+    auto& table = member_table();
+    if (index == 0 || index > table.size()) {
+        return false;
+    }
+    out = table[index - 1];
+    return true;
+}
+
 // JNINativeInterface_ slot indices from the JNI 1.6 specification. Slots 0-3
 // are reserved; the 229 function slots start at index 4.
 enum NativeSlot : int {
     kGetVersion = 4,
     kFindClass = 6,
+    kGetSuperclass = 10,
+    kIsAssignableFrom = 11,
     kExceptionOccurred = 15,
     kExceptionDescribe = 16,
     kExceptionClear = 17,
@@ -26,9 +180,52 @@ enum NativeSlot : int {
     kIsSameObject = 24,
     kNewLocalRef = 25,
     kEnsureLocalCapacity = 26,
+    kGetObjectClass = 31,
     kGetMethodID = 33,
+    kCallObjectMethod = 34,
+    kCallBooleanMethod = 37,
+    kCallByteMethod = 40,
+    kCallCharMethod = 43,
+    kCallShortMethod = 46,
+    kCallIntMethod = 49,
+    kCallLongMethod = 52,
+    kCallFloatMethod = 55,
+    kCallDoubleMethod = 58,
+    kCallVoidMethod = 61,
+    kGetFieldID = 94,
+    kGetObjectField = 95,
+    kGetBooleanField = 96,
+    kGetIntField = 100,
+    kGetLongField = 101,
+    kGetFloatField = 102,
+    kGetDoubleField = 103,
     kGetStaticMethodID = 113,
+    kCallStaticObjectMethod = 114,
+    kCallStaticBooleanMethod = 117,
+    kCallStaticByteMethod = 120,
+    kCallStaticCharMethod = 123,
+    kCallStaticShortMethod = 126,
+    kCallStaticIntMethod = 129,
+    kCallStaticLongMethod = 132,
+    kCallStaticFloatMethod = 135,
+    kCallStaticDoubleMethod = 138,
+    kCallStaticVoidMethod = 141,
+    kGetStaticFieldID = 144,
+    kGetStaticObjectField = 145,
+    kGetStaticBooleanField = 146,
+    kGetStaticIntField = 150,
+    kGetStaticLongField = 151,
+    kGetStaticFloatField = 152,
+    kGetStaticDoubleField = 153,
+    kNewString = 163,
+    kGetStringLength = 164,
+    kNewStringUTF = 167,
+    kGetStringUTFLength = 168,
+    kGetStringUTFChars = 169,
+    kReleaseStringUTFChars = 170,
     kGetJavaVM = 219,
+    kGetStringRegion = 220,
+    kGetStringUTFRegion = 221,
     kExceptionCheck = 228,
     kNewDirectByteBuffer = 229,
     kGetDirectBufferAddress = 230,
@@ -113,9 +310,29 @@ jint host_native_GetVersion(JNIEnv, jint* result) {
     return JNI_VERSION_1_6;
 }
 
-jclass host_native_FindClass(JNIEnv, const char*) {
-    // UNVERIFIED: no host class loader exists in the Phase 1 stand-in.
-    return nullptr;
+jclass host_native_FindClass(JNIEnv, const char* name) {
+    // Phase 1.9 class provider: intern a non-null token per class name.
+    return reinterpret_cast<jclass>(intern_class(name));
+}
+
+jclass host_native_GetObjectClass(JNIEnv, jobject obj) {
+    const uintptr_t v = reinterpret_cast<uintptr_t>(obj);
+    if (v == 0) {
+        return nullptr;
+    }
+    if (is_class_token(v)) {
+        return reinterpret_cast<jclass>(intern_class("java/lang/Class"));
+    }
+    return reinterpret_cast<jclass>(intern_class("java/lang/Object"));
+}
+
+jclass host_native_GetSuperclass(JNIEnv, jclass) {
+    return reinterpret_cast<jclass>(intern_class("java/lang/Object"));
+}
+
+jboolean host_native_IsAssignableFrom(JNIEnv, jclass, jclass) {
+    // Phase 1.9: permissive stand-in; the mock hierarchy is not modelled yet.
+    return JNI_TRUE;
 }
 
 jthrowable host_native_ExceptionOccurred(JNIEnv) {
@@ -147,12 +364,159 @@ jint host_native_EnsureLocalCapacity(JNIEnv, jint) {
     return JNI_OK;
 }
 
-jmethodID host_native_GetMethodID(JNIEnv, jclass, const char*, const char*) {
+jmethodID host_native_GetMethodID(JNIEnv, jclass clazz, const char* name, const char* sig) {
+    return reinterpret_cast<jmethodID>(
+        intern_member(MemberKind::Method, reinterpret_cast<uintptr_t>(clazz), name, sig));
+}
+
+jmethodID host_native_GetStaticMethodID(JNIEnv, jclass clazz, const char* name, const char* sig) {
+    return reinterpret_cast<jmethodID>(
+        intern_member(MemberKind::StaticMethod, reinterpret_cast<uintptr_t>(clazz), name, sig));
+}
+
+jfieldID host_native_GetFieldID(JNIEnv, jclass clazz, const char* name, const char* sig) {
+    return reinterpret_cast<jfieldID>(
+        intern_member(MemberKind::Field, reinterpret_cast<uintptr_t>(clazz), name, sig));
+}
+
+jfieldID host_native_GetStaticFieldID(JNIEnv, jclass clazz, const char* name, const char* sig) {
+    return reinterpret_cast<jfieldID>(
+        intern_member(MemberKind::StaticField, reinterpret_cast<uintptr_t>(clazz), name, sig));
+}
+
+// Phase 1.9 invocation provider: return plausible fakes. Object-returning
+// calls yield one shared non-null object token; scalar calls return zero and
+// void calls do nothing. The token is deliberately not a host pointer, so a
+// caller that stores it never gets a pointer into shim memory.
+jobject host_native_CallObject(JNIEnv, jobject, jmethodID, ...) {
+    return reinterpret_cast<jobject>(kObjectToken);
+}
+
+jboolean host_native_CallBoolean(JNIEnv, jobject, jmethodID, ...) {
+    return JNI_FALSE;
+}
+
+jbyte host_native_CallByte(JNIEnv, jobject, jmethodID, ...) {
+    return 0;
+}
+
+jchar host_native_CallChar(JNIEnv, jobject, jmethodID, ...) {
+    return 0;
+}
+
+jshort host_native_CallShort(JNIEnv, jobject, jmethodID, ...) {
+    return 0;
+}
+
+jint host_native_CallInt(JNIEnv, jobject, jmethodID, ...) {
+    return 0;
+}
+
+jlong host_native_CallLong(JNIEnv, jobject, jmethodID, ...) {
+    return 0;
+}
+
+jfloat host_native_CallFloat(JNIEnv, jobject, jmethodID, ...) {
+    return 0.0f;
+}
+
+jdouble host_native_CallDouble(JNIEnv, jobject, jmethodID, ...) {
+    return 0.0;
+}
+
+void host_native_CallVoid(JNIEnv, jobject, jmethodID, ...) {}
+
+// Plausible values for the device-parameter fields libroblox reads through
+// GetObjectField. Only the names observed at the device-info callsite are
+// mapped; everything else falls back to a generic object token.
+const char* plausible_string_field(const std::string& name) {
+    if (name == "osVersion") return "11";
+    if (name == "deviceName") return "roblox-android-executor";
+    if (name == "appVersion") return "2.748.1527";
+    if (name == "manufacturer") return "generic";
+    if (name == "deviceSku") return "generic_x86_64";
+    if (name == "appBuildVariant") return "release";
+    if (name == "socModel") return "x86_64";
     return nullptr;
 }
 
-jmethodID host_native_GetStaticMethodID(JNIEnv, jclass, const char*, const char*) {
-    return nullptr;
+jobject host_native_GetObjectField(JNIEnv, jobject, jfieldID fid) {
+    MemberDesc d;
+    if (member_info(reinterpret_cast<uintptr_t>(fid), d)) {
+        if (const char* v = plausible_string_field(d.name)) {
+            return reinterpret_cast<jobject>(intern_string(v));
+        }
+    }
+    return reinterpret_cast<jobject>(kObjectToken);
+}
+
+jboolean host_native_GetBooleanField(JNIEnv, jobject, jfieldID fid) {
+    MemberDesc d;
+    if (member_info(reinterpret_cast<uintptr_t>(fid), d) && d.name == "cpu64Bit") {
+        return JNI_TRUE;
+    }
+    return JNI_FALSE;
+}
+
+jint host_native_GetIntField(JNIEnv, jobject, jfieldID) {
+    return 0;
+}
+
+jlong host_native_GetLongField(JNIEnv, jobject, jfieldID) {
+    return 0;
+}
+
+jfloat host_native_GetFloatField(JNIEnv, jobject, jfieldID) {
+    return 0.0f;
+}
+
+jdouble host_native_GetDoubleField(JNIEnv, jobject, jfieldID) {
+    return 0.0;
+}
+
+jstring host_native_NewStringUTF(JNIEnv, const char* s) {
+    return reinterpret_cast<jstring>(intern_string(s));
+}
+
+jstring host_native_NewString(JNIEnv, const jchar*, jint) {
+    return reinterpret_cast<jstring>(intern_string(""));
+}
+
+jint host_native_GetStringLength(JNIEnv, jstring s) {
+    const std::string* p = string_from_token(reinterpret_cast<uintptr_t>(s));
+    return (p != nullptr) ? static_cast<jint>(p->size()) : 0;
+}
+
+jint host_native_GetStringUTFLength(JNIEnv, jstring s) {
+    return host_native_GetStringLength(nullptr, s);
+}
+
+const char* host_native_GetStringUTFChars(JNIEnv, jstring s, jboolean*) {
+    const std::string* p = string_from_token(reinterpret_cast<uintptr_t>(s));
+    return (p != nullptr) ? p->c_str() : "";
+}
+
+void host_native_ReleaseStringUTFChars(JNIEnv, jstring, const char*) {}
+
+void host_native_GetStringRegion(JNIEnv, jstring, jint start, jint len, jchar* buf) {
+    if (buf == nullptr) {
+        return;
+    }
+    for (jint i = 0; i < len; ++i) {
+        buf[i] = 0;
+    }
+    (void)start;
+}
+
+void host_native_GetStringUTFRegion(JNIEnv, jstring s, jint start, jint len, char* buf) {
+    const std::string* p = string_from_token(reinterpret_cast<uintptr_t>(s));
+    if (p == nullptr || buf == nullptr) {
+        return;
+    }
+    for (jint i = 0; i < len; ++i) {
+        const size_t at = static_cast<size_t>(start) + static_cast<size_t>(i);
+        buf[i] = (at < p->size()) ? (*p)[at] : '\0';
+    }
 }
 
 jint host_native_GetJavaVM(JNIEnv, JavaVM** pvm) {
@@ -235,6 +599,10 @@ JavaVM* JniState::hostJavaVM() {
         reinterpret_cast<JNIGenericFn>(&host_native_GetVersion);
     g_host_native.slots[kFindClass] =
         reinterpret_cast<JNIGenericFn>(&host_native_FindClass);
+    g_host_native.slots[kGetSuperclass] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetSuperclass);
+    g_host_native.slots[kIsAssignableFrom] =
+        reinterpret_cast<JNIGenericFn>(&host_native_IsAssignableFrom);
     g_host_native.slots[kExceptionOccurred] =
         reinterpret_cast<JNIGenericFn>(&host_native_ExceptionOccurred);
     g_host_native.slots[kExceptionDescribe] =
@@ -253,10 +621,83 @@ JavaVM* JniState::hostJavaVM() {
         reinterpret_cast<JNIGenericFn>(&host_native_NewLocalRef);
     g_host_native.slots[kEnsureLocalCapacity] =
         reinterpret_cast<JNIGenericFn>(&host_native_EnsureLocalCapacity);
+    g_host_native.slots[kGetObjectClass] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetObjectClass);
     g_host_native.slots[kGetMethodID] =
         reinterpret_cast<JNIGenericFn>(&host_native_GetMethodID);
+    g_host_native.slots[kGetFieldID] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetFieldID);
     g_host_native.slots[kGetStaticMethodID] =
         reinterpret_cast<JNIGenericFn>(&host_native_GetStaticMethodID);
+    g_host_native.slots[kGetStaticFieldID] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetStaticFieldID);
+    // Virtual Call* and static CallStatic* families. Each family has three
+    // variants (plain, V, A) and the static family sits 80 slots after the
+    // virtual one, in the same type order.
+    {
+        struct CallWire {
+            int base;
+            JNIGenericFn fn;
+        };
+        const CallWire wires[] = {
+            {kCallObjectMethod, reinterpret_cast<JNIGenericFn>(&host_native_CallObject)},
+            {kCallBooleanMethod, reinterpret_cast<JNIGenericFn>(&host_native_CallBoolean)},
+            {kCallByteMethod, reinterpret_cast<JNIGenericFn>(&host_native_CallByte)},
+            {kCallCharMethod, reinterpret_cast<JNIGenericFn>(&host_native_CallChar)},
+            {kCallShortMethod, reinterpret_cast<JNIGenericFn>(&host_native_CallShort)},
+            {kCallIntMethod, reinterpret_cast<JNIGenericFn>(&host_native_CallInt)},
+            {kCallLongMethod, reinterpret_cast<JNIGenericFn>(&host_native_CallLong)},
+            {kCallFloatMethod, reinterpret_cast<JNIGenericFn>(&host_native_CallFloat)},
+            {kCallDoubleMethod, reinterpret_cast<JNIGenericFn>(&host_native_CallDouble)},
+            {kCallVoidMethod, reinterpret_cast<JNIGenericFn>(&host_native_CallVoid)},
+        };
+        for (const auto& w : wires) {
+            for (int i = 0; i < 3; ++i) {
+                g_host_native.slots[w.base + i] = w.fn;
+                g_host_native.slots[w.base + 80 + i] = w.fn;
+            }
+        }
+    }
+    g_host_native.slots[kGetObjectField] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetObjectField);
+    g_host_native.slots[kGetBooleanField] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetBooleanField);
+    g_host_native.slots[kGetIntField] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetIntField);
+    g_host_native.slots[kGetLongField] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetLongField);
+    g_host_native.slots[kGetFloatField] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetFloatField);
+    g_host_native.slots[kGetDoubleField] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetDoubleField);
+    g_host_native.slots[kGetStaticObjectField] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetObjectField);
+    g_host_native.slots[kGetStaticBooleanField] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetBooleanField);
+    g_host_native.slots[kGetStaticIntField] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetIntField);
+    g_host_native.slots[kGetStaticLongField] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetLongField);
+    g_host_native.slots[kGetStaticFloatField] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetFloatField);
+    g_host_native.slots[kGetStaticDoubleField] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetDoubleField);
+    g_host_native.slots[kNewString] =
+        reinterpret_cast<JNIGenericFn>(&host_native_NewString);
+    g_host_native.slots[kGetStringLength] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetStringLength);
+    g_host_native.slots[kNewStringUTF] =
+        reinterpret_cast<JNIGenericFn>(&host_native_NewStringUTF);
+    g_host_native.slots[kGetStringUTFLength] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetStringUTFLength);
+    g_host_native.slots[kGetStringUTFChars] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetStringUTFChars);
+    g_host_native.slots[kReleaseStringUTFChars] =
+        reinterpret_cast<JNIGenericFn>(&host_native_ReleaseStringUTFChars);
+    g_host_native.slots[kGetStringRegion] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetStringRegion);
+    g_host_native.slots[kGetStringUTFRegion] =
+        reinterpret_cast<JNIGenericFn>(&host_native_GetStringUTFRegion);
     g_host_native.slots[kGetJavaVM] =
         reinterpret_cast<JNIGenericFn>(&host_native_GetJavaVM);
     g_host_native.slots[kExceptionCheck] =

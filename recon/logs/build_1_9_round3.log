@@ -1,0 +1,20 @@
+[ 15%] Built target stub_openmaxal
+[ 15%] Built target stub_log
+[ 15%] Built target stub_android
+[ 20%] Built target linker_shim
+[ 30%] Built target stub_medialndk
+[ 30%] Built target stub_glesv2
+[ 35%] Built target binder_shim
+[ 38%] Building CXX object src/jni_shim/CMakeFiles/jni_shim.dir/jni_shim.cpp.o
+[ 48%] Built target stub_opensles
+[ 48%] Built target stub_egl
+[ 64%] Built target provider_libm
+[ 66%] Built target provider_libdl
+[ 66%] Built target provider_libc
+[ 82%] Built target rbx_offsets_core
+[ 87%] Built target stub_roblox
+[ 92%] Built target dump_offsets
+[ 94%] Linking CXX static library libjni_shim.a
+[ 94%] Built target jni_shim
+[ 97%] Linking CXX executable rbx_launcher
+[100%] Built target rbx_launcher

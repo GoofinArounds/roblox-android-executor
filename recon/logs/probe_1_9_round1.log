@@ -1,0 +1,84 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Breakpoint 1 (JNI_OnLoad) pending.
+Function "JNI_OnLoad" not defined.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Breakpoint 1, 0x00007ffff0b685be in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_9 R1 JNI_OnLoad reached
+=== 1_9 R1 BASE = 0x7fffeebc0000
+=== 1_9 R1 SOLIB stub_base=0x7fffeeb5e000 glibc_base=0x0
+=== 1_9 R1-BP FindClass          *0x404e30
+=== 1_9 R1-BP GetObjectClass     *0x404de0
+=== 1_9 R1-BP GetSuperclass      *0x404e20
+=== 1_9 R1-BP IsSameObject       *0x404070
+=== 1_9 R1-BP IsAssignableFrom   *0x404020
+=== 1_9 R1-BP GetMethodID        *0x404090
+=== 1_9 R1-BP GetStaticMethodID  *0x404100
+=== 1_9 R1-BP CallObjectMethod    0x7ffff0b79728
+=== 1_9 R1-FindClass #1 name='com/roblox/engine/jni/locale/NativeLocaleJavaInterface'
+=== 1_9 R1-GetStaticMethodID #1 clazz=0x70000010 name='getLocale' sig='()Ljava/lang/String;'
+=== 1_9 R1-GetStaticMethodID #2 clazz=0x70000010 name='getRobloxLocale' sig='()Ljava/lang/String;'
+=== 1_9 R1-GetStaticMethodID #3 clazz=0x70000010 name='getGameLocale' sig='()Ljava/lang/String;'
+=== 1_9 R1-FindClass #2 name='com/roblox/engine/jni/user/NativeUserJavaInterface'
+=== 1_9 R1-GetStaticMethodID #4 clazz=0x70000020 name='getUserId' sig='()J'
+=== 1_9 R1-GetStaticMethodID #5 clazz=0x70000020 name='getIsUnder13' sig='()Z'
+=== 1_9 R1-GetStaticMethodID #6 clazz=0x70000020 name='getUsername' sig='()Ljava/lang/String;'
+=== 1_9 R1-GetStaticMethodID #7 clazz=0x70000020 name='getDisplayName' sig='()Ljava/lang/String;'
+=== 1_9 R1-GetStaticMethodID #8 clazz=0x70000020 name='getAlternateName' sig='()Ljava/lang/String;'
+=== 1_9 R1-GetStaticMethodID #9 clazz=0x70000020 name='getPlatformName' sig='()Ljava/lang/String;'
+=== 1_9 R1-GetStaticMethodID #10 clazz=0x70000020 name='getMembershipType' sig='()I'
+=== 1_9 R1-GetStaticMethodID #11 clazz=0x70000020 name='getHasRobloxSubscription' sig='()Z'
+=== 1_9 R1-GetStaticMethodID #12 clazz=0x70000020 name='getTheme' sig='()Ljava/lang/String;'
+=== 1_9 R1-FindClass #3 name='com/roblox/universalapp/logging/LoggingProtocol'
+=== 1_9 R1-GetStaticMethodID #13 clazz=0x70000030 name='getProcessTimestamp' sig='()J'
+[liblog] W JNIMain: Failed to find the LoggingProtocol::getProcessTimestamp method, process timestamps will be inaccurate. Check proguard config.
+=== 1_9 R1-FindClass #4 name='com/roblox/engine/jni/NativeGLJavaInterface'
+=== 1_9 R1-GetStaticMethodID #14 clazz=0x70000040 name='getDeviceStaticParams' sig='()Lcom/roblox/engine/jni/model/DeviceStaticParams;'
+[liblog] W JNIMain: DeviceStaticParams is null.
+=== 1_9 R1-FindClass #5 name='com/snapchat/djinni/NativeObjectManager'
+=== 1_9 R1-GetObjectClass #1 obj=0x70000050
+=== 1_9 R1-GetMethodID #1 clazz=0x70000060 name='getClassLoader' sig='()Ljava/lang/ClassLoader;'
+=== 1_9 R1-CallObjectMethod #1 obj=0x70000050 mid=0x0
+=== 1_9 R1-FindClass #6 name='java/lang/ClassLoader'
+=== 1_9 R1-GetMethodID #2 clazz=0x70000070 name='loadClass' sig='(Ljava/lang/String;)Ljava/lang/Class;'
+=== 1_9 R1-FindClass #7 name='com/roblox/engine/jni/reporter/SessionReporterJavaInterface'
+=== 1_9 R1-GetStaticMethodID #15 clazz=0x70000080 name='getFilesDir' sig='()Ljava/lang/String;'
+=== 1_9 R1-FindClass #8 name='com/roblox/engine/jni/reporter/SessionReporterJavaInterface'
+=== 1_9 R1-GetStaticMethodID #16 clazz=0x70000080 name='setEventTrackingGoogleAnalytics' sig='(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V'
+=== 1_9 R1-FindClass #9 name='com/roblox/engine/jni/reporter/SessionReporterJavaInterface'
+=== 1_9 R1-GetStaticMethodID #17 clazz=0x70000080 name='getAppVersion' sig='()Ljava/lang/String;'
+=== 1_9 R1-GetStaticMethodID #18 clazz=0x70000080 name='getLastLoggedInUser' sig='()Ljava/lang/String;'
+=== 1_9 R1-GetStaticMethodID #19 clazz=0x70000080 name='getLastLoggedInUserId' sig='()Ljava/lang/String;'
+=== 1_9 R1-FindClass #10 name='com/roblox/engine/jni/reporter/SessionReporterJavaInterface'
+=== 1_9 R1-GetStaticMethodID #20 clazz=0x70000080 name='sendSessionReport' sig='(Ljava/lang/String;Ljava/lang/String;)V'
+=== 1_9 R1-GetStaticMethodID CAP-20
+=== 1_9 R1-FindClass #11 name='org/fmod/AudioDevice'
+=== 1_9 R1-FindClass #12 name='org/fmod/MediaCodec'
+=== 1_9 R1-FindClass #13 name='org/fmod/FMOD'
+=== 1_9 R1-FindClass #14 name='com/roblox/engine/jni/video/MediaCodecInfoUtils'
+[liblog] E rbx.jni: cant find method MediaCodecInfoUtils.getVideoCodecs
+=== 1_9 R1-FindClass #15 name='com/roblox/engine/jni/NativeGLJavaInterface'
+=== 1_9 R1-GetObjectClass #2 obj=0x70000040
+=== 1_9 R1-GetMethodID #3 clazz=0x70000060 name='getClassLoader' sig='()Ljava/lang/ClassLoader;'
+=== 1_9 R1-CallObjectMethod #2 obj=0x70000040 mid=0x0
+=== 1_9 R1-FindClass #16 name='java/lang/ClassLoader'
+=== 1_9 R1-GetMethodID #4 clazz=0x70000070 name='findClass' sig='(Ljava/lang/String;)Ljava/lang/Class;'
+=== 1_9 R1-FindClass #17 name='com/roblox/engine/jni/NativeGLJavaInterface'
+=== 1_9 R1-FindClass #18 name='com/roblox/engine/jni/util/NetworkUtils'
+=== 1_9 R1-FindClass #19 name='com/roblox/engine/jni/memstorage/Connection'
+=== 1_9 R1-FindClass #20 name='com/roblox/universalapp/messagebus/Connection'
+=== 1_9 R1-FindClass CAP-20
+[Inferior 1 (process 39681) exited normally]
+=== 1_9 R1 STOP ===
+recon/logs/probe_1_9_round1.gdb:124: Error in sourced command file:
+No registers.

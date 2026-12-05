@@ -1,0 +1,108 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "JNI_OnLoad" not defined.
+Breakpoint 1 (JNI_OnLoad) pending.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Breakpoint 1, 0x00007ffff0b685be in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_9 R3 JNI_OnLoad reached
+=== 1_9 R3 BASE = 0x7fffeebc0000
+=== 1_9 R3 SOLIB stub_base=0x7fffeeb5e000 glibc_base=0x7ffff79b8000
+=== 1_9 R3-BP FindClass          *0x405340
+=== 1_9 R3-BP GetMethodID        *0x407250
+=== 1_9 R3-BP GetStaticMethodID  *0x407230
+=== 1_9 R3-BP GetFieldID         *0x407240
+=== 1_9 R3-BP GetStaticFieldID   *0x407220
+=== 1_9 R3-BP CallObject         *0x404190
+=== 1_9 R3-BP CallBoolean        *0x4041a0
+=== 1_9 R3-BP CallInt            *0x4041e0
+=== 1_9 R3-BP CallLong           *0x4041f0
+=== 1_9 R3-BP CallFloat          *0x404200
+=== 1_9 R3-BP CallDouble         *0x404210
+=== 1_9 R3-BP CallVoid           *0x404220
+=== 1_9 R3-FindClass #1 name='com/roblox/engine/jni/locale/NativeLocaleJavaInterface'
+=== 1_9 R3-GetStaticMethodID #1 clazz=0x70000010 name='getLocale' sig='()Ljava/lang/String;'
+=== 1_9 R3-GetStaticMethodID #2 clazz=0x70000010 name='getRobloxLocale' sig='()Ljava/lang/String;'
+=== 1_9 R3-GetStaticMethodID #3 clazz=0x70000010 name='getGameLocale' sig='()Ljava/lang/String;'
+=== 1_9 R3-FindClass #2 name='com/roblox/engine/jni/user/NativeUserJavaInterface'
+=== 1_9 R3-GetStaticMethodID #4 clazz=0x70000020 name='getUserId' sig='()J'
+=== 1_9 R3-GetStaticMethodID #5 clazz=0x70000020 name='getIsUnder13' sig='()Z'
+=== 1_9 R3-GetStaticMethodID #6 clazz=0x70000020 name='getUsername' sig='()Ljava/lang/String;'
+=== 1_9 R3-GetStaticMethodID #7 clazz=0x70000020 name='getDisplayName' sig='()Ljava/lang/String;'
+=== 1_9 R3-GetStaticMethodID #8 clazz=0x70000020 name='getAlternateName' sig='()Ljava/lang/String;'
+=== 1_9 R3-GetStaticMethodID #9 clazz=0x70000020 name='getPlatformName' sig='()Ljava/lang/String;'
+=== 1_9 R3-GetStaticMethodID #10 clazz=0x70000020 name='getMembershipType' sig='()I'
+=== 1_9 R3-GetStaticMethodID #11 clazz=0x70000020 name='getHasRobloxSubscription' sig='()Z'
+=== 1_9 R3-GetStaticMethodID #12 clazz=0x70000020 name='getTheme' sig='()Ljava/lang/String;'
+=== 1_9 R3-FindClass #3 name='com/roblox/universalapp/logging/LoggingProtocol'
+=== 1_9 R3-GetStaticMethodID #13 clazz=0x70000030 name='getProcessTimestamp' sig='()J'
+=== 1_9 R3-CallLong #1 obj=0x70000030 mid=0x710000d0
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+=== 1_9 R3-FindClass #4 name='com/roblox/engine/jni/NativeGLJavaInterface'
+=== 1_9 R3-GetStaticMethodID #14 clazz=0x70000040 name='getDeviceStaticParams' sig='()Lcom/roblox/engine/jni/model/DeviceStaticParams;'
+=== 1_9 R3-CallObject #1 obj=0x70000040 mid=0x710000e0
+=== 1_9 R3-GetFieldID #1 clazz=0x70000050 name='osVersion' sig='Ljava/lang/String;'
+=== 1_9 R3-GetFieldID #2 clazz=0x70000050 name='deviceName' sig='Ljava/lang/String;'
+=== 1_9 R3-GetFieldID #3 clazz=0x70000050 name='appVersion' sig='Ljava/lang/String;'
+=== 1_9 R3-GetFieldID #4 clazz=0x70000050 name='manufacturer' sig='Ljava/lang/String;'
+=== 1_9 R3-GetFieldID #5 clazz=0x70000050 name='deviceSku' sig='Ljava/lang/String;'
+=== 1_9 R3-GetFieldID #6 clazz=0x70000050 name='appBuildVariant' sig='Ljava/lang/String;'
+=== 1_9 R3-GetFieldID #7 clazz=0x70000050 name='cpu64Bit' sig='Z'
+=== 1_9 R3-GetFieldID #8 clazz=0x70000050 name='socModel' sig='Ljava/lang/String;'
+=== 1_9 R3-FindClass #5 name='com/snapchat/djinni/NativeObjectManager'
+=== 1_9 R3-GetMethodID #1 clazz=0x70000070 name='getClassLoader' sig='()Ljava/lang/ClassLoader;'
+=== 1_9 R3-CallObject #2 obj=0x70000060 mid=0x71000170
+=== 1_9 R3-FindClass #6 name='java/lang/ClassLoader'
+=== 1_9 R3-GetMethodID #2 clazz=0x70000080 name='loadClass' sig='(Ljava/lang/String;)Ljava/lang/Class;'
+=== 1_9 R3-FindClass #7 name='com/roblox/engine/jni/reporter/SessionReporterJavaInterface'
+=== 1_9 R3-GetStaticMethodID #15 clazz=0x70000090 name='getFilesDir' sig='()Ljava/lang/String;'
+=== 1_9 R3-FindClass #8 name='com/roblox/engine/jni/reporter/SessionReporterJavaInterface'
+=== 1_9 R3-GetStaticMethodID #16 clazz=0x70000090 name='setEventTrackingGoogleAnalytics' sig='(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V'
+=== 1_9 R3-FindClass #9 name='com/roblox/engine/jni/reporter/SessionReporterJavaInterface'
+=== 1_9 R3-GetStaticMethodID #17 clazz=0x70000090 name='getAppVersion' sig='()Ljava/lang/String;'
+=== 1_9 R3-GetStaticMethodID #18 clazz=0x70000090 name='getLastLoggedInUser' sig='()Ljava/lang/String;'
+=== 1_9 R3-GetStaticMethodID #19 clazz=0x70000090 name='getLastLoggedInUserId' sig='()Ljava/lang/String;'
+=== 1_9 R3-FindClass #10 name='com/roblox/engine/jni/reporter/SessionReporterJavaInterface'
+=== 1_9 R3-GetStaticMethodID #20 clazz=0x70000090 name='sendSessionReport' sig='(Ljava/lang/String;Ljava/lang/String;)V'
+=== 1_9 R3-GetStaticMethodID CAP-20
+=== 1_9 R3-FindClass #11 name='org/fmod/AudioDevice'
+=== 1_9 R3-FindClass #12 name='org/fmod/MediaCodec'
+=== 1_9 R3-FindClass #13 name='org/fmod/FMOD'
+=== 1_9 R3-FindClass #14 name='com/roblox/engine/jni/video/MediaCodecInfoUtils'
+=== 1_9 R3-FindClass #15 name='com/roblox/engine/jni/NativeGLJavaInterface'
+=== 1_9 R3-GetMethodID #3 clazz=0x70000070 name='getClassLoader' sig='()Ljava/lang/ClassLoader;'
+=== 1_9 R3-CallObject #3 obj=0x70000040 mid=0x71000170
+=== 1_9 R3-FindClass #16 name='java/lang/ClassLoader'
+=== 1_9 R3-GetMethodID #4 clazz=0x70000080 name='findClass' sig='(Ljava/lang/String;)Ljava/lang/Class;'
+=== 1_9 R3-FindClass #17 name='com/roblox/engine/jni/NativeGLJavaInterface'
+=== 1_9 R3-FindClass #18 name='com/roblox/engine/jni/util/NetworkUtils'
+=== 1_9 R3-FindClass #19 name='com/roblox/engine/jni/memstorage/Connection'
+=== 1_9 R3-FindClass #20 name='com/roblox/universalapp/messagebus/Connection'
+=== 1_9 R3-FindClass CAP-20
+[Inferior 1 (process 43085) exited normally]
+=== 1_9 R3 STOP ===
+=== 1_9 R3-RIP = <no registers: process exited>
+=== 1_9 SUMMARY ===
+ROUND: 3
+HEAD: e5f75082ea08194a42c86dfec1984a72c828209e
+STOP-SIGNAL: 0
+STOP-RIP-BASE: 0x0
+STOP-CLASS: exited
+FINDCLASS-UNIQUE: ['com/roblox/engine/jni/locale/NativeLocaleJavaInterface', 'com/roblox/engine/jni/user/NativeUserJavaInterface', 'com/roblox/universalapp/logging/LoggingProtocol', 'com/roblox/engine/jni/NativeGLJavaInterface', 'com/snapchat/djinni/NativeObjectManager', 'java/lang/ClassLoader', 'com/roblox/engine/jni/reporter/SessionReporterJavaInterface', 'org/fmod/AudioDevice', 'org/fmod/MediaCodec', 'org/fmod/FMOD', 'com/roblox/engine/jni/video/MediaCodecInfoUtils', 'com/roblox/engine/jni/util/NetworkUtils', 'com/roblox/engine/jni/memstorage/Connection', 'com/roblox/universalapp/messagebus/Connection']
+GETMETHODID-UNIQUE: [['0x70000010', 'getLocale', '()Ljava/lang/String;'], ['0x70000010', 'getRobloxLocale', '()Ljava/lang/String;'], ['0x70000010', 'getGameLocale', '()Ljava/lang/String;'], ['0x70000020', 'getUserId', '()J'], ['0x70000020', 'getIsUnder13', '()Z'], ['0x70000020', 'getUsername', '()Ljava/lang/String;'], ['0x70000020', 'getDisplayName', '()Ljava/lang/String;'], ['0x70000020', 'getAlternateName', '()Ljava/lang/String;'], ['0x70000020', 'getPlatformName', '()Ljava/lang/String;'], ['0x70000020', 'getMembershipType', '()I'], ['0x70000020', 'getHasRobloxSubscription', '()Z'], ['0x70000020', 'getTheme', '()Ljava/lang/String;'], ['0x70000030', 'getProcessTimestamp', '()J'], ['0x70000040', 'getDeviceStaticParams', '()Lcom/roblox/engine/jni/model/DeviceStaticParams;'], ['0x70000070', 'getClassLoader', '()Ljava/lang/ClassLoader;'], ['0x70000080', 'loadClass', '(Ljava/lang/String;)Ljava/lang/Class;'], ['0x70000090', 'getFilesDir', '()Ljava/lang/String;'], ['0x70000090', 'setEventTrackingGoogleAnalytics', '(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V'], ['0x70000090', 'getAppVersion', '()Ljava/lang/String;'], ['0x70000090', 'getLastLoggedInUser', '()Ljava/lang/String;'], ['0x70000090', 'getLastLoggedInUserId', '()Ljava/lang/String;'], ['0x70000090', 'sendSessionReport', '(Ljava/lang/String;Ljava/lang/String;)V'], ['0x70000080', 'findClass', '(Ljava/lang/String;)Ljava/lang/Class;']]
+GETFIELDID-UNIQUE: [['0x70000050', 'osVersion', 'Ljava/lang/String;'], ['0x70000050', 'deviceName', 'Ljava/lang/String;'], ['0x70000050', 'appVersion', 'Ljava/lang/String;'], ['0x70000050', 'manufacturer', 'Ljava/lang/String;'], ['0x70000050', 'deviceSku', 'Ljava/lang/String;'], ['0x70000050', 'appBuildVariant', 'Ljava/lang/String;'], ['0x70000050', 'cpu64Bit', 'Z'], ['0x70000050', 'socModel', 'Ljava/lang/String;']]
+CALL-COUNT: {'FindClass': 23, 'GetStaticMethodID': 48, 'CallLong': 1, 'CallObject': 3, 'GetFieldID': 8, 'GetMethodID': 4}
+NEWSTRING-UNIQUE: []
+SYSTEM-PROPERTY-UNIQUE: []
+ASSET-OPEN-UNIQUE: []
+NEXT-WALL-CLASS: exited
+NEXT-WALL-EVIDENCE: stop=0 rip-base=0x0 findclass=14 getmethodid=23 getfieldid=8 calls=4
