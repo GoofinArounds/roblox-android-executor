@@ -1,0 +1,90 @@
+=== 1_8q CLASS 4 TYPE SCAN ===
+123:int pthread_mutex_lock(void* m, int f) {
+128:int pthread_mutex_unlock(void* m, int f) {
+133:int pthread_mutex_trylock(void* m, int f) {
+138:int pthread_mutex_destroy(void* m, int f) {
+143:int pthread_mutex_init(void* m, const void* a, int f) {
+148:int pthread_cond_wait(void* c, void* m, int f) {
+153:int pthread_cond_signal(void* c) {
+158:int pthread_cond_broadcast(void* c) {
+163:int pthread_cond_timedwait(void* c, void* m, const void* t) {
+168:int pthread_cond_destroy(void* c, int f) {
+173:int pthread_cond_init(void* c, const void* a, int f) {
+178:int pthread_create(void* t, const void* a, void* f) {
+183:int pthread_join(void* t, void* r) {
+188:int pthread_detach(void* t) {
+193:int pthread_equal(void* a, void* b) {
+198:int pthread_exit(void* t) {
+204:int pthread_once(void* o, void* c, void* f) {
+209:int pthread_key_create(void* k, void* d) {
+214:int pthread_key_delete(void* k) {
+219:int pthread_setspecific(void* k, void* v) {
+224:int pthread_getspecific(void* k) {
+229:int pthread_sigmask(int how, const void* s, void* o, size_t ol) {
+239:int pthread_rwlock_destroy(void* lock) {
+244:int pthread_rwlock_init(void* lock, const void* a) {
+249:int pthread_rwlock_rdlock(void* lock, int f) {
+254:int pthread_rwlock_unlock(void* lock, int f) {
+259:int pthread_rwlock_wrlock(void* lock, int f) {
+328:int readlink(const char* path, char* buf, size_t n) { static int (*g)(const char*, char*, size_t) = (int (*)(const char*, char*, size_t))dlsym(RTLD_DEFAULT, "readlink"); return g(path, buf, n); }
+432:int getc(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))dlsym(RTLD_DEFAULT, "getc"); return g(f); }
+531:int getpid(void) { static int (*g)(void) = (int (*)(void))dlsym(RTLD_DEFAULT, "getpid"); return g(); }
+533:int getppid(void) { static int (*g)(void) = (int (*)(void))dlsym(RTLD_DEFAULT, "getppid"); return g(); }
+535:int getuid(void) { static int (*g)(void) = (int (*)(void))dlsym(RTLD_DEFAULT, "getuid"); return g(); }
+537:int geteuid(void) { static int (*g)(void) = (int (*)(void))dlsym(RTLD_DEFAULT, "geteuid"); return g(); }
+539:int gettid(void) { static int (*g)(void) = (int (*)(void))dlsym(RTLD_DEFAULT, "gettid"); return g(); }
+541:int gettimeofday(void* t, void* u) { static int (*g)(void*, void*) = (int (*)(void*, void*))dlsym(RTLD_DEFAULT, "gettimeofday"); return g(t, u); }
+577:int getpriority(int who, int what) { static int (*g)(int, int) = (int (*)(int, int))dlsym(RTLD_DEFAULT, "getpriority"); return g(who, what); }
+591:int pthread_attr_destroy(void* a) { static int (*g)(void*) = (int (*)(void*))dlsym(RTLD_DEFAULT, "pthread_attr_destroy"); return g(a); }
+593:int pthread_attr_getstack(void* a, void** ss, size_t* sm) { static int (*g)(void*, void*, size_t*) = (int (*)(void*, void*, size_t*))dlsym(RTLD_DEFAULT, "pthread_attr_getstack"); return g(a, ss, sm); }
+595:int pthread_attr_init(void* a) { static int (*g)(void*) = (int (*)(void*))dlsym(RTLD_DEFAULT, "pthread_attr_init"); return g(a); }
+597:int pthread_attr_setdetachstate(void* a, int d) { static int (*g)(void*, int) = (int (*)(void*, int))dlsym(RTLD_DEFAULT, "pthread_attr_setdetachstate"); return g(a, d); }
+599:int pthread_attr_setschedparam(void* a, int policy, const void* param) { static int (*g)(void*, int, const void*) = (int (*)(void*, int, const void*))dlsym(RTLD_DEFAULT, "pthread_attr_setschedparam"); return g(a, policy, param); }
+601:int pthread_attr_setstacksize(void* a, size_t s) { static int (*g)(void*, size_t) = (int (*)(void*, size_t))dlsym(RTLD_DEFAULT, "pthread_attr_setstacksize"); return g(a, s); }
+603:int pthread_mutexattr_destroy(void* a) { static int (*g)(void*) = (int (*)(void*))dlsym(RTLD_DEFAULT, "pthread_mutexattr_destroy"); return g(a); }
+605:int pthread_mutexattr_init(void* a) { static int (*g)(void*) = (int (*)(void*))dlsym(RTLD_DEFAULT, "pthread_mutexattr_init"); return g(a); }
+607:int pthread_mutexattr_settype(void* a, int t) { static int (*g)(void*, int) = (int (*)(void*, int))dlsym(RTLD_DEFAULT, "pthread_mutexattr_settype"); return g(a, t); }
+609:int pthread_condattr_destroy(void* a) { static int (*g)(void*) = (int (*)(void*))dlsym(RTLD_DEFAULT, "pthread_condattr_destroy"); return g(a); }
+611:int pthread_condattr_init(void* a) { static int (*g)(void*) = (int (*)(void*))dlsym(RTLD_DEFAULT, "pthread_condattr_init"); return g(a); }
+613:int pthread_condattr_setclock(void* a, int c) { static int (*g)(void*, int) = (int (*)(void*, int))dlsym(RTLD_DEFAULT, "pthread_condattr_setclock"); return g(a, c); }
+615:int pthread_getattr_np(unsigned long thid, void* a) { static int (*g)(unsigned long, void*) = (int (*)(unsigned long, void*))dlsym(RTLD_DEFAULT, "pthread_getattr_np"); return g(thid, a); }
+617:int pthread_getschedparam(int t, int policy, void* param) { static int (*g)(int, int, void*) = (int (*)(int, int, void*))dlsym(RTLD_DEFAULT, "pthread_getschedparam"); return g(t, policy, param); }
+619:int pthread_setschedparam(int t, int policy, const void* param) { static int (*g)(int, int, const void*) = (int (*)(int, int, const void*))dlsym(RTLD_DEFAULT, "pthread_setschedparam"); return g(t, policy, param); }
+622:int pthread_setname_np(void* t, const char* n) { static int (*g)(void*, const char*) = (int (*)(void*, const char*))dlsym(RTLD_DEFAULT, "pthread_setname_np"); return g(t, n); }
+624:int pthread_getname_np(void* t, char* b, size_t l) { static int (*g)(void*, char*, size_t) = (int (*)(void*, char*, size_t))dlsym(RTLD_DEFAULT, "pthread_getname_np"); return g(t, b, l); }
+652:int getservbyname(const char* n, const char* p) { static int (*g)(const char*, const char*) = (int (*)(const char*, const char*))dlsym(RTLD_DEFAULT, "getservbyname"); return g(n, p); }
+654:int getservbyport(int p, const char* n) { static int (*g)(int, const char*) = (int (*)(int, const char*))dlsym(RTLD_DEFAULT, "getservbyport"); return g(p, n); }
+656:int getnetbyname(const char* n) { static int (*g)(const char*) = (int (*)(const char*))dlsym(RTLD_DEFAULT, "getnetbyname"); return g(n); }
+658:int getnetbyaddr(const char* n, int t) { static int (*g)(const char*, int) = (int (*)(const char*, int))dlsym(RTLD_DEFAULT, "getnetbyaddr"); return g(n, t); }
+660:int getaddrinfo(const char* n, const char* p, const void* req, void** res) { static int (*g)(const char*, const char*, const void*, void**) = (int (*)(const char*, const char*, const void*, void**))dlsym(RTLD_DEFAULT, "getaddrinfo"); return g(n, p, req, res); }
+662:int gethostbyaddr(const char* n, int t, const void* req, void** res) { static int (*g)(const char*, int, const void*, void**) = (int (*)(const char*, int, const void*, void**))dlsym(RTLD_DEFAULT, "gethostbyaddr"); return g(n, t, req, res); }
+664:int gethostbyname(const char* n) { static int (*g)(const char*) = (int (*)(const char*))dlsym(RTLD_DEFAULT, "gethostbyname"); return g(n); }
+670:int getprotobyname(const char* n) { static int (*g)(const char*) = (int (*)(const char*))dlsym(RTLD_DEFAULT, "getprotobyname"); return g(n); }
+672:int getprotobynumber(int p) { static int (*g)(int) = (int (*)(int))dlsym(RTLD_DEFAULT, "getprotobynumber"); return g(p); }
+674:int getprotbynumber(int p) { static int (*g)(int) = (int (*)(int))dlsym(RTLD_DEFAULT, "getprotbynumber"); return g(p); }
+724:int socket(int domain, int type, int protocol) { static int (*g)(int, int, int) = (int (*)(int, int, int))dlsym(RTLD_DEFAULT, "socket"); return g(domain, type, protocol); }
+726:int bind(int fd, const struct sockaddr* addr, unsigned int addrlen) { static int (*g)(int, const struct sockaddr*, unsigned int) = (int (*)(int, const struct sockaddr*, unsigned int))dlsym(RTLD_DEFAULT, "bind"); return g(fd, addr, addrlen); }
+728:int listen(int fd, int backlog) { static int (*g)(int, int) = (int (*)(int, int))dlsym(RTLD_DEFAULT, "listen"); return g(fd, backlog); }
+730:int accept(int fd, struct sockaddr* addr, unsigned int* addrlen) { static int (*g)(int, struct sockaddr*, unsigned int*) = (int (*)(int, struct sockaddr*, unsigned int*))dlsym(RTLD_DEFAULT, "accept"); return g(fd, addr, addrlen); }
+732:int accept4(int fd, struct sockaddr* addr, unsigned int* addrlen, int flags) { static int (*g)(int, struct sockaddr*, unsigned int*, int) = (int (*)(int, struct sockaddr*, unsigned int*, int))dlsym(RTLD_DEFAULT, "accept4"); return g(fd, addr, addrlen, flags); }
+734:int connect(int fd, const struct sockaddr* addr, unsigned int addrlen) { static int (*g)(int, const struct sockaddr*, unsigned int) = (int (*)(int, const struct sockaddr*, unsigned int))dlsym(RTLD_DEFAULT, "connect"); return g(fd, addr, addrlen); }
+736:int getsockname(int fd, struct sockaddr* name, unsigned int* namelen) { static int (*g)(int, struct sockaddr*, unsigned int*) = (int (*)(int, struct sockaddr*, unsigned int*))dlsym(RTLD_DEFAULT, "getsockname"); return g(fd, name, namelen); }
+738:int getpeername(int fd, struct sockaddr* name, unsigned int* namelen) { static int (*g)(int, struct sockaddr*, unsigned int*) = (int (*)(int, struct sockaddr*, unsigned int*))dlsym(RTLD_DEFAULT, "getpeername"); return g(fd, name, namelen); }
+740:int getsockopt(int fd, int level, int optname, void* optval, unsigned int* optlen) { static int (*g)(int, int, int, void*, unsigned int*) = (int (*)(int, int, int, void*, unsigned int*))dlsym(RTLD_DEFAULT, "getsockopt"); return g(fd, level, optname, optval, optlen); }
+744:int send(int fd, const void* buf, size_t len, int flags) { static int (*g)(int, const void*, size_t, int) = (int (*)(int, const void*, size_t, int))dlsym(RTLD_DEFAULT, "send"); return g(fd, buf, len, flags); }
+746:int recv(int fd, void* buf, size_t len, int flags) { static int (*g)(int, void*, size_t, int) = (int (*)(int, void*, size_t, int))dlsym(RTLD_DEFAULT, "recv"); return g(fd, buf, len, flags); }
+754:int socketpair(int domain, int type, int protocol, int sv[2]) { static int (*g)(int, int, int, int[2]) = (int (*)(int, int, int, int[2]))dlsym(RTLD_DEFAULT, "socketpair"); return g(domain, type, protocol, sv); }
+774:int getnameinfo(const struct sockaddr* sa, unsigned int salen, char* host, unsigned int hostlen, char* serv, unsigned int servlen, int flags) { static int (*g)(const struct sockaddr*, unsigned int, char*, unsigned int, char*, unsigned int, int) = (int (*)(const struct sockaddr*, unsigned int, char*, unsigned int, char*, unsigned int, int))dlsym(RTLD_DEFAULT, "getnameinfo"); return g(sa, salen, host, hostlen, serv, servlen, flags); }
+776:int close(int fd) { static int (*g)(int) = (int (*)(int))dlsym(RTLD_DEFAULT, "close"); return g(fd); }
+=== 1_8q CLASS 4 TYPE SCAN (extra) ===
+136:int munmap(void* addr, size_t len) {
+141:int mprotect(void* addr, size_t len, int prot) {
+222:int getauxval(unsigned long type) {
+227:int getpagesize(void) {
+237:int getopt_long(int argc, char* const argv[], const char* optstr, const void* longopts, int* longindex) {
+269:int closedir(void* dir) {
+333:int sendmmsg(int fd, void* msgvec, unsigned int vlen, int flags) {
+338:int recvmmsg(int fd, void* msgvec, unsigned int vlen, int flags, void* timeout) {
+661:int getwc(void* stream) {
+896:// Signature: int getentropy(void* buf, size_t buflen). Max buflen 256 per AOSP.
+901:int getentropy(void* buf, size_t buflen) {

@@ -1,0 +1,1000 @@
+=== 1_8q OBJDUMP EVIDENCE 2026-12-05T01:17:12Z HEAD 584428f ===
+=== 1_8q OBJDUMP translate_bionic_file (build/android_stubs/libc.so) ===
+00000000000137e0 <translate_bionic_file>:
+   137e0:	48 83 ec 68          	sub    $0x68,%rsp
+   137e4:	48 89 5c 24 48       	mov    %rbx,0x48(%rsp)
+   137e9:	48 89 fb             	mov    %rdi,%rbx
+   137ec:	48 85 ff             	test   %rdi,%rdi
+   137ef:	74 35                	je     13826 <translate_bionic_file+0x46>
+   137f1:	48 8b 05 c8 e7 01 00 	mov    0x1e7c8(%rip),%rax        # 31fc0 <__sF@@LIBC-0xf00>
+   137f8:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+   137fd:	48 39 c7             	cmp    %rax,%rdi
+   13800:	0f 84 9a 02 00 00    	je     13aa0 <translate_bionic_file+0x2c0>
+   13806:	48 8d 90 98 00 00 00 	lea    0x98(%rax),%rdx
+   1380d:	48 39 d7             	cmp    %rdx,%rdi
+   13810:	0f 84 3a 02 00 00    	je     13a50 <translate_bionic_file+0x270>
+   13816:	48 05 30 01 00 00    	add    $0x130,%rax
+   1381c:	48 39 c7             	cmp    %rax,%rdi
+   1381f:	74 17                	je     13838 <translate_bionic_file+0x58>
+   13821:	4c 8b 64 24 58       	mov    0x58(%rsp),%r12
+   13826:	48 89 d8             	mov    %rbx,%rax
+   13829:	48 8b 5c 24 48       	mov    0x48(%rsp),%rbx
+   1382e:	48 83 c4 68          	add    $0x68,%rsp
+   13832:	c3                   	ret
+   13833:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   13838:	48 89 6c 24 50       	mov    %rbp,0x50(%rsp)
+   1383d:	4c 8d 25 09 16 ff ff 	lea    -0xe9f7(%rip),%r12        # 4e4d <LIBC+0x4e4d>
+   13844:	4c 89 74 24 60       	mov    %r14,0x60(%rsp)
+   13849:	48 89 e6             	mov    %rsp,%rsi
+   1384c:	48 8d 3d 6d 79 ff ff 	lea    -0x8693(%rip),%rdi        # b1c0 <_ZL12resolve_realPKc>
+   13853:	e8 d8 77 ff ff       	call   b030 <dladdr@plt>
+   13858:	4c 89 e6             	mov    %r12,%rsi
+   1385b:	48 c7 c7 ff ff ff ff 	mov    $0xffffffffffffffff,%rdi
+   13862:	85 c0                	test   %eax,%eax
+   13864:	b8 00 00 00 00       	mov    $0x0,%eax
+   13869:	48 0f 45 44 24 08    	cmovne 0x8(%rsp),%rax
+   1386f:	49 89 c6             	mov    %rax,%r14
+   13872:	e8 09 78 ff ff       	call   b080 <dlsym@plt>
+   13877:	48 89 c5             	mov    %rax,%rbp
+   1387a:	48 85 c0             	test   %rax,%rax
+   1387d:	0f 84 c1 00 00 00    	je     13944 <translate_bionic_file+0x164>
+   13883:	48 8d 74 24 20       	lea    0x20(%rsp),%rsi
+   13888:	48 89 c7             	mov    %rax,%rdi
+   1388b:	e8 a0 77 ff ff       	call   b030 <dladdr@plt>
+   13890:	85 c0                	test   %eax,%eax
+   13892:	0f 84 94 01 00 00    	je     13a2c <translate_bionic_file+0x24c>
+   13898:	4c 39 74 24 28       	cmp    %r14,0x28(%rsp)
+   1389d:	0f 84 a1 00 00 00    	je     13944 <translate_bionic_file+0x164>
+   138a3:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+   138a8:	48 85 c0             	test   %rax,%rax
+   138ab:	0f 84 7b 01 00 00    	je     13a2c <translate_bionic_file+0x24c>
+   138b1:	0f b6 08             	movzbl (%rax),%ecx
+   138b4:	84 c9                	test   %cl,%cl
+   138b6:	0f 84 70 01 00 00    	je     13a2c <translate_bionic_file+0x24c>
+   138bc:	0f 1f 40 00          	nopl   0x0(%rax)
+   138c0:	0f b6 50 01          	movzbl 0x1(%rax),%edx
+   138c4:	80 f9 61             	cmp    $0x61,%cl
+   138c7:	0f 85 5b 01 00 00    	jne    13a28 <translate_bionic_file+0x248>
+   138cd:	80 fa 6e             	cmp    $0x6e,%dl
+   138d0:	0f 85 52 01 00 00    	jne    13a28 <translate_bionic_file+0x248>
+   138d6:	80 78 02 64          	cmpb   $0x64,0x2(%rax)
+   138da:	0f 85 90 01 00 00    	jne    13a70 <translate_bionic_file+0x290>
+   138e0:	80 78 03 72          	cmpb   $0x72,0x3(%rax)
+   138e4:	0f 85 86 01 00 00    	jne    13a70 <translate_bionic_file+0x290>
+   138ea:	80 78 04 6f          	cmpb   $0x6f,0x4(%rax)
+   138ee:	0f 85 7c 01 00 00    	jne    13a70 <translate_bionic_file+0x290>
+   138f4:	80 78 05 69          	cmpb   $0x69,0x5(%rax)
+   138f8:	0f 85 72 01 00 00    	jne    13a70 <translate_bionic_file+0x290>
+   138fe:	80 78 06 64          	cmpb   $0x64,0x6(%rax)
+   13902:	0f 85 68 01 00 00    	jne    13a70 <translate_bionic_file+0x290>
+   13908:	80 78 07 5f          	cmpb   $0x5f,0x7(%rax)
+   1390c:	0f 85 5e 01 00 00    	jne    13a70 <translate_bionic_file+0x290>
+   13912:	80 78 08 73          	cmpb   $0x73,0x8(%rax)
+   13916:	0f 85 54 01 00 00    	jne    13a70 <translate_bionic_file+0x290>
+   1391c:	80 78 09 74          	cmpb   $0x74,0x9(%rax)
+   13920:	0f 85 4a 01 00 00    	jne    13a70 <translate_bionic_file+0x290>
+   13926:	80 78 0a 75          	cmpb   $0x75,0xa(%rax)
+   1392a:	0f 85 40 01 00 00    	jne    13a70 <translate_bionic_file+0x290>
+   13930:	80 78 0b 62          	cmpb   $0x62,0xb(%rax)
+   13934:	0f 85 36 01 00 00    	jne    13a70 <translate_bionic_file+0x290>
+   1393a:	80 78 0c 73          	cmpb   $0x73,0xc(%rax)
+   1393e:	0f 85 2c 01 00 00    	jne    13a70 <translate_bionic_file+0x290>
+   13944:	4c 89 e6             	mov    %r12,%rsi
+   13947:	31 ff                	xor    %edi,%edi
+   13949:	e8 32 77 ff ff       	call   b080 <dlsym@plt>
+   1394e:	48 89 c5             	mov    %rax,%rbp
+   13951:	48 85 c0             	test   %rax,%rax
+   13954:	0f 84 b5 00 00 00    	je     13a0f <translate_bionic_file+0x22f>
+   1395a:	48 8d 74 24 20       	lea    0x20(%rsp),%rsi
+   1395f:	48 89 c7             	mov    %rax,%rdi
+   13962:	e8 c9 76 ff ff       	call   b030 <dladdr@plt>
+   13967:	85 c0                	test   %eax,%eax
+   13969:	0f 84 bd 00 00 00    	je     13a2c <translate_bionic_file+0x24c>
+   1396f:	4c 3b 74 24 28       	cmp    0x28(%rsp),%r14
+   13974:	0f 84 95 00 00 00    	je     13a0f <translate_bionic_file+0x22f>
+   1397a:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+   1397f:	48 85 c0             	test   %rax,%rax
+   13982:	0f 84 a4 00 00 00    	je     13a2c <translate_bionic_file+0x24c>
+   13988:	0f b6 10             	movzbl (%rax),%edx
+   1398b:	84 d2                	test   %dl,%dl
+   1398d:	0f 84 99 00 00 00    	je     13a2c <translate_bionic_file+0x24c>
+   13993:	80 fa 61             	cmp    $0x61,%dl
+   13996:	0f 85 20 01 00 00    	jne    13abc <translate_bionic_file+0x2dc>
+   1399c:	0f b6 50 01          	movzbl 0x1(%rax),%edx
+   139a0:	80 fa 6e             	cmp    $0x6e,%dl
+   139a3:	0f 85 0d 01 00 00    	jne    13ab6 <translate_bionic_file+0x2d6>
+   139a9:	80 78 02 64          	cmpb   $0x64,0x2(%rax)
+   139ad:	0f 85 cd 00 00 00    	jne    13a80 <translate_bionic_file+0x2a0>
+   139b3:	80 78 03 72          	cmpb   $0x72,0x3(%rax)
+   139b7:	0f 85 c3 00 00 00    	jne    13a80 <translate_bionic_file+0x2a0>
+   139bd:	80 78 04 6f          	cmpb   $0x6f,0x4(%rax)
+   139c1:	0f 85 b9 00 00 00    	jne    13a80 <translate_bionic_file+0x2a0>
+   139c7:	80 78 05 69          	cmpb   $0x69,0x5(%rax)
+   139cb:	0f 85 af 00 00 00    	jne    13a80 <translate_bionic_file+0x2a0>
+   139d1:	80 78 06 64          	cmpb   $0x64,0x6(%rax)
+   139d5:	0f 85 a5 00 00 00    	jne    13a80 <translate_bionic_file+0x2a0>
+   139db:	80 78 07 5f          	cmpb   $0x5f,0x7(%rax)
+   139df:	0f 85 9b 00 00 00    	jne    13a80 <translate_bionic_file+0x2a0>
+   139e5:	80 78 08 73          	cmpb   $0x73,0x8(%rax)
+   139e9:	0f 85 91 00 00 00    	jne    13a80 <translate_bionic_file+0x2a0>
+   139ef:	80 78 09 74          	cmpb   $0x74,0x9(%rax)
+   139f3:	0f 85 87 00 00 00    	jne    13a80 <translate_bionic_file+0x2a0>
+   139f9:	80 78 0a 75          	cmpb   $0x75,0xa(%rax)
+   139fd:	0f 85 7d 00 00 00    	jne    13a80 <translate_bionic_file+0x2a0>
+   13a03:	80 78 0b 62          	cmpb   $0x62,0xb(%rax)
+   13a07:	75 77                	jne    13a80 <translate_bionic_file+0x2a0>
+   13a09:	80 78 0c 73          	cmpb   $0x73,0xc(%rax)
+   13a0d:	75 71                	jne    13a80 <translate_bionic_file+0x2a0>
+   13a0f:	48 8b 6c 24 50       	mov    0x50(%rsp),%rbp
+   13a14:	4c 8b 64 24 58       	mov    0x58(%rsp),%r12
+   13a19:	4c 8b 74 24 60       	mov    0x60(%rsp),%r14
+   13a1e:	e9 03 fe ff ff       	jmp    13826 <translate_bionic_file+0x46>
+   13a23:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   13a28:	84 d2                	test   %dl,%dl
+   13a2a:	75 44                	jne    13a70 <translate_bionic_file+0x290>
+   13a2c:	48 8b 45 00          	mov    0x0(%rbp),%rax
+   13a30:	4c 8b 64 24 58       	mov    0x58(%rsp),%r12
+   13a35:	48 8b 6c 24 50       	mov    0x50(%rsp),%rbp
+   13a3a:	4c 8b 74 24 60       	mov    0x60(%rsp),%r14
+   13a3f:	48 85 c0             	test   %rax,%rax
+   13a42:	48 0f 44 c3          	cmove  %rbx,%rax
+   13a46:	48 8b 5c 24 48       	mov    0x48(%rsp),%rbx
+   13a4b:	48 83 c4 68          	add    $0x68,%rsp
+   13a4f:	c3                   	ret
+   13a50:	48 89 6c 24 50       	mov    %rbp,0x50(%rsp)
+   13a55:	4c 8d 25 e4 13 ff ff 	lea    -0xec1c(%rip),%r12        # 4e40 <LIBC+0x4e40>
+   13a5c:	4c 89 74 24 60       	mov    %r14,0x60(%rsp)
+   13a61:	e9 e3 fd ff ff       	jmp    13849 <translate_bionic_file+0x69>
+   13a66:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   13a6d:	00 00 00 
+   13a70:	48 83 c0 01          	add    $0x1,%rax
+   13a74:	89 d1                	mov    %edx,%ecx
+   13a76:	e9 45 fe ff ff       	jmp    138c0 <translate_bionic_file+0xe0>
+   13a7b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   13a80:	48 8d 50 01          	lea    0x1(%rax),%rdx
+   13a84:	48 8d 42 01          	lea    0x1(%rdx),%rax
+   13a88:	0f b6 52 01          	movzbl 0x1(%rdx),%edx
+   13a8c:	84 d2                	test   %dl,%dl
+   13a8e:	0f 85 ff fe ff ff    	jne    13993 <translate_bionic_file+0x1b3>
+   13a94:	eb 96                	jmp    13a2c <translate_bionic_file+0x24c>
+   13a96:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   13a9d:	00 00 00 
+   13aa0:	48 89 6c 24 50       	mov    %rbp,0x50(%rsp)
+   13aa5:	4c 8d 25 9b 13 ff ff 	lea    -0xec65(%rip),%r12        # 4e47 <LIBC+0x4e47>
+   13aac:	4c 89 74 24 60       	mov    %r14,0x60(%rsp)
+   13ab1:	e9 93 fd ff ff       	jmp    13849 <translate_bionic_file+0x69>
+   13ab6:	48 83 c0 01          	add    $0x1,%rax
+   13aba:	eb d0                	jmp    13a8c <translate_bionic_file+0x2ac>
+   13abc:	48 89 c2             	mov    %rax,%rdx
+   13abf:	eb c3                	jmp    13a84 <translate_bionic_file+0x2a4>
+
+Disassembly of section .fini:
+
+=== 1_8q OBJDUMP fwrite (build/android_stubs/libc.so) ===
+00000000000144d0 <fwrite>:
+   144d0:	41 55                	push   %r13
+   144d2:	49 89 d5             	mov    %rdx,%r13
+   144d5:	41 54                	push   %r12
+   144d7:	49 89 f4             	mov    %rsi,%r12
+   144da:	55                   	push   %rbp
+   144db:	48 89 fd             	mov    %rdi,%rbp
+   144de:	53                   	push   %rbx
+   144df:	48 83 ec 18          	sub    $0x18,%rsp
+   144e3:	0f b6 05 ee e3 01 00 	movzbl 0x1e3ee(%rip),%eax        # 328d8 <_ZGVZ6fwriteE1g>
+   144ea:	84 c0                	test   %al,%al
+   144ec:	74 32                	je     14520 <fwrite+0x50>
+   144ee:	48 8b 1d eb e3 01 00 	mov    0x1e3eb(%rip),%rbx        # 328e0 <_ZZ6fwriteE1g>
+   144f5:	48 89 cf             	mov    %rcx,%rdi
+   144f8:	e8 e3 f2 ff ff       	call   137e0 <translate_bionic_file>
+   144fd:	48 83 c4 18          	add    $0x18,%rsp
+   14501:	4c 89 ea             	mov    %r13,%rdx
+   14504:	4c 89 e6             	mov    %r12,%rsi
+   14507:	48 89 c1             	mov    %rax,%rcx
+   1450a:	48 89 ef             	mov    %rbp,%rdi
+   1450d:	48 89 d8             	mov    %rbx,%rax
+   14510:	5b                   	pop    %rbx
+   14511:	5d                   	pop    %rbp
+   14512:	41 5c                	pop    %r12
+   14514:	41 5d                	pop    %r13
+   14516:	ff e0                	jmp    *%rax
+   14518:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+   1451f:	00 
+   14520:	48 8d 3d b1 e3 01 00 	lea    0x1e3b1(%rip),%rdi        # 328d8 <_ZGVZ6fwriteE1g>
+   14527:	48 89 4c 24 08       	mov    %rcx,0x8(%rsp)
+   1452c:	e8 6f 6b ff ff       	call   b0a0 <__cxa_guard_acquire@plt>
+   14531:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+   14536:	85 c0                	test   %eax,%eax
+   14538:	74 b4                	je     144ee <fwrite+0x1e>
+   1453a:	48 8d 3d 6e 09 ff ff 	lea    -0xf692(%rip),%rdi        # 4eaf <LIBC+0x4eaf>
+   14541:	e8 7a 6c ff ff       	call   b1c0 <_ZL12resolve_realPKc>
+   14546:	48 8d 3d 8b e3 01 00 	lea    0x1e38b(%rip),%rdi        # 328d8 <_ZGVZ6fwriteE1g>
+   1454d:	48 89 05 8c e3 01 00 	mov    %rax,0x1e38c(%rip)        # 328e0 <_ZZ6fwriteE1g>
+   14554:	e8 f7 6a ff ff       	call   b050 <__cxa_guard_release@plt>
+   14559:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+   1455e:	eb 8e                	jmp    144ee <fwrite+0x1e>
+
+Disassembly of section .fini:
+
+=== 1_8q OBJDUMP fflush (build/android_stubs/libc.so) ===
+0000000000013ed0 <fflush>:
+   13ed0:	53                   	push   %rbx
+   13ed1:	48 89 fa             	mov    %rdi,%rdx
+   13ed4:	48 83 ec 10          	sub    $0x10,%rsp
+   13ed8:	0f b6 05 89 ea 01 00 	movzbl 0x1ea89(%rip),%eax        # 32968 <_ZGVZ6fflushE1g>
+   13edf:	84 c0                	test   %al,%al
+   13ee1:	74 1d                	je     13f00 <fflush+0x30>
+   13ee3:	48 8b 1d 86 ea 01 00 	mov    0x1ea86(%rip),%rbx        # 32970 <_ZZ6fflushE1g>
+   13eea:	48 89 d7             	mov    %rdx,%rdi
+   13eed:	e8 ee f8 ff ff       	call   137e0 <translate_bionic_file>
+   13ef2:	48 83 c4 10          	add    $0x10,%rsp
+   13ef6:	48 89 c7             	mov    %rax,%rdi
+   13ef9:	48 89 d8             	mov    %rbx,%rax
+   13efc:	5b                   	pop    %rbx
+   13efd:	ff e0                	jmp    *%rax
+   13eff:	90                   	nop
+   13f00:	48 89 7c 24 08       	mov    %rdi,0x8(%rsp)
+   13f05:	48 8d 3d 5c ea 01 00 	lea    0x1ea5c(%rip),%rdi        # 32968 <_ZGVZ6fflushE1g>
+   13f0c:	e8 8f 71 ff ff       	call   b0a0 <__cxa_guard_acquire@plt>
+   13f11:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+   13f16:	85 c0                	test   %eax,%eax
+   13f18:	74 c9                	je     13ee3 <fflush+0x13>
+   13f1a:	48 8d 3d 55 0f ff ff 	lea    -0xf0ab(%rip),%rdi        # 4e76 <LIBC+0x4e76>
+   13f21:	e8 9a 72 ff ff       	call   b1c0 <_ZL12resolve_realPKc>
+   13f26:	48 8d 3d 3b ea 01 00 	lea    0x1ea3b(%rip),%rdi        # 32968 <_ZGVZ6fflushE1g>
+   13f2d:	48 89 05 3c ea 01 00 	mov    %rax,0x1ea3c(%rip)        # 32970 <_ZZ6fflushE1g>
+   13f34:	e8 17 71 ff ff       	call   b050 <__cxa_guard_release@plt>
+   13f39:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+   13f3e:	eb a3                	jmp    13ee3 <fflush+0x13>
+
+Disassembly of section .fini:
+
+=== 1_8q OBJDUMP __strlen_chk (build/android_stubs/libc.so) ===
+000000000000c190 <__strlen_chk>:
+    c190:	48 83 ec 68          	sub    $0x68,%rsp
+    c194:	48 89 5c 24 58       	mov    %rbx,0x58(%rsp)
+    c199:	0f b6 05 98 6c 02 00 	movzbl 0x26c98(%rip),%eax        # 32e38 <_ZGVZ12__strlen_chkE1g>
+    c1a0:	48 89 fb             	mov    %rdi,%rbx
+    c1a3:	84 c0                	test   %al,%al
+    c1a5:	74 19                	je     c1c0 <__strlen_chk+0x30>
+    c1a7:	48 89 df             	mov    %rbx,%rdi
+    c1aa:	48 8b 5c 24 58       	mov    0x58(%rsp),%rbx
+    c1af:	48 83 c4 68          	add    $0x68,%rsp
+    c1b3:	ff 25 87 6c 02 00    	jmp    *0x26c87(%rip)        # 32e40 <_ZZ12__strlen_chkE1g>
+    c1b9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    c1c0:	48 8d 3d 71 6c 02 00 	lea    0x26c71(%rip),%rdi        # 32e38 <_ZGVZ12__strlen_chkE1g>
+    c1c7:	e8 d4 ee ff ff       	call   b0a0 <__cxa_guard_acquire@plt>
+    c1cc:	85 c0                	test   %eax,%eax
+    c1ce:	74 d7                	je     c1a7 <__strlen_chk+0x17>
+    c1d0:	48 8d 74 24 10       	lea    0x10(%rsp),%rsi
+    c1d5:	48 8d 3d e4 ef ff ff 	lea    -0x101c(%rip),%rdi        # b1c0 <_ZL12resolve_realPKc>
+    c1dc:	4c 89 74 24 60       	mov    %r14,0x60(%rsp)
+    c1e1:	e8 4a ee ff ff       	call   b030 <dladdr@plt>
+    c1e6:	48 8d 35 6a 89 ff ff 	lea    -0x7696(%rip),%rsi        # 4b57 <LIBC+0x4b57>
+    c1ed:	48 c7 c7 ff ff ff ff 	mov    $0xffffffffffffffff,%rdi
+    c1f4:	85 c0                	test   %eax,%eax
+    c1f6:	b8 00 00 00 00       	mov    $0x0,%eax
+    c1fb:	48 0f 45 44 24 18    	cmovne 0x18(%rsp),%rax
+    c201:	49 89 c6             	mov    %rax,%r14
+    c204:	e8 77 ee ff ff       	call   b080 <dlsym@plt>
+    c209:	48 85 c0             	test   %rax,%rax
+    c20c:	0f 84 a5 00 00 00    	je     c2b7 <__strlen_chk+0x127>
+    c212:	48 8d 74 24 30       	lea    0x30(%rsp),%rsi
+    c217:	48 89 c7             	mov    %rax,%rdi
+    c21a:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    c21f:	e8 0c ee ff ff       	call   b030 <dladdr@plt>
+    c224:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+    c229:	85 c0                	test   %eax,%eax
+    c22b:	0f 84 2a 01 00 00    	je     c35b <__strlen_chk+0x1cb>
+    c231:	4c 39 74 24 38       	cmp    %r14,0x38(%rsp)
+    c236:	74 7f                	je     c2b7 <__strlen_chk+0x127>
+    c238:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    c23d:	48 85 c0             	test   %rax,%rax
+    c240:	0f 84 15 01 00 00    	je     c35b <__strlen_chk+0x1cb>
+    c246:	0f b6 30             	movzbl (%rax),%esi
+    c249:	40 84 f6             	test   %sil,%sil
+    c24c:	75 10                	jne    c25e <__strlen_chk+0xce>
+    c24e:	e9 08 01 00 00       	jmp    c35b <__strlen_chk+0x1cb>
+    c253:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    c258:	48 83 c0 01          	add    $0x1,%rax
+    c25c:	89 ce                	mov    %ecx,%esi
+    c25e:	0f b6 48 01          	movzbl 0x1(%rax),%ecx
+    c262:	40 80 fe 61          	cmp    $0x61,%sil
+    c266:	0f 85 34 01 00 00    	jne    c3a0 <__strlen_chk+0x210>
+    c26c:	80 f9 6e             	cmp    $0x6e,%cl
+    c26f:	0f 85 2b 01 00 00    	jne    c3a0 <__strlen_chk+0x210>
+    c275:	80 78 02 64          	cmpb   $0x64,0x2(%rax)
+    c279:	75 dd                	jne    c258 <__strlen_chk+0xc8>
+    c27b:	80 78 03 72          	cmpb   $0x72,0x3(%rax)
+    c27f:	75 d7                	jne    c258 <__strlen_chk+0xc8>
+    c281:	80 78 04 6f          	cmpb   $0x6f,0x4(%rax)
+    c285:	75 d1                	jne    c258 <__strlen_chk+0xc8>
+    c287:	80 78 05 69          	cmpb   $0x69,0x5(%rax)
+    c28b:	75 cb                	jne    c258 <__strlen_chk+0xc8>
+    c28d:	80 78 06 64          	cmpb   $0x64,0x6(%rax)
+    c291:	75 c5                	jne    c258 <__strlen_chk+0xc8>
+    c293:	80 78 07 5f          	cmpb   $0x5f,0x7(%rax)
+    c297:	75 bf                	jne    c258 <__strlen_chk+0xc8>
+    c299:	80 78 08 73          	cmpb   $0x73,0x8(%rax)
+    c29d:	75 b9                	jne    c258 <__strlen_chk+0xc8>
+    c29f:	80 78 09 74          	cmpb   $0x74,0x9(%rax)
+    c2a3:	75 b3                	jne    c258 <__strlen_chk+0xc8>
+    c2a5:	80 78 0a 75          	cmpb   $0x75,0xa(%rax)
+    c2a9:	75 ad                	jne    c258 <__strlen_chk+0xc8>
+    c2ab:	80 78 0b 62          	cmpb   $0x62,0xb(%rax)
+    c2af:	75 a7                	jne    c258 <__strlen_chk+0xc8>
+    c2b1:	80 78 0c 73          	cmpb   $0x73,0xc(%rax)
+    c2b5:	75 a1                	jne    c258 <__strlen_chk+0xc8>
+    c2b7:	31 ff                	xor    %edi,%edi
+    c2b9:	48 8d 35 97 88 ff ff 	lea    -0x7769(%rip),%rsi        # 4b57 <LIBC+0x4b57>
+    c2c0:	e8 bb ed ff ff       	call   b080 <dlsym@plt>
+    c2c5:	48 85 c0             	test   %rax,%rax
+    c2c8:	0f 84 8b 00 00 00    	je     c359 <__strlen_chk+0x1c9>
+    c2ce:	48 8d 74 24 30       	lea    0x30(%rsp),%rsi
+    c2d3:	48 89 c7             	mov    %rax,%rdi
+    c2d6:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    c2db:	e8 50 ed ff ff       	call   b030 <dladdr@plt>
+    c2e0:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+    c2e5:	85 c0                	test   %eax,%eax
+    c2e7:	74 72                	je     c35b <__strlen_chk+0x1cb>
+    c2e9:	4c 3b 74 24 38       	cmp    0x38(%rsp),%r14
+    c2ee:	74 69                	je     c359 <__strlen_chk+0x1c9>
+    c2f0:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    c2f5:	48 85 c0             	test   %rax,%rax
+    c2f8:	74 61                	je     c35b <__strlen_chk+0x1cb>
+    c2fa:	0f b6 08             	movzbl (%rax),%ecx
+    c2fd:	84 c9                	test   %cl,%cl
+    c2ff:	74 5a                	je     c35b <__strlen_chk+0x1cb>
+    c301:	80 f9 61             	cmp    $0x61,%cl
+    c304:	0f 85 a6 00 00 00    	jne    c3b0 <__strlen_chk+0x220>
+    c30a:	0f b6 48 01          	movzbl 0x1(%rax),%ecx
+    c30e:	80 f9 6e             	cmp    $0x6e,%cl
+    c311:	0f 85 93 00 00 00    	jne    c3aa <__strlen_chk+0x21a>
+    c317:	80 78 02 64          	cmpb   $0x64,0x2(%rax)
+    c31b:	75 63                	jne    c380 <__strlen_chk+0x1f0>
+    c31d:	80 78 03 72          	cmpb   $0x72,0x3(%rax)
+    c321:	75 5d                	jne    c380 <__strlen_chk+0x1f0>
+    c323:	80 78 04 6f          	cmpb   $0x6f,0x4(%rax)
+    c327:	75 57                	jne    c380 <__strlen_chk+0x1f0>
+    c329:	80 78 05 69          	cmpb   $0x69,0x5(%rax)
+    c32d:	75 51                	jne    c380 <__strlen_chk+0x1f0>
+    c32f:	80 78 06 64          	cmpb   $0x64,0x6(%rax)
+    c333:	75 4b                	jne    c380 <__strlen_chk+0x1f0>
+    c335:	80 78 07 5f          	cmpb   $0x5f,0x7(%rax)
+    c339:	75 45                	jne    c380 <__strlen_chk+0x1f0>
+    c33b:	80 78 08 73          	cmpb   $0x73,0x8(%rax)
+    c33f:	75 3f                	jne    c380 <__strlen_chk+0x1f0>
+    c341:	80 78 09 74          	cmpb   $0x74,0x9(%rax)
+    c345:	75 39                	jne    c380 <__strlen_chk+0x1f0>
+    c347:	80 78 0a 75          	cmpb   $0x75,0xa(%rax)
+    c34b:	75 33                	jne    c380 <__strlen_chk+0x1f0>
+    c34d:	80 78 0b 62          	cmpb   $0x62,0xb(%rax)
+    c351:	75 2d                	jne    c380 <__strlen_chk+0x1f0>
+    c353:	80 78 0c 73          	cmpb   $0x73,0xc(%rax)
+    c357:	75 27                	jne    c380 <__strlen_chk+0x1f0>
+    c359:	31 d2                	xor    %edx,%edx
+    c35b:	48 8d 3d d6 6a 02 00 	lea    0x26ad6(%rip),%rdi        # 32e38 <_ZGVZ12__strlen_chkE1g>
+    c362:	48 89 15 d7 6a 02 00 	mov    %rdx,0x26ad7(%rip)        # 32e40 <_ZZ12__strlen_chkE1g>
+    c369:	e8 e2 ec ff ff       	call   b050 <__cxa_guard_release@plt>
+    c36e:	4c 8b 74 24 60       	mov    0x60(%rsp),%r14
+    c373:	e9 2f fe ff ff       	jmp    c1a7 <__strlen_chk+0x17>
+    c378:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    c37f:	00 
+    c380:	48 8d 48 01          	lea    0x1(%rax),%rcx
+    c384:	48 8d 41 01          	lea    0x1(%rcx),%rax
+    c388:	0f b6 49 01          	movzbl 0x1(%rcx),%ecx
+    c38c:	84 c9                	test   %cl,%cl
+    c38e:	0f 85 6d ff ff ff    	jne    c301 <__strlen_chk+0x171>
+    c394:	eb c5                	jmp    c35b <__strlen_chk+0x1cb>
+    c396:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    c39d:	00 00 00 
+    c3a0:	84 c9                	test   %cl,%cl
+    c3a2:	0f 85 b0 fe ff ff    	jne    c258 <__strlen_chk+0xc8>
+    c3a8:	eb b1                	jmp    c35b <__strlen_chk+0x1cb>
+    c3aa:	48 83 c0 01          	add    $0x1,%rax
+    c3ae:	eb dc                	jmp    c38c <__strlen_chk+0x1fc>
+    c3b0:	48 89 c1             	mov    %rax,%rcx
+    c3b3:	eb cf                	jmp    c384 <__strlen_chk+0x1f4>
+
+Disassembly of section .fini:
+
+=== 1_8q OBJDUMP __strchr_chk (build/android_stubs/libc.so) ===
+000000000000c500 <__strchr_chk>:
+    c500:	48 83 ec 68          	sub    $0x68,%rsp
+    c504:	48 89 5c 24 50       	mov    %rbx,0x50(%rsp)
+    c509:	48 89 fb             	mov    %rdi,%rbx
+    c50c:	48 89 6c 24 58       	mov    %rbp,0x58(%rsp)
+    c511:	0f b6 05 f0 68 02 00 	movzbl 0x268f0(%rip),%eax        # 32e08 <_ZGVZ12__strchr_chkE1g>
+    c518:	89 f5                	mov    %esi,%ebp
+    c51a:	84 c0                	test   %al,%al
+    c51c:	74 22                	je     c540 <__strchr_chk+0x40>
+    c51e:	89 ee                	mov    %ebp,%esi
+    c520:	48 89 df             	mov    %rbx,%rdi
+    c523:	48 8b 6c 24 58       	mov    0x58(%rsp),%rbp
+    c528:	48 8b 5c 24 50       	mov    0x50(%rsp),%rbx
+    c52d:	48 83 c4 68          	add    $0x68,%rsp
+    c531:	ff 25 d9 68 02 00    	jmp    *0x268d9(%rip)        # 32e10 <_ZZ12__strchr_chkE1g>
+    c537:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+    c53e:	00 00 
+    c540:	48 8d 3d c1 68 02 00 	lea    0x268c1(%rip),%rdi        # 32e08 <_ZGVZ12__strchr_chkE1g>
+    c547:	e8 54 eb ff ff       	call   b0a0 <__cxa_guard_acquire@plt>
+    c54c:	85 c0                	test   %eax,%eax
+    c54e:	74 ce                	je     c51e <__strchr_chk+0x1e>
+    c550:	48 8d 74 24 10       	lea    0x10(%rsp),%rsi
+    c555:	48 8d 3d 64 ec ff ff 	lea    -0x139c(%rip),%rdi        # b1c0 <_ZL12resolve_realPKc>
+    c55c:	4c 89 74 24 60       	mov    %r14,0x60(%rsp)
+    c561:	e8 ca ea ff ff       	call   b030 <dladdr@plt>
+    c566:	48 8d 35 0c 86 ff ff 	lea    -0x79f4(%rip),%rsi        # 4b79 <LIBC+0x4b79>
+    c56d:	48 c7 c7 ff ff ff ff 	mov    $0xffffffffffffffff,%rdi
+    c574:	85 c0                	test   %eax,%eax
+    c576:	b8 00 00 00 00       	mov    $0x0,%eax
+    c57b:	48 0f 45 44 24 18    	cmovne 0x18(%rsp),%rax
+    c581:	49 89 c6             	mov    %rax,%r14
+    c584:	e8 f7 ea ff ff       	call   b080 <dlsym@plt>
+    c589:	48 85 c0             	test   %rax,%rax
+    c58c:	0f 84 a5 00 00 00    	je     c637 <__strchr_chk+0x137>
+    c592:	48 8d 74 24 30       	lea    0x30(%rsp),%rsi
+    c597:	48 89 c7             	mov    %rax,%rdi
+    c59a:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    c59f:	e8 8c ea ff ff       	call   b030 <dladdr@plt>
+    c5a4:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+    c5a9:	85 c0                	test   %eax,%eax
+    c5ab:	0f 84 2a 01 00 00    	je     c6db <__strchr_chk+0x1db>
+    c5b1:	4c 39 74 24 38       	cmp    %r14,0x38(%rsp)
+    c5b6:	74 7f                	je     c637 <__strchr_chk+0x137>
+    c5b8:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    c5bd:	48 85 c0             	test   %rax,%rax
+    c5c0:	0f 84 15 01 00 00    	je     c6db <__strchr_chk+0x1db>
+    c5c6:	0f b6 30             	movzbl (%rax),%esi
+    c5c9:	40 84 f6             	test   %sil,%sil
+    c5cc:	75 10                	jne    c5de <__strchr_chk+0xde>
+    c5ce:	e9 08 01 00 00       	jmp    c6db <__strchr_chk+0x1db>
+    c5d3:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    c5d8:	48 83 c0 01          	add    $0x1,%rax
+    c5dc:	89 ce                	mov    %ecx,%esi
+    c5de:	0f b6 48 01          	movzbl 0x1(%rax),%ecx
+    c5e2:	40 80 fe 61          	cmp    $0x61,%sil
+    c5e6:	0f 85 34 01 00 00    	jne    c720 <__strchr_chk+0x220>
+    c5ec:	80 f9 6e             	cmp    $0x6e,%cl
+    c5ef:	0f 85 2b 01 00 00    	jne    c720 <__strchr_chk+0x220>
+    c5f5:	80 78 02 64          	cmpb   $0x64,0x2(%rax)
+    c5f9:	75 dd                	jne    c5d8 <__strchr_chk+0xd8>
+    c5fb:	80 78 03 72          	cmpb   $0x72,0x3(%rax)
+    c5ff:	75 d7                	jne    c5d8 <__strchr_chk+0xd8>
+    c601:	80 78 04 6f          	cmpb   $0x6f,0x4(%rax)
+    c605:	75 d1                	jne    c5d8 <__strchr_chk+0xd8>
+    c607:	80 78 05 69          	cmpb   $0x69,0x5(%rax)
+    c60b:	75 cb                	jne    c5d8 <__strchr_chk+0xd8>
+    c60d:	80 78 06 64          	cmpb   $0x64,0x6(%rax)
+    c611:	75 c5                	jne    c5d8 <__strchr_chk+0xd8>
+    c613:	80 78 07 5f          	cmpb   $0x5f,0x7(%rax)
+    c617:	75 bf                	jne    c5d8 <__strchr_chk+0xd8>
+    c619:	80 78 08 73          	cmpb   $0x73,0x8(%rax)
+    c61d:	75 b9                	jne    c5d8 <__strchr_chk+0xd8>
+    c61f:	80 78 09 74          	cmpb   $0x74,0x9(%rax)
+    c623:	75 b3                	jne    c5d8 <__strchr_chk+0xd8>
+    c625:	80 78 0a 75          	cmpb   $0x75,0xa(%rax)
+    c629:	75 ad                	jne    c5d8 <__strchr_chk+0xd8>
+    c62b:	80 78 0b 62          	cmpb   $0x62,0xb(%rax)
+    c62f:	75 a7                	jne    c5d8 <__strchr_chk+0xd8>
+    c631:	80 78 0c 73          	cmpb   $0x73,0xc(%rax)
+    c635:	75 a1                	jne    c5d8 <__strchr_chk+0xd8>
+    c637:	31 ff                	xor    %edi,%edi
+    c639:	48 8d 35 39 85 ff ff 	lea    -0x7ac7(%rip),%rsi        # 4b79 <LIBC+0x4b79>
+    c640:	e8 3b ea ff ff       	call   b080 <dlsym@plt>
+    c645:	48 85 c0             	test   %rax,%rax
+    c648:	0f 84 8b 00 00 00    	je     c6d9 <__strchr_chk+0x1d9>
+    c64e:	48 8d 74 24 30       	lea    0x30(%rsp),%rsi
+    c653:	48 89 c7             	mov    %rax,%rdi
+    c656:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    c65b:	e8 d0 e9 ff ff       	call   b030 <dladdr@plt>
+    c660:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+    c665:	85 c0                	test   %eax,%eax
+    c667:	74 72                	je     c6db <__strchr_chk+0x1db>
+    c669:	4c 3b 74 24 38       	cmp    0x38(%rsp),%r14
+    c66e:	74 69                	je     c6d9 <__strchr_chk+0x1d9>
+    c670:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    c675:	48 85 c0             	test   %rax,%rax
+    c678:	74 61                	je     c6db <__strchr_chk+0x1db>
+    c67a:	0f b6 08             	movzbl (%rax),%ecx
+    c67d:	84 c9                	test   %cl,%cl
+    c67f:	74 5a                	je     c6db <__strchr_chk+0x1db>
+    c681:	80 f9 61             	cmp    $0x61,%cl
+    c684:	0f 85 a6 00 00 00    	jne    c730 <__strchr_chk+0x230>
+    c68a:	0f b6 48 01          	movzbl 0x1(%rax),%ecx
+    c68e:	80 f9 6e             	cmp    $0x6e,%cl
+    c691:	0f 85 93 00 00 00    	jne    c72a <__strchr_chk+0x22a>
+    c697:	80 78 02 64          	cmpb   $0x64,0x2(%rax)
+    c69b:	75 63                	jne    c700 <__strchr_chk+0x200>
+    c69d:	80 78 03 72          	cmpb   $0x72,0x3(%rax)
+    c6a1:	75 5d                	jne    c700 <__strchr_chk+0x200>
+    c6a3:	80 78 04 6f          	cmpb   $0x6f,0x4(%rax)
+    c6a7:	75 57                	jne    c700 <__strchr_chk+0x200>
+    c6a9:	80 78 05 69          	cmpb   $0x69,0x5(%rax)
+    c6ad:	75 51                	jne    c700 <__strchr_chk+0x200>
+    c6af:	80 78 06 64          	cmpb   $0x64,0x6(%rax)
+    c6b3:	75 4b                	jne    c700 <__strchr_chk+0x200>
+    c6b5:	80 78 07 5f          	cmpb   $0x5f,0x7(%rax)
+    c6b9:	75 45                	jne    c700 <__strchr_chk+0x200>
+    c6bb:	80 78 08 73          	cmpb   $0x73,0x8(%rax)
+    c6bf:	75 3f                	jne    c700 <__strchr_chk+0x200>
+    c6c1:	80 78 09 74          	cmpb   $0x74,0x9(%rax)
+    c6c5:	75 39                	jne    c700 <__strchr_chk+0x200>
+    c6c7:	80 78 0a 75          	cmpb   $0x75,0xa(%rax)
+    c6cb:	75 33                	jne    c700 <__strchr_chk+0x200>
+    c6cd:	80 78 0b 62          	cmpb   $0x62,0xb(%rax)
+    c6d1:	75 2d                	jne    c700 <__strchr_chk+0x200>
+    c6d3:	80 78 0c 73          	cmpb   $0x73,0xc(%rax)
+    c6d7:	75 27                	jne    c700 <__strchr_chk+0x200>
+    c6d9:	31 d2                	xor    %edx,%edx
+    c6db:	48 8d 3d 26 67 02 00 	lea    0x26726(%rip),%rdi        # 32e08 <_ZGVZ12__strchr_chkE1g>
+    c6e2:	48 89 15 27 67 02 00 	mov    %rdx,0x26727(%rip)        # 32e10 <_ZZ12__strchr_chkE1g>
+    c6e9:	e8 62 e9 ff ff       	call   b050 <__cxa_guard_release@plt>
+    c6ee:	4c 8b 74 24 60       	mov    0x60(%rsp),%r14
+    c6f3:	e9 26 fe ff ff       	jmp    c51e <__strchr_chk+0x1e>
+    c6f8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    c6ff:	00 
+    c700:	48 8d 48 01          	lea    0x1(%rax),%rcx
+    c704:	48 8d 41 01          	lea    0x1(%rcx),%rax
+    c708:	0f b6 49 01          	movzbl 0x1(%rcx),%ecx
+    c70c:	84 c9                	test   %cl,%cl
+    c70e:	0f 85 6d ff ff ff    	jne    c681 <__strchr_chk+0x181>
+    c714:	eb c5                	jmp    c6db <__strchr_chk+0x1db>
+    c716:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    c71d:	00 00 00 
+    c720:	84 c9                	test   %cl,%cl
+    c722:	0f 85 b0 fe ff ff    	jne    c5d8 <__strchr_chk+0xd8>
+    c728:	eb b1                	jmp    c6db <__strchr_chk+0x1db>
+    c72a:	48 83 c0 01          	add    $0x1,%rax
+    c72e:	eb dc                	jmp    c70c <__strchr_chk+0x20c>
+    c730:	48 89 c1             	mov    %rax,%rcx
+    c733:	eb cf                	jmp    c704 <__strchr_chk+0x204>
+
+Disassembly of section .fini:
+
+=== 1_8q OBJDUMP __strncpy_chk2 (build/android_stubs/libc.so) ===
+000000000000c7e0 <__strncpy_chk2>:
+    c7e0:	0f b6 05 01 66 02 00 	movzbl 0x26601(%rip),%eax        # 32de8 <_ZGVZ14__strncpy_chk2E1g>
+    c7e7:	84 c0                	test   %al,%al
+    c7e9:	74 0d                	je     c7f8 <__strncpy_chk2+0x18>
+    c7eb:	ff 25 ff 65 02 00    	jmp    *0x265ff(%rip)        # 32df0 <_ZZ14__strncpy_chk2E1g>
+    c7f1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    c7f8:	48 83 ec 28          	sub    $0x28,%rsp
+    c7fc:	48 89 3c 24          	mov    %rdi,(%rsp)
+    c800:	48 8d 3d e1 65 02 00 	lea    0x265e1(%rip),%rdi        # 32de8 <_ZGVZ14__strncpy_chk2E1g>
+    c807:	48 89 4c 24 18       	mov    %rcx,0x18(%rsp)
+    c80c:	48 89 54 24 10       	mov    %rdx,0x10(%rsp)
+    c811:	48 89 74 24 08       	mov    %rsi,0x8(%rsp)
+    c816:	e8 85 e8 ff ff       	call   b0a0 <__cxa_guard_acquire@plt>
+    c81b:	4c 8b 04 24          	mov    (%rsp),%r8
+    c81f:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    c824:	85 c0                	test   %eax,%eax
+    c826:	48 8b 54 24 10       	mov    0x10(%rsp),%rdx
+    c82b:	48 8b 4c 24 18       	mov    0x18(%rsp),%rcx
+    c830:	75 0e                	jne    c840 <__strncpy_chk2+0x60>
+    c832:	4c 89 c7             	mov    %r8,%rdi
+    c835:	48 83 c4 28          	add    $0x28,%rsp
+    c839:	ff 25 b1 65 02 00    	jmp    *0x265b1(%rip)        # 32df0 <_ZZ14__strncpy_chk2E1g>
+    c83f:	90                   	nop
+    c840:	48 8d 3d 17 83 ff ff 	lea    -0x7ce9(%rip),%rdi        # 4b5e <LIBC+0x4b5e>
+    c847:	e8 74 e9 ff ff       	call   b1c0 <_ZL12resolve_realPKc>
+    c84c:	48 8d 3d 95 65 02 00 	lea    0x26595(%rip),%rdi        # 32de8 <_ZGVZ14__strncpy_chk2E1g>
+    c853:	48 89 05 96 65 02 00 	mov    %rax,0x26596(%rip)        # 32df0 <_ZZ14__strncpy_chk2E1g>
+    c85a:	e8 f1 e7 ff ff       	call   b050 <__cxa_guard_release@plt>
+    c85f:	4c 8b 04 24          	mov    (%rsp),%r8
+    c863:	48 8b 4c 24 18       	mov    0x18(%rsp),%rcx
+    c868:	48 8b 54 24 10       	mov    0x10(%rsp),%rdx
+    c86d:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    c872:	48 83 c4 28          	add    $0x28,%rsp
+    c876:	4c 89 c7             	mov    %r8,%rdi
+    c879:	ff 25 71 65 02 00    	jmp    *0x26571(%rip)        # 32df0 <_ZZ14__strncpy_chk2E1g>
+
+Disassembly of section .fini:
+
+=== 1_8q OBJDUMP __gnu_strerror_r (build/android_stubs/libc.so) ===
+000000000002cdb0 <__gnu_strerror_r>:
+   2cdb0:	41 54                	push   %r12
+   2cdb2:	89 f9                	mov    %edi,%ecx
+   2cdb4:	49 89 f4             	mov    %rsi,%r12
+   2cdb7:	55                   	push   %rbp
+   2cdb8:	53                   	push   %rbx
+   2cdb9:	48 89 d3             	mov    %rdx,%rbx
+   2cdbc:	48 83 ec 10          	sub    $0x10,%rsp
+   2cdc0:	0f b6 05 c1 64 00 00 	movzbl 0x64c1(%rip),%eax        # 33288 <_ZGVZ16__gnu_strerror_rE1g>
+   2cdc7:	84 c0                	test   %al,%al
+   2cdc9:	0f 84 81 00 00 00    	je     2ce50 <__gnu_strerror_r+0xa0>
+   2cdcf:	4d 85 e4             	test   %r12,%r12
+   2cdd2:	48 8b 05 b7 64 00 00 	mov    0x64b7(%rip),%rax        # 33290 <_ZZ16__gnu_strerror_rE1g>
+   2cdd9:	40 0f 95 c5          	setne  %bpl
+   2cddd:	48 85 db             	test   %rbx,%rbx
+   2cde0:	0f 95 c2             	setne  %dl
+   2cde3:	21 d5                	and    %edx,%ebp
+   2cde5:	48 85 c0             	test   %rax,%rax
+   2cde8:	0f 84 aa 00 00 00    	je     2ce98 <__gnu_strerror_r+0xe8>
+   2cdee:	89 cf                	mov    %ecx,%edi
+   2cdf0:	ff d0                	call   *%rax
+   2cdf2:	48 89 c7             	mov    %rax,%rdi
+   2cdf5:	40 84 ed             	test   %bpl,%bpl
+   2cdf8:	74 47                	je     2ce41 <__gnu_strerror_r+0x91>
+   2cdfa:	48 85 c0             	test   %rax,%rax
+   2cdfd:	0f 84 9a 00 00 00    	je     2ce9d <__gnu_strerror_r+0xed>
+   2ce03:	4c 89 e0             	mov    %r12,%rax
+   2ce06:	ba 01 00 00 00       	mov    $0x1,%edx
+   2ce0b:	48 83 fb 01          	cmp    $0x1,%rbx
+   2ce0f:	75 21                	jne    2ce32 <__gnu_strerror_r+0x82>
+   2ce11:	e9 87 00 00 00       	jmp    2ce9d <__gnu_strerror_r+0xed>
+   2ce16:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+   2ce1d:	00 00 00 
+   2ce20:	88 08                	mov    %cl,(%rax)
+   2ce22:	48 8d 4a 01          	lea    0x1(%rdx),%rcx
+   2ce26:	48 8d 46 01          	lea    0x1(%rsi),%rax
+   2ce2a:	48 39 d9             	cmp    %rbx,%rcx
+   2ce2d:	74 79                	je     2cea8 <__gnu_strerror_r+0xf8>
+   2ce2f:	48 89 ca             	mov    %rcx,%rdx
+   2ce32:	0f b6 4c 17 ff       	movzbl -0x1(%rdi,%rdx,1),%ecx
+   2ce37:	48 89 c6             	mov    %rax,%rsi
+   2ce3a:	84 c9                	test   %cl,%cl
+   2ce3c:	75 e2                	jne    2ce20 <__gnu_strerror_r+0x70>
+   2ce3e:	c6 06 00             	movb   $0x0,(%rsi)
+   2ce41:	48 83 c4 10          	add    $0x10,%rsp
+   2ce45:	4c 89 e0             	mov    %r12,%rax
+   2ce48:	5b                   	pop    %rbx
+   2ce49:	5d                   	pop    %rbp
+   2ce4a:	41 5c                	pop    %r12
+   2ce4c:	c3                   	ret
+   2ce4d:	0f 1f 00             	nopl   (%rax)
+   2ce50:	89 7c 24 0c          	mov    %edi,0xc(%rsp)
+   2ce54:	48 8d 3d 2d 64 00 00 	lea    0x642d(%rip),%rdi        # 33288 <_ZGVZ16__gnu_strerror_rE1g>
+   2ce5b:	e8 40 e2 fd ff       	call   b0a0 <__cxa_guard_acquire@plt>
+   2ce60:	8b 4c 24 0c          	mov    0xc(%rsp),%ecx
+   2ce64:	85 c0                	test   %eax,%eax
+   2ce66:	0f 84 63 ff ff ff    	je     2cdcf <__gnu_strerror_r+0x1f>
+   2ce6c:	48 8d 3d 73 85 fd ff 	lea    -0x27a8d(%rip),%rdi        # 53e6 <LIBC+0x53e6>
+   2ce73:	e8 08 0c ff ff       	call   1da80 <_ZL12resolve_realPKc>
+   2ce78:	48 8d 3d 09 64 00 00 	lea    0x6409(%rip),%rdi        # 33288 <_ZGVZ16__gnu_strerror_rE1g>
+   2ce7f:	48 89 05 0a 64 00 00 	mov    %rax,0x640a(%rip)        # 33290 <_ZZ16__gnu_strerror_rE1g>
+   2ce86:	e8 c5 e1 fd ff       	call   b050 <__cxa_guard_release@plt>
+   2ce8b:	8b 4c 24 0c          	mov    0xc(%rsp),%ecx
+   2ce8f:	e9 3b ff ff ff       	jmp    2cdcf <__gnu_strerror_r+0x1f>
+   2ce94:	0f 1f 40 00          	nopl   0x0(%rax)
+   2ce98:	40 84 ed             	test   %bpl,%bpl
+   2ce9b:	74 a4                	je     2ce41 <__gnu_strerror_r+0x91>
+   2ce9d:	4c 89 e6             	mov    %r12,%rsi
+   2cea0:	c6 06 00             	movb   $0x0,(%rsi)
+   2cea3:	eb 9c                	jmp    2ce41 <__gnu_strerror_r+0x91>
+   2cea5:	0f 1f 00             	nopl   (%rax)
+   2cea8:	49 8d 34 14          	lea    (%r12,%rdx,1),%rsi
+   2ceac:	c6 06 00             	movb   $0x0,(%rsi)
+   2ceaf:	eb 90                	jmp    2ce41 <__gnu_strerror_r+0x91>
+
+Disassembly of section .fini:
+
+=== 1_8q OBJDUMP strerror_r (build/android_stubs/libc.so) ===
+000000000002cd00 <strerror_r>:
+   2cd00:	0f b6 05 91 65 00 00 	movzbl 0x6591(%rip),%eax        # 33298 <_ZGVZ10strerror_rE1g>
+   2cd07:	84 c0                	test   %al,%al
+   2cd09:	74 15                	je     2cd20 <strerror_r+0x20>
+   2cd0b:	48 8b 05 8e 65 00 00 	mov    0x658e(%rip),%rax        # 332a0 <_ZZ10strerror_rE1g>
+   2cd12:	48 85 c0             	test   %rax,%rax
+   2cd15:	0f 84 7c 00 00 00    	je     2cd97 <strerror_r+0x97>
+   2cd1b:	ff e0                	jmp    *%rax
+   2cd1d:	0f 1f 00             	nopl   (%rax)
+   2cd20:	48 83 ec 28          	sub    $0x28,%rsp
+   2cd24:	89 7c 24 0c          	mov    %edi,0xc(%rsp)
+   2cd28:	48 8d 3d 69 65 00 00 	lea    0x6569(%rip),%rdi        # 33298 <_ZGVZ10strerror_rE1g>
+   2cd2f:	48 89 54 24 18       	mov    %rdx,0x18(%rsp)
+   2cd34:	48 89 74 24 10       	mov    %rsi,0x10(%rsp)
+   2cd39:	e8 62 e3 fd ff       	call   b0a0 <__cxa_guard_acquire@plt>
+   2cd3e:	8b 4c 24 0c          	mov    0xc(%rsp),%ecx
+   2cd42:	48 8b 74 24 10       	mov    0x10(%rsp),%rsi
+   2cd47:	85 c0                	test   %eax,%eax
+   2cd49:	48 8b 54 24 18       	mov    0x18(%rsp),%rdx
+   2cd4e:	75 18                	jne    2cd68 <strerror_r+0x68>
+   2cd50:	48 8b 05 49 65 00 00 	mov    0x6549(%rip),%rax        # 332a0 <_ZZ10strerror_rE1g>
+   2cd57:	48 85 c0             	test   %rax,%rax
+   2cd5a:	74 41                	je     2cd9d <strerror_r+0x9d>
+   2cd5c:	89 cf                	mov    %ecx,%edi
+   2cd5e:	48 83 c4 28          	add    $0x28,%rsp
+   2cd62:	ff e0                	jmp    *%rax
+   2cd64:	0f 1f 40 00          	nopl   0x0(%rax)
+   2cd68:	48 8d 3d ac 8a fd ff 	lea    -0x27554(%rip),%rdi        # 581b <LIBC+0x581b>
+   2cd6f:	e8 0c 0d ff ff       	call   1da80 <_ZL12resolve_realPKc>
+   2cd74:	48 8d 3d 1d 65 00 00 	lea    0x651d(%rip),%rdi        # 33298 <_ZGVZ10strerror_rE1g>
+   2cd7b:	48 89 05 1e 65 00 00 	mov    %rax,0x651e(%rip)        # 332a0 <_ZZ10strerror_rE1g>
+   2cd82:	e8 c9 e2 fd ff       	call   b050 <__cxa_guard_release@plt>
+   2cd87:	48 8b 54 24 18       	mov    0x18(%rsp),%rdx
+   2cd8c:	48 8b 74 24 10       	mov    0x10(%rsp),%rsi
+   2cd91:	8b 4c 24 0c          	mov    0xc(%rsp),%ecx
+   2cd95:	eb b9                	jmp    2cd50 <strerror_r+0x50>
+   2cd97:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+   2cd9c:	c3                   	ret
+   2cd9d:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+   2cda2:	48 83 c4 28          	add    $0x28,%rsp
+   2cda6:	c3                   	ret
+
+Disassembly of section .fini:
+
+=== 1_8q OBJDUMP syscall (build/android_stubs/libc.so) ===
+00000000000175e0 <syscall>:
+   175e0:	48 83 ec 68          	sub    $0x68,%rsp
+   175e4:	49 89 fa             	mov    %rdi,%r10
+   175e7:	48 89 74 24 38       	mov    %rsi,0x38(%rsp)
+   175ec:	48 89 54 24 40       	mov    %rdx,0x40(%rsp)
+   175f1:	48 89 4c 24 48       	mov    %rcx,0x48(%rsp)
+   175f6:	4c 89 44 24 50       	mov    %r8,0x50(%rsp)
+   175fb:	4c 89 4c 24 58       	mov    %r9,0x58(%rsp)
+   17600:	0f b6 05 71 b0 01 00 	movzbl 0x1b071(%rip),%eax        # 32678 <_ZGVZ7syscallE1g>
+   17607:	84 c0                	test   %al,%al
+   17609:	74 55                	je     17660 <syscall+0x80>
+   1760b:	48 8d 44 24 70       	lea    0x70(%rsp),%rax
+   17610:	c7 44 24 18 08 00 00 	movl   $0x8,0x18(%rsp)
+   17617:	00 
+   17618:	4c 89 d7             	mov    %r10,%rdi
+   1761b:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+   17620:	48 8d 44 24 30       	lea    0x30(%rsp),%rax
+   17625:	48 83 ec 08          	sub    $0x8,%rsp
+   17629:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+   1762e:	31 c0                	xor    %eax,%eax
+   17630:	ff 74 24 78          	push   0x78(%rsp)
+   17634:	4c 8b 4c 24 68       	mov    0x68(%rsp),%r9
+   17639:	4c 8b 44 24 60       	mov    0x60(%rsp),%r8
+   1763e:	48 8b 4c 24 58       	mov    0x58(%rsp),%rcx
+   17643:	48 8b 54 24 50       	mov    0x50(%rsp),%rdx
+   17648:	48 8b 74 24 48       	mov    0x48(%rsp),%rsi
+   1764d:	ff 15 2d b0 01 00    	call   *0x1b02d(%rip)        # 32680 <_ZZ7syscallE1g>
+   17653:	48 83 c4 78          	add    $0x78,%rsp
+   17657:	c3                   	ret
+   17658:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+   1765f:	00 
+   17660:	48 89 7c 24 08       	mov    %rdi,0x8(%rsp)
+   17665:	48 8d 3d 0c b0 01 00 	lea    0x1b00c(%rip),%rdi        # 32678 <_ZGVZ7syscallE1g>
+   1766c:	e8 2f 3a ff ff       	call   b0a0 <__cxa_guard_acquire@plt>
+   17671:	4c 8b 54 24 08       	mov    0x8(%rsp),%r10
+   17676:	85 c0                	test   %eax,%eax
+   17678:	74 91                	je     1760b <syscall+0x2b>
+   1767a:	48 8d 3d 36 d9 fe ff 	lea    -0x126ca(%rip),%rdi        # 4fb7 <LIBC+0x4fb7>
+   17681:	e8 3a 3b ff ff       	call   b1c0 <_ZL12resolve_realPKc>
+   17686:	48 8d 3d eb af 01 00 	lea    0x1afeb(%rip),%rdi        # 32678 <_ZGVZ7syscallE1g>
+   1768d:	48 89 05 ec af 01 00 	mov    %rax,0x1afec(%rip)        # 32680 <_ZZ7syscallE1g>
+   17694:	e8 b7 39 ff ff       	call   b050 <__cxa_guard_release@plt>
+   17699:	4c 8b 54 24 08       	mov    0x8(%rsp),%r10
+   1769e:	e9 68 ff ff ff       	jmp    1760b <syscall+0x2b>
+
+Disassembly of section .fini:
+
+=== 1_8q OBJDUMP pthread_create (build/android_stubs/libc.so) ===
+000000000000e380 <pthread_create>:
+    e380:	0f b6 05 61 49 02 00 	movzbl 0x24961(%rip),%eax        # 32ce8 <_ZGVZ14pthread_createE1g>
+    e387:	84 c0                	test   %al,%al
+    e389:	74 0d                	je     e398 <pthread_create+0x18>
+    e38b:	ff 25 5f 49 02 00    	jmp    *0x2495f(%rip)        # 32cf0 <_ZZ14pthread_createE1g>
+    e391:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    e398:	48 83 ec 28          	sub    $0x28,%rsp
+    e39c:	48 89 3c 24          	mov    %rdi,(%rsp)
+    e3a0:	48 8d 3d 41 49 02 00 	lea    0x24941(%rip),%rdi        # 32ce8 <_ZGVZ14pthread_createE1g>
+    e3a7:	48 89 4c 24 18       	mov    %rcx,0x18(%rsp)
+    e3ac:	48 89 54 24 10       	mov    %rdx,0x10(%rsp)
+    e3b1:	48 89 74 24 08       	mov    %rsi,0x8(%rsp)
+    e3b6:	e8 e5 cc ff ff       	call   b0a0 <__cxa_guard_acquire@plt>
+    e3bb:	4c 8b 04 24          	mov    (%rsp),%r8
+    e3bf:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    e3c4:	85 c0                	test   %eax,%eax
+    e3c6:	48 8b 54 24 10       	mov    0x10(%rsp),%rdx
+    e3cb:	48 8b 4c 24 18       	mov    0x18(%rsp),%rcx
+    e3d0:	75 0e                	jne    e3e0 <pthread_create+0x60>
+    e3d2:	4c 89 c7             	mov    %r8,%rdi
+    e3d5:	48 83 c4 28          	add    $0x28,%rsp
+    e3d9:	ff 25 11 49 02 00    	jmp    *0x24911(%rip)        # 32cf0 <_ZZ14pthread_createE1g>
+    e3df:	90                   	nop
+    e3e0:	48 8d 3d a3 68 ff ff 	lea    -0x975d(%rip),%rdi        # 4c8a <LIBC+0x4c8a>
+    e3e7:	e8 d4 cd ff ff       	call   b1c0 <_ZL12resolve_realPKc>
+    e3ec:	48 8d 3d f5 48 02 00 	lea    0x248f5(%rip),%rdi        # 32ce8 <_ZGVZ14pthread_createE1g>
+    e3f3:	48 89 05 f6 48 02 00 	mov    %rax,0x248f6(%rip)        # 32cf0 <_ZZ14pthread_createE1g>
+    e3fa:	e8 51 cc ff ff       	call   b050 <__cxa_guard_release@plt>
+    e3ff:	4c 8b 04 24          	mov    (%rsp),%r8
+    e403:	48 8b 4c 24 18       	mov    0x18(%rsp),%rcx
+    e408:	48 8b 54 24 10       	mov    0x10(%rsp),%rdx
+    e40d:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    e412:	48 83 c4 28          	add    $0x28,%rsp
+    e416:	4c 89 c7             	mov    %r8,%rdi
+    e419:	ff 25 d1 48 02 00    	jmp    *0x248d1(%rip)        # 32cf0 <_ZZ14pthread_createE1g>
+
+Disassembly of section .fini:
+
+=== 1_8q OBJDUMP pthread_once (build/android_stubs/libc.so) ===
+000000000000eb20 <pthread_once>:
+    eb20:	48 83 ec 68          	sub    $0x68,%rsp
+    eb24:	48 89 5c 24 50       	mov    %rbx,0x50(%rsp)
+    eb29:	48 89 fb             	mov    %rdi,%rbx
+    eb2c:	48 89 6c 24 58       	mov    %rbp,0x58(%rsp)
+    eb31:	0f b6 05 60 41 02 00 	movzbl 0x24160(%rip),%eax        # 32c98 <_ZGVZ12pthread_onceE1g>
+    eb38:	48 89 f5             	mov    %rsi,%rbp
+    eb3b:	84 c0                	test   %al,%al
+    eb3d:	74 21                	je     eb60 <pthread_once+0x40>
+    eb3f:	48 89 ee             	mov    %rbp,%rsi
+    eb42:	48 89 df             	mov    %rbx,%rdi
+    eb45:	48 8b 6c 24 58       	mov    0x58(%rsp),%rbp
+    eb4a:	48 8b 5c 24 50       	mov    0x50(%rsp),%rbx
+    eb4f:	48 83 c4 68          	add    $0x68,%rsp
+    eb53:	ff 25 47 41 02 00    	jmp    *0x24147(%rip)        # 32ca0 <_ZZ12pthread_onceE1g>
+    eb59:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    eb60:	48 8d 3d 31 41 02 00 	lea    0x24131(%rip),%rdi        # 32c98 <_ZGVZ12pthread_onceE1g>
+    eb67:	e8 34 c5 ff ff       	call   b0a0 <__cxa_guard_acquire@plt>
+    eb6c:	85 c0                	test   %eax,%eax
+    eb6e:	74 cf                	je     eb3f <pthread_once+0x1f>
+    eb70:	48 8d 74 24 10       	lea    0x10(%rsp),%rsi
+    eb75:	48 8d 3d 44 c6 ff ff 	lea    -0x39bc(%rip),%rdi        # b1c0 <_ZL12resolve_realPKc>
+    eb7c:	4c 89 74 24 60       	mov    %r14,0x60(%rsp)
+    eb81:	e8 aa c4 ff ff       	call   b030 <dladdr@plt>
+    eb86:	48 8d 35 43 61 ff ff 	lea    -0x9ebd(%rip),%rsi        # 4cd0 <LIBC+0x4cd0>
+    eb8d:	48 c7 c7 ff ff ff ff 	mov    $0xffffffffffffffff,%rdi
+    eb94:	85 c0                	test   %eax,%eax
+    eb96:	b8 00 00 00 00       	mov    $0x0,%eax
+    eb9b:	48 0f 45 44 24 18    	cmovne 0x18(%rsp),%rax
+    eba1:	49 89 c6             	mov    %rax,%r14
+    eba4:	e8 d7 c4 ff ff       	call   b080 <dlsym@plt>
+    eba9:	48 85 c0             	test   %rax,%rax
+    ebac:	0f 84 a5 00 00 00    	je     ec57 <pthread_once+0x137>
+    ebb2:	48 8d 74 24 30       	lea    0x30(%rsp),%rsi
+    ebb7:	48 89 c7             	mov    %rax,%rdi
+    ebba:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    ebbf:	e8 6c c4 ff ff       	call   b030 <dladdr@plt>
+    ebc4:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+    ebc9:	85 c0                	test   %eax,%eax
+    ebcb:	0f 84 2a 01 00 00    	je     ecfb <pthread_once+0x1db>
+    ebd1:	4c 39 74 24 38       	cmp    %r14,0x38(%rsp)
+    ebd6:	74 7f                	je     ec57 <pthread_once+0x137>
+    ebd8:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    ebdd:	48 85 c0             	test   %rax,%rax
+    ebe0:	0f 84 15 01 00 00    	je     ecfb <pthread_once+0x1db>
+    ebe6:	0f b6 30             	movzbl (%rax),%esi
+    ebe9:	40 84 f6             	test   %sil,%sil
+    ebec:	75 10                	jne    ebfe <pthread_once+0xde>
+    ebee:	e9 08 01 00 00       	jmp    ecfb <pthread_once+0x1db>
+    ebf3:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    ebf8:	48 83 c0 01          	add    $0x1,%rax
+    ebfc:	89 ce                	mov    %ecx,%esi
+    ebfe:	0f b6 48 01          	movzbl 0x1(%rax),%ecx
+    ec02:	40 80 fe 61          	cmp    $0x61,%sil
+    ec06:	0f 85 34 01 00 00    	jne    ed40 <pthread_once+0x220>
+    ec0c:	80 f9 6e             	cmp    $0x6e,%cl
+    ec0f:	0f 85 2b 01 00 00    	jne    ed40 <pthread_once+0x220>
+    ec15:	80 78 02 64          	cmpb   $0x64,0x2(%rax)
+    ec19:	75 dd                	jne    ebf8 <pthread_once+0xd8>
+    ec1b:	80 78 03 72          	cmpb   $0x72,0x3(%rax)
+    ec1f:	75 d7                	jne    ebf8 <pthread_once+0xd8>
+    ec21:	80 78 04 6f          	cmpb   $0x6f,0x4(%rax)
+    ec25:	75 d1                	jne    ebf8 <pthread_once+0xd8>
+    ec27:	80 78 05 69          	cmpb   $0x69,0x5(%rax)
+    ec2b:	75 cb                	jne    ebf8 <pthread_once+0xd8>
+    ec2d:	80 78 06 64          	cmpb   $0x64,0x6(%rax)
+    ec31:	75 c5                	jne    ebf8 <pthread_once+0xd8>
+    ec33:	80 78 07 5f          	cmpb   $0x5f,0x7(%rax)
+    ec37:	75 bf                	jne    ebf8 <pthread_once+0xd8>
+    ec39:	80 78 08 73          	cmpb   $0x73,0x8(%rax)
+    ec3d:	75 b9                	jne    ebf8 <pthread_once+0xd8>
+    ec3f:	80 78 09 74          	cmpb   $0x74,0x9(%rax)
+    ec43:	75 b3                	jne    ebf8 <pthread_once+0xd8>
+    ec45:	80 78 0a 75          	cmpb   $0x75,0xa(%rax)
+    ec49:	75 ad                	jne    ebf8 <pthread_once+0xd8>
+    ec4b:	80 78 0b 62          	cmpb   $0x62,0xb(%rax)
+    ec4f:	75 a7                	jne    ebf8 <pthread_once+0xd8>
+    ec51:	80 78 0c 73          	cmpb   $0x73,0xc(%rax)
+    ec55:	75 a1                	jne    ebf8 <pthread_once+0xd8>
+    ec57:	31 ff                	xor    %edi,%edi
+    ec59:	48 8d 35 70 60 ff ff 	lea    -0x9f90(%rip),%rsi        # 4cd0 <LIBC+0x4cd0>
+    ec60:	e8 1b c4 ff ff       	call   b080 <dlsym@plt>
+    ec65:	48 85 c0             	test   %rax,%rax
+    ec68:	0f 84 8b 00 00 00    	je     ecf9 <pthread_once+0x1d9>
+    ec6e:	48 8d 74 24 30       	lea    0x30(%rsp),%rsi
+    ec73:	48 89 c7             	mov    %rax,%rdi
+    ec76:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    ec7b:	e8 b0 c3 ff ff       	call   b030 <dladdr@plt>
+    ec80:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+    ec85:	85 c0                	test   %eax,%eax
+    ec87:	74 72                	je     ecfb <pthread_once+0x1db>
+    ec89:	4c 3b 74 24 38       	cmp    0x38(%rsp),%r14
+    ec8e:	74 69                	je     ecf9 <pthread_once+0x1d9>
+    ec90:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    ec95:	48 85 c0             	test   %rax,%rax
+    ec98:	74 61                	je     ecfb <pthread_once+0x1db>
+    ec9a:	0f b6 08             	movzbl (%rax),%ecx
+    ec9d:	84 c9                	test   %cl,%cl
+    ec9f:	74 5a                	je     ecfb <pthread_once+0x1db>
+    eca1:	80 f9 61             	cmp    $0x61,%cl
+    eca4:	0f 85 a6 00 00 00    	jne    ed50 <pthread_once+0x230>
+    ecaa:	0f b6 48 01          	movzbl 0x1(%rax),%ecx
+    ecae:	80 f9 6e             	cmp    $0x6e,%cl
+    ecb1:	0f 85 93 00 00 00    	jne    ed4a <pthread_once+0x22a>
+    ecb7:	80 78 02 64          	cmpb   $0x64,0x2(%rax)
+    ecbb:	75 63                	jne    ed20 <pthread_once+0x200>
+    ecbd:	80 78 03 72          	cmpb   $0x72,0x3(%rax)
+    ecc1:	75 5d                	jne    ed20 <pthread_once+0x200>
+    ecc3:	80 78 04 6f          	cmpb   $0x6f,0x4(%rax)
+    ecc7:	75 57                	jne    ed20 <pthread_once+0x200>
+    ecc9:	80 78 05 69          	cmpb   $0x69,0x5(%rax)
+    eccd:	75 51                	jne    ed20 <pthread_once+0x200>
+    eccf:	80 78 06 64          	cmpb   $0x64,0x6(%rax)
+    ecd3:	75 4b                	jne    ed20 <pthread_once+0x200>
+    ecd5:	80 78 07 5f          	cmpb   $0x5f,0x7(%rax)
+    ecd9:	75 45                	jne    ed20 <pthread_once+0x200>
+    ecdb:	80 78 08 73          	cmpb   $0x73,0x8(%rax)
+    ecdf:	75 3f                	jne    ed20 <pthread_once+0x200>
+    ece1:	80 78 09 74          	cmpb   $0x74,0x9(%rax)
+    ece5:	75 39                	jne    ed20 <pthread_once+0x200>
+    ece7:	80 78 0a 75          	cmpb   $0x75,0xa(%rax)
+    eceb:	75 33                	jne    ed20 <pthread_once+0x200>
+    eced:	80 78 0b 62          	cmpb   $0x62,0xb(%rax)
+    ecf1:	75 2d                	jne    ed20 <pthread_once+0x200>
+    ecf3:	80 78 0c 73          	cmpb   $0x73,0xc(%rax)
+    ecf7:	75 27                	jne    ed20 <pthread_once+0x200>
+    ecf9:	31 d2                	xor    %edx,%edx
+    ecfb:	48 8d 3d 96 3f 02 00 	lea    0x23f96(%rip),%rdi        # 32c98 <_ZGVZ12pthread_onceE1g>
+    ed02:	48 89 15 97 3f 02 00 	mov    %rdx,0x23f97(%rip)        # 32ca0 <_ZZ12pthread_onceE1g>
+    ed09:	e8 42 c3 ff ff       	call   b050 <__cxa_guard_release@plt>
+    ed0e:	4c 8b 74 24 60       	mov    0x60(%rsp),%r14
+    ed13:	e9 27 fe ff ff       	jmp    eb3f <pthread_once+0x1f>
+    ed18:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    ed1f:	00 
+    ed20:	48 8d 48 01          	lea    0x1(%rax),%rcx
+    ed24:	48 8d 41 01          	lea    0x1(%rcx),%rax
+    ed28:	0f b6 49 01          	movzbl 0x1(%rcx),%ecx
+    ed2c:	84 c9                	test   %cl,%cl
+    ed2e:	0f 85 6d ff ff ff    	jne    eca1 <pthread_once+0x181>
+    ed34:	eb c5                	jmp    ecfb <pthread_once+0x1db>
+    ed36:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    ed3d:	00 00 00 
+    ed40:	84 c9                	test   %cl,%cl
+    ed42:	0f 85 b0 fe ff ff    	jne    ebf8 <pthread_once+0xd8>
+    ed48:	eb b1                	jmp    ecfb <pthread_once+0x1db>
+    ed4a:	48 83 c0 01          	add    $0x1,%rax
+    ed4e:	eb dc                	jmp    ed2c <pthread_once+0x20c>
+    ed50:	48 89 c1             	mov    %rax,%rcx
+    ed53:	eb cf                	jmp    ed24 <pthread_once+0x204>
+
+Disassembly of section .fini:
+
+=== 1_8q OBJDUMP pthread_attr_setschedparam (build/android_stubs/libc.so) ===
+0000000000017ee0 <pthread_attr_setschedparam>:
+   17ee0:	0f b6 05 01 a7 01 00 	movzbl 0x1a701(%rip),%eax        # 325e8 <_ZGVZ26pthread_attr_setschedparamE1g>
+   17ee7:	84 c0                	test   %al,%al
+   17ee9:	74 0d                	je     17ef8 <pthread_attr_setschedparam+0x18>
+   17eeb:	ff 25 ff a6 01 00    	jmp    *0x1a6ff(%rip)        # 325f0 <_ZZ26pthread_attr_setschedparamE1g>
+   17ef1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   17ef8:	48 83 ec 18          	sub    $0x18,%rsp
+   17efc:	48 89 3c 24          	mov    %rdi,(%rsp)
+   17f00:	48 8d 3d e1 a6 01 00 	lea    0x1a6e1(%rip),%rdi        # 325e8 <_ZGVZ26pthread_attr_setschedparamE1g>
+   17f07:	48 89 74 24 08       	mov    %rsi,0x8(%rsp)
+   17f0c:	e8 8f 31 ff ff       	call   b0a0 <__cxa_guard_acquire@plt>
+   17f11:	48 8b 14 24          	mov    (%rsp),%rdx
+   17f15:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+   17f1a:	85 c0                	test   %eax,%eax
+   17f1c:	75 12                	jne    17f30 <pthread_attr_setschedparam+0x50>
+   17f1e:	48 89 d7             	mov    %rdx,%rdi
+   17f21:	48 83 c4 18          	add    $0x18,%rsp
+   17f25:	ff 25 c5 a6 01 00    	jmp    *0x1a6c5(%rip)        # 325f0 <_ZZ26pthread_attr_setschedparamE1g>
+   17f2b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   17f30:	48 8d 3d 18 d1 fe ff 	lea    -0x12ee8(%rip),%rdi        # 504f <LIBC+0x504f>
+   17f37:	e8 84 32 ff ff       	call   b1c0 <_ZL12resolve_realPKc>
+   17f3c:	48 8d 3d a5 a6 01 00 	lea    0x1a6a5(%rip),%rdi        # 325e8 <_ZGVZ26pthread_attr_setschedparamE1g>
+   17f43:	48 89 05 a6 a6 01 00 	mov    %rax,0x1a6a6(%rip)        # 325f0 <_ZZ26pthread_attr_setschedparamE1g>
+   17f4a:	e8 01 31 ff ff       	call   b050 <__cxa_guard_release@plt>
+   17f4f:	48 8b 14 24          	mov    (%rsp),%rdx
+   17f53:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+   17f58:	48 83 c4 18          	add    $0x18,%rsp
+   17f5c:	48 89 d7             	mov    %rdx,%rdi
+   17f5f:	ff 25 8b a6 01 00    	jmp    *0x1a68b(%rip)        # 325f0 <_ZZ26pthread_attr_setschedparamE1g>
+
+Disassembly of section .fini:
+
+=== 1_8q OBJDUMP open/openat/fcntl/ioctl (build/android_stubs/libc.so) ===
+
+=== 1_8q READELF __sF ===
+   901: 0000000000032ec0   456 OBJECT  GLOBAL DEFAULT   25 __sF
+
+=== 1_8q OBJDUMP libroblox __sF stream construction (0x2c2b019 / 0x2c2b08b) ===
+ 2c2b019:	be 98 00 00 00       	mov    $0x98,%esi
+ 2c2b01e:	48 03 35 3b b4 3c 04 	add    0x43cb43b(%rip),%rsi        # 6ff6460 <strncat@plt+0x534d00>
+ 2c2b025:	4c 8d 2d 04 4c 4c 04 	lea    0x44c4c04(%rip),%r13        # 70efc30 <__stop_ls_rbx_dyninit5@@Base+0x1e878>
+ 2c2b08b:	be 30 01 00 00       	mov    $0x130,%esi
+ 2c2b090:	48 03 35 c9 b3 3c 04 	add    0x43cb3c9(%rip),%rsi        # 6ff6460 <strncat@plt+0x534d00>
+ 2c2b097:	4c                   	rex.WR

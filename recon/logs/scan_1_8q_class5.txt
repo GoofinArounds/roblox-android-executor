@@ -1,0 +1,28 @@
+=== 1_8q CLASS 5 STRUCT/HANDLE SCAN ===
+386:int fprintf(FILE* f, const char* fmt, ...) {
+402:int vfprintf(FILE* f, const char* fmt, va_list ap) { static int (*g)(FILE*, const char*, va_list) = (int (*)(FILE*, const char*, va_list))dlsym(RTLD_DEFAULT, "vfprintf"); return g(f, fmt, ap); }
+428:int fputs(const char* s, FILE* f) { static int (*g)(const char*, FILE*) = (int (*)(const char*, FILE*))dlsym(RTLD_DEFAULT, "fputs"); return g(s, f); }
+430:int fputc(int c, FILE* f) { static int (*g)(int, FILE*) = (int (*)(int, FILE*))dlsym(RTLD_DEFAULT, "fputc"); return g(c, f); }
+432:int getc(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))dlsym(RTLD_DEFAULT, "getc"); return g(f); }
+434:int fgetc(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))dlsym(RTLD_DEFAULT, "fgetc"); return g(f); }
+436:int ungetc(int c, FILE* f) { static int (*g)(int, FILE*) = (int (*)(int, FILE*))dlsym(RTLD_DEFAULT, "ungetc"); return g(c, f); }
+445:int fflush(FILE* f) {
+459:int feof(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))dlsym(RTLD_DEFAULT, "feof"); return g(f); }
+461:int ferror(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))dlsym(RTLD_DEFAULT, "ferror"); return g(f); }
+463:int fseek(FILE* f, long o, int w) { static int (*g)(FILE*, long, int) = (int (*)(FILE*, long, int))dlsym(RTLD_DEFAULT, "fseek"); return g(f, o, w); }
+467:int fileno(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))dlsym(RTLD_DEFAULT, "fileno"); return g(f); }
+471:int fclose(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))dlsym(RTLD_DEFAULT, "fclose"); return g(f); }
+479:int fseeko(FILE* f, off_t o, int w) { static int (*g)(FILE*, off_t, int) = (int (*)(FILE*, off_t, int))dlsym(RTLD_DEFAULT, "fseeko"); return g(f, o, w); }
+493:int setvbuf(FILE* f, char* b, int mode, size_t s) { static int (*g)(FILE*, char*, int, size_t) = (int (*)(FILE*, char*, int, size_t))dlsym(RTLD_DEFAULT, "setvbuf"); return g(f, b, mode, s); }
+720:int mktime(struct tm* tm) { static int (*g)(struct tm*) = (int (*)(struct tm*))dlsym(RTLD_DEFAULT, "mktime"); return g(tm); }
+726:int bind(int fd, const struct sockaddr* addr, unsigned int addrlen) { static int (*g)(int, const struct sockaddr*, unsigned int) = (int (*)(int, const struct sockaddr*, unsigned int))dlsym(RTLD_DEFAULT, "bind"); return g(fd, addr, addrlen); }
+730:int accept(int fd, struct sockaddr* addr, unsigned int* addrlen) { static int (*g)(int, struct sockaddr*, unsigned int*) = (int (*)(int, struct sockaddr*, unsigned int*))dlsym(RTLD_DEFAULT, "accept"); return g(fd, addr, addrlen); }
+732:int accept4(int fd, struct sockaddr* addr, unsigned int* addrlen, int flags) { static int (*g)(int, struct sockaddr*, unsigned int*, int) = (int (*)(int, struct sockaddr*, unsigned int*, int))dlsym(RTLD_DEFAULT, "accept4"); return g(fd, addr, addrlen, flags); }
+734:int connect(int fd, const struct sockaddr* addr, unsigned int addrlen) { static int (*g)(int, const struct sockaddr*, unsigned int) = (int (*)(int, const struct sockaddr*, unsigned int))dlsym(RTLD_DEFAULT, "connect"); return g(fd, addr, addrlen); }
+736:int getsockname(int fd, struct sockaddr* name, unsigned int* namelen) { static int (*g)(int, struct sockaddr*, unsigned int*) = (int (*)(int, struct sockaddr*, unsigned int*))dlsym(RTLD_DEFAULT, "getsockname"); return g(fd, name, namelen); }
+738:int getpeername(int fd, struct sockaddr* name, unsigned int* namelen) { static int (*g)(int, struct sockaddr*, unsigned int*) = (int (*)(int, struct sockaddr*, unsigned int*))dlsym(RTLD_DEFAULT, "getpeername"); return g(fd, name, namelen); }
+758:int poll(struct pollfd* fds, unsigned int nfds, int timeout) { static int (*g)(struct pollfd*, unsigned int, int) = (int (*)(struct pollfd*, unsigned int, int))dlsym(RTLD_DEFAULT, "poll"); return g(fds, nfds, timeout); }
+760:int epoll_wait(int epfd, struct epoll_event* events, int maxevents, int timeout) { static int (*g)(int, struct epoll_event*, int, int) = (int (*)(int, struct epoll_event*, int, int))dlsym(RTLD_DEFAULT, "epoll_wait"); return g(epfd, events, maxevents, timeout); }
+762:int epoll_ctl(int epfd, int op, int ep, struct epoll_event* event) { static int (*g)(int, int, int, struct epoll_event*) = (int (*)(int, int, int, struct epoll_event*))dlsym(RTLD_DEFAULT, "epoll_ctl"); return g(epfd, op, ep, event); }
+774:int getnameinfo(const struct sockaddr* sa, unsigned int salen, char* host, unsigned int hostlen, char* serv, unsigned int servlen, int flags) { static int (*g)(const struct sockaddr*, unsigned int, char*, unsigned int, char*, unsigned int, int) = (int (*)(const struct sockaddr*, unsigned int, char*, unsigned int, char*, unsigned int, int))dlsym(RTLD_DEFAULT, "getnameinfo"); return g(sa, salen, host, hostlen, serv, servlen, flags); }
+=== 1_8q CLASS 5 STRUCT/HANDLE SCAN (extra) ===

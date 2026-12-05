@@ -1,0 +1,56 @@
+[ 17%] Building CXX object src/binder_shim/CMakeFiles/binder_shim.dir/binder_shim.cpp.o
+[ 17%] Building CXX object src/jni_shim/CMakeFiles/jni_shim.dir/jni_shim.cpp.o
+[ 17%] Building CXX object src/android_stubs/CMakeFiles/stub_android.dir/android_stub.cpp.o
+[ 17%] Building CXX object src/android_stubs/CMakeFiles/stub_medialndk.dir/medialndk_stub.cpp.o
+[ 17%] Building CXX object src/linker_shim/CMakeFiles/linker_shim.dir/linker_shim.cpp.o
+[ 17%] Building CXX object src/android_stubs/CMakeFiles/stub_openmaxal.dir/openmaxal_stub.cpp.o
+[ 17%] Building CXX object src/android_stubs/CMakeFiles/stub_log.dir/log_stub.cpp.o
+[ 20%] Building CXX object src/android_stubs/CMakeFiles/stub_glesv2.dir/gles2_provider.cpp.o
+[ 23%] Linking CXX shared library ../../android_stubs/libOpenMAXAL.so
+[ 25%] Linking CXX static library libbinder_shim.a
+[ 28%] Linking CXX shared library ../../android_stubs/liblog.so
+[ 30%] Linking CXX shared library ../../android_stubs/libmediandk.so
+[ 30%] Built target binder_shim
+[ 33%] Building CXX object src/android_stubs/CMakeFiles/stub_egl.dir/egl_provider.cpp.o
+[ 35%] Linking CXX shared library ../../android_stubs/libandroid.so
+[ 35%] Built target stub_openmaxal
+[ 38%] Building CXX object src/android_stubs/CMakeFiles/stub_opensles.dir/opensles_stub.cpp.o
+[ 38%] Built target stub_log
+[ 41%] Linking CXX shared library ../../android_stubs/libOpenSLES.so
+[ 43%] Building CXX object src/android_stubs/CMakeFiles/provider_libc.dir/libc_provider.cpp.o
+[ 46%] Linking CXX shared library ../../android_stubs/libEGL.so
+[ 46%] Built target stub_medialndk
+[ 48%] Building CXX object src/android_stubs/CMakeFiles/provider_libc.dir/libc_provider_extra.cpp.o
+[ 51%] Linking CXX static library libjni_shim.a
+[ 53%] Linking CXX shared library ../../android_stubs/libGLESv2.so
+[ 53%] Built target stub_android
+[ 56%] Building CXX object src/android_stubs/CMakeFiles/provider_libm.dir/libm_provider.cpp.o
+[ 56%] Built target jni_shim
+[ 58%] Building CXX object src/android_stubs/CMakeFiles/provider_libdl.dir/libdl_provider.cpp.o
+[ 58%] Built target stub_opensles
+[ 58%] Built target stub_egl
+[ 61%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/markers.cpp.o
+[ 64%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/sigscan.cpp.o
+[ 66%] Linking CXX shared library ../../android_stubs/libdl.so
+[ 69%] Linking CXX static library liblinker_shim.a
+[ 69%] Built target stub_glesv2
+[ 71%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/signatures.cpp.o
+[ 71%] Built target linker_shim
+[ 74%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/version_pin.cpp.o
+[ 74%] Built target provider_libdl
+[ 76%] Building CXX object src/offsets/CMakeFiles/rbx_offsets_core.dir/rbxoffsets_client.cpp.o
+[ 79%] Linking CXX shared library ../../android_stubs/libm.so
+[ 79%] Built target provider_libm
+[ 82%] Building CXX object src/android_stubs/CMakeFiles/stub_roblox.dir/roblox_stub.cpp.o
+[ 84%] Linking CXX shared library ../../android_stubs/libroblox.so
+[ 87%] Building CXX object src/CMakeFiles/rbx_launcher.dir/loader/main.cpp.o
+[ 87%] Built target stub_roblox
+[ 89%] Linking CXX executable rbx_launcher
+[ 89%] Built target rbx_launcher
+[ 92%] Linking CXX static library librbx_offsets_core.a
+[ 92%] Built target rbx_offsets_core
+[ 94%] Building CXX object src/offsets/CMakeFiles/dump_offsets.dir/dump_offsets.cpp.o
+[ 97%] Linking CXX shared library ../../android_stubs/libc.so
+[ 97%] Built target provider_libc
+[100%] Linking CXX executable dump_offsets
+[100%] Built target dump_offsets

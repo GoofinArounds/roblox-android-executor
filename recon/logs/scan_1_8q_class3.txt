@@ -1,0 +1,16 @@
+=== 1_8q CLASS 3 VARARG SCAN ===
+386:int fprintf(FILE* f, const char* fmt, ...) {
+394:int snprintf(char* buf, size_t n, const char* fmt, ...) {
+406:int printf(const char* fmt, ...) {
+414:int sprintf(char* buf, const char* fmt, ...) {
+575:int syscall(int n, ...) { static int (*g)(int, ...) = (int (*)(int, ...))dlsym(RTLD_DEFAULT, "syscall"); return g(n); }
+=== 1_8q CLASS 3 VARARG SCAN (extra) ===
+9:// Forwarders resolve the host implementation with dlsym(RTLD_DEFAULT, ...)
+61:int open(const char* path, int flags, ...) {
+108:int fcntl(int fd, int cmd, ...) {
+161:void* mremap(void* oldAddr, size_t oldSize, size_t newSize, int flags, ...) {
+284:void syslog(int pri, const char* fmt, ...) {
+620:int fscanf(void* stream, const char* fmt, ...) {
+628:int sscanf(const char* s, const char* fmt, ...) {
+838:// C++ const-overloads for them (e.g. `const void* memchr(const void*, ...)`),
+839:// which makes the ABI-correct C definition `void* memchr(const void*, ...)`

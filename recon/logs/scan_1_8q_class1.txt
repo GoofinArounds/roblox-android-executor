@@ -1,0 +1,17 @@
+=== 1_8q CLASS 1 SCAN ===
+463:int fseek(FILE* f, long o, int w) { static int (*g)(FILE*, long, int) = (int (*)(FILE*, long, int))dlsym(RTLD_DEFAULT, "fseek"); return g(f, o, w); }
+479:int fseeko(FILE* f, off_t o, int w) { static int (*g)(FILE*, off_t, int) = (int (*)(FILE*, off_t, int))dlsym(RTLD_DEFAULT, "fseeko"); return g(f, o, w); }
+740:int getsockopt(int fd, int level, int optname, void* optval, unsigned int* optlen) { static int (*g)(int, int, int, void*, unsigned int*) = (int (*)(int, int, int, void*, unsigned int*))dlsym(RTLD_DEFAULT, "getsockopt"); return g(fd, level, optname, optval, optlen); }
+742:int setsockopt(int fd, int level, int optname, const void* optval, unsigned int optlen) { static int (*g)(int, int, int, const void*, unsigned int) = (int (*)(int, int, int, const void*, unsigned int))dlsym(RTLD_DEFAULT, "setsockopt"); return g(fd, level, optname, optval, optlen); }
+752:int shutdown(int fd, int how) { static int (*g)(int, int) = (int (*)(int, int))dlsym(RTLD_DEFAULT, "shutdown"); return g(fd, how); }
+756:int ioctl(int fd, unsigned long request, void* argp) { static int (*g)(int, unsigned long, void*) = (int (*)(int, unsigned long, void*))dlsym(RTLD_DEFAULT, "ioctl"); return g(fd, request, argp); }
+=== 1_8q CLASS 1 SCAN (extra) ===
+61:int open(const char* path, int flags, ...) {
+108:int fcntl(int fd, int cmd, ...) {
+136:int munmap(void* addr, size_t len) {
+141:int mprotect(void* addr, size_t len, int prot) {
+146:int madvise(void* addr, size_t len, int advice) {
+151:int mlock(const void* addr, size_t len) {
+156:int msync(void* addr, size_t len, int flags) {
+242:int raise(int sig) {
+355:int sigaction(int sig, const void* act, void* old) {

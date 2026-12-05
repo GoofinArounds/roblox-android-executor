@@ -1,0 +1,38 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Catchpoint 1 (load)
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib64/libthread_db.so.1".
+
+Catchpoint 1
+  Inferior loaded recon/tmp/lib/x86_64/libroblox.unpacked.so
+    build/android_stubs/libandroid.so
+    build/android_stubs/liblog.so
+    build/android_stubs/libOpenMAXAL.so
+    build/android_stubs/libmediandk.so
+    build/android_stubs/libGLESv2.so
+    build/android_stubs/libEGL.so
+    build/android_stubs/libOpenSLES.so
+    build/android_stubs/libdl.so
+    build/android_stubs/libm.so
+    build/android_stubs/libc.so
+dl_open_worker_begin (a=0x7fffffffd0f0) at dl-open.c:733
+warning: 733	dl-open.c: No such file or directory
+=== 1_8q DIAG stub_base=0x7fffeeb47000
+=== 1_8q DIAG HIT pthread_mutex_lock           rdi=0x7ffff5c97110
+=== 1_8q DIAG HIT syscall                      rdi=0xba rsi=0x5550 rdx=0x3 rcx=0x47 r8=0x7ffff7fb9000 r9=0x7ffff7fb9010
+[liblog] W JNIMain: Failed to find LoggingProtocol class, process timestamps will be inaccurate. Check proguard config.
+[liblog] W JNIMain: DeviceStaticParams is null.
+[liblog] E rbx.jni: cant find class com/roblox/engine/jni/video/MediaCodecInfoUtils
+RBXCRASH: HardAssert (Failed to get a class loader from Java class com/roblox/engine/jni/NativeGLJavaInterface, because the class itself cannot be found.)
+
+Program received signal SIGTRAP, Trace/breakpoint trap.
+0x00007ffff55fbeb5 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so

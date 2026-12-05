@@ -1,0 +1,217 @@
+=== 1_8q POST-FIX SCAN 2026-12-05T01:16:51Z ===
+=== HEAD ===
+584428fe48e94f315ace7b701f0128e5e1e78eac
+=== LAUNCHER SHA ===
+2e20e1ea20d1d3b08be090eccb20428d52d812118449cae3d5f41c60c148f52e  build/src/rbx_launcher
+
+=== 1_8q 5.1 CLASS 1: bionic->host constant maps ===
+src/android_stubs/libc_provider.cpp:793:static unsigned long translate_ioctl_request(unsigned long request) {
+src/android_stubs/libc_provider.cpp:800:    return g(fd, translate_ioctl_request(request), argp);
+src/android_stubs/libc_provider_extra.cpp:60:static int translate_open_flags(int f) {
+src/android_stubs/libc_provider_extra.cpp:86:static int translate_fcntl_cmd(int cmd) {
+src/android_stubs/libc_provider_extra.cpp:99:static int translate_signal(int sig) {
+src/android_stubs/libc_provider_extra.cpp:116:    const int tf = translate_open_flags(flags);
+src/android_stubs/libc_provider_extra.cpp:126:    const int tf = translate_open_flags(flags);
+src/android_stubs/libc_provider_extra.cpp:177:    const int tcmd = translate_fcntl_cmd(cmd);
+src/android_stubs/libc_provider_extra.cpp:316:    return g(translate_signal(sig));
+src/android_stubs/libc_provider_extra.cpp:321:    return g(pid, translate_signal(sig));
+--- C1 entry points ---
+src/android_stubs/libc_provider.cpp:797:int ioctl(int fd, unsigned long request, ...) {
+src/android_stubs/libc_provider_extra.cpp:114:int open(const char* path, int flags, ...) {
+src/android_stubs/libc_provider_extra.cpp:124:int openat(int dirfd, const char* path, int flags, ...) {
+src/android_stubs/libc_provider_extra.cpp:175:int fcntl(int fd, int cmd, ...) {
+src/android_stubs/libc_provider_extra.cpp:314:int raise(int sig) {
+src/android_stubs/libc_provider_extra.cpp:319:int kill(int pid, int sig) {
+
+=== 1_8q 5.2 CLASS 2: dlsym(RTLD_DEFAULT) elimination / self-resolution ===
+grep -c 'dlsym(RTLD_DEFAULT' src/android_stubs/libc_provider.cpp      = 0
+grep -c 'dlsym(RTLD_DEFAULT' src/android_stubs/libc_provider_extra.cpp = 0
+grep -c 'dlsym(RTLD_DEFAULT' src/android_stubs/libc_provider_host.h   = 0
+--- resolve_real host-missing check ---
+code resolve_real targets = 365
+missing from host          = []
+
+=== 1_8q 5.3 CLASS 3: variadic forwarding ===
+src/android_stubs/libc_provider.cpp:393:int fprintf(FILE* f, const char* fmt, ...) {
+src/android_stubs/libc_provider.cpp:401:int snprintf(char* buf, size_t n, const char* fmt, ...) {
+src/android_stubs/libc_provider.cpp:413:int printf(const char* fmt, ...) {
+src/android_stubs/libc_provider.cpp:421:int sprintf(char* buf, const char* fmt, ...) {
+src/android_stubs/libc_provider.cpp:598:long syscall(long n, ...) {
+src/android_stubs/libc_provider.cpp:797:int ioctl(int fd, unsigned long request, ...) {
+src/android_stubs/libc_provider_extra.cpp:114:int open(const char* path, int flags, ...) {
+src/android_stubs/libc_provider_extra.cpp:124:int openat(int dirfd, const char* path, int flags, ...) {
+src/android_stubs/libc_provider_extra.cpp:175:int fcntl(int fd, int cmd, ...) {
+src/android_stubs/libc_provider_extra.cpp:233:void* mremap(void* oldAddr, size_t oldSize, size_t newSize, int flags, ...) {
+src/android_stubs/libc_provider_extra.cpp:361:void syslog(int pri, const char* fmt, ...) {
+src/android_stubs/libc_provider_extra.cpp:697:int fscanf(void* stream, const char* fmt, ...) {
+src/android_stubs/libc_provider_extra.cpp:705:int sscanf(const char* s, const char* fmt, ...) {
+
+=== 1_8q 5.4 CLASS 4: 64-bit/pointer return and argument types ===
+src/android_stubs/libc_provider.cpp:185:int pthread_create(unsigned long* t, const void* a, void* (*f)(void*), void* arg) {
+src/android_stubs/libc_provider.cpp:190:int pthread_join(unsigned long t, void** r) {
+src/android_stubs/libc_provider.cpp:231:void* pthread_getspecific(void* k) {
+src/android_stubs/libc_provider.cpp:241:unsigned long pthread_self(void) {
+src/android_stubs/libc_provider.cpp:335:ssize_t readlink(const char* path, char* buf, size_t n) { static ssize_t (*g)(const char*, char*, size_t) = (ssize_t (*)(const char*, char*, size_t))resolve_real("readlink"); return g(path, buf, n); }
+src/android_stubs/libc_provider.cpp:598:long syscall(long n, ...) {
+src/android_stubs/libc_provider.cpp:651:int pthread_getschedparam(unsigned long t, int* policy, void* param) { static int (*g)(unsigned long, int*, void*) = (int (*)(unsigned long, int*, void*))resolve_real("pthread_getschedparam"); return g(t, policy, param); }
+src/android_stubs/libc_provider.cpp:653:int pthread_setschedparam(unsigned long t, int policy, const void* param) { static int (*g)(unsigned long, int, const void*) = (int (*)(unsigned long, int, const void*))resolve_real("pthread_setschedparam"); return g(t, policy, param); }
+src/android_stubs/libc_provider.cpp:656:int pthread_setname_np(unsigned long t, const char* n) { static int (*g)(unsigned long, const char*) = (int (*)(unsigned long, const char*))resolve_real("pthread_setname_np"); return g(t, n); }
+src/android_stubs/libc_provider.cpp:658:int pthread_getname_np(unsigned long t, char* b, size_t l) { static int (*g)(unsigned long, char*, size_t) = (int (*)(unsigned long, char*, size_t))resolve_real("pthread_getname_np"); return g(t, b, l); }
+src/android_stubs/libc_provider.cpp:684:int gethostname(char* n, size_t l) { static int (*g)(char*, size_t) = (int (*)(char*, size_t))resolve_real("gethostname"); return g(n, l); }
+src/android_stubs/libc_provider.cpp:686:void* getservbyname(const char* n, const char* p) { static void* (*g)(const char*, const char*) = (void* (*)(const char*, const char*))resolve_real("getservbyname"); return g(n, p); }
+src/android_stubs/libc_provider.cpp:688:void* getservbyport(int p, const char* n) { static void* (*g)(int, const char*) = (void* (*)(int, const char*))resolve_real("getservbyport"); return g(p, n); }
+src/android_stubs/libc_provider.cpp:690:void* getnetbyname(const char* n) { static void* (*g)(const char*) = (void* (*)(const char*))resolve_real("getnetbyname"); return g(n); }
+src/android_stubs/libc_provider.cpp:692:void* getnetbyaddr(unsigned int n, int t) { static void* (*g)(unsigned int, int) = (void* (*)(unsigned int, int))resolve_real("getnetbyaddr"); return g(n, t); }
+src/android_stubs/libc_provider.cpp:696:void* gethostbyaddr(const void* n, unsigned int t, int type) { static void* (*g)(const void*, unsigned int, int) = (void* (*)(const void*, unsigned int, int))resolve_real("gethostbyaddr"); return g(n, t, type); }
+src/android_stubs/libc_provider.cpp:698:void* gethostbyname(const char* n) { static void* (*g)(const char*) = (void* (*)(const char*))resolve_real("gethostbyname"); return g(n); }
+src/android_stubs/libc_provider.cpp:704:void* getprotobyname(const char* n) { static void* (*g)(const char*) = (void* (*)(const char*))resolve_real("getprotobyname"); return g(n); }
+src/android_stubs/libc_provider.cpp:706:void* getprotobynumber(int p) { static void* (*g)(int) = (void* (*)(int))resolve_real("getprotobynumber"); return g(p); }
+src/android_stubs/libc_provider.cpp:754:time_t mktime(struct tm* tm) { static time_t (*g)(struct tm*) = (time_t (*)(struct tm*))resolve_real("mktime"); return g(tm); }
+src/android_stubs/libc_provider.cpp:778:ssize_t send(int fd, const void* buf, size_t len, int flags) { static ssize_t (*g)(int, const void*, size_t, int) = (ssize_t (*)(int, const void*, size_t, int))resolve_real("send"); return g(fd, buf, len, flags); }
+src/android_stubs/libc_provider.cpp:780:ssize_t recv(int fd, void* buf, size_t len, int flags) { static ssize_t (*g)(int, void*, size_t, int) = (ssize_t (*)(int, void*, size_t, int))resolve_real("recv"); return g(fd, buf, len, flags); }
+src/android_stubs/libc_provider.cpp:782:ssize_t sendto(int fd, const void* buf, size_t len, int flags, const struct sockaddr* addr, unsigned int addrlen) { static ssize_t (*g)(int, const void*, size_t, int, const struct sockaddr*, unsigned int) = (ssize_t (*)(int, const void*, size_t, int, const struct sockaddr*, unsigned int))resolve_real("sendto"); return g(fd, buf, len, flags, addr, addrlen); }
+src/android_stubs/libc_provider.cpp:784:ssize_t recvfrom(int fd, void* buf, size_t len, int flags, struct sockaddr* addr, unsigned int* addrlen) { static ssize_t (*g)(int, void*, size_t, int, struct sockaddr*, unsigned int*) = (ssize_t (*)(int, void*, size_t, int, struct sockaddr*, unsigned int*))resolve_real("recvfrom"); return g(fd, buf, len, flags, addr, addrlen); }
+src/android_stubs/libc_provider_extra.cpp:134:long lseek(int fd, long off, int whence) {
+src/android_stubs/libc_provider_extra.cpp:139:long pread(int fd, void* buf, size_t n, long off) {
+src/android_stubs/libc_provider_extra.cpp:155:long pwrite(int fd, const void* buf, size_t n, long off) {
+src/android_stubs/libc_provider_extra.cpp:294:unsigned long getauxval(unsigned long type) {
+
+=== 1_8q 5.5 CLASS 5: FILE*/handle/struct translation ===
+src/android_stubs/libc_provider.cpp:396:    int r = g(translate_bionic_file(f), fmt, ap);
+src/android_stubs/libc_provider.cpp:409:int vfprintf(FILE* f, const char* fmt, va_list ap) { static int (*g)(FILE*, const char*, va_list) = (int (*)(FILE*, const char*, va_list))resolve_real("vfprintf"); return g(translate_bionic_file(f), fmt, ap); }
+src/android_stubs/libc_provider.cpp:435:int fputs(const char* s, FILE* f) { static int (*g)(const char*, FILE*) = (int (*)(const char*, FILE*))resolve_real("fputs"); return g(s, translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:437:int fputc(int c, FILE* f) { static int (*g)(int, FILE*) = (int (*)(int, FILE*))resolve_real("fputc"); return g(c, translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:439:int getc(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))resolve_real("getc"); return g(translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:441:int fgetc(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))resolve_real("fgetc"); return g(translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:443:int ungetc(int c, FILE* f) { static int (*g)(int, FILE*) = (int (*)(int, FILE*))resolve_real("ungetc"); return g(c, translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:449:// storage. translate_bionic_file() maps the three standard streams onto the
+src/android_stubs/libc_provider.cpp:453:extern "C" FILE* translate_bionic_file(FILE* f) {
+src/android_stubs/libc_provider.cpp:468:    return g(translate_bionic_file(f));
+src/android_stubs/libc_provider.cpp:471:int feof(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))resolve_real("feof"); return g(translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:473:int ferror(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))resolve_real("ferror"); return g(translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:475:int fseek(FILE* f, long o, int w) { static int (*g)(FILE*, long, int) = (int (*)(FILE*, long, int))resolve_real("fseek"); return g(translate_bionic_file(f), o, w); }
+src/android_stubs/libc_provider.cpp:477:long ftell(FILE* f) { static long (*g)(FILE*) = (long (*)(FILE*))resolve_real("ftell"); return g(translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:479:int fileno(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))resolve_real("fileno"); return g(translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:483:int fclose(FILE* f) { static int (*g)(FILE*) = (int (*)(FILE*))resolve_real("fclose"); return g(translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:485:size_t fread(void* b, size_t s, size_t n, FILE* f) { static size_t (*g)(void*, size_t, size_t, FILE*) = (size_t (*)(void*, size_t, size_t, FILE*))resolve_real("fread"); return g(b, s, n, translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:487:size_t fwrite(const void* b, size_t s, size_t n, FILE* f) { static size_t (*g)(const void*, size_t, size_t, FILE*) = (size_t (*)(const void*, size_t, size_t, FILE*))resolve_real("fwrite"); return g(b, s, n, translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:489:char* fgets(char* b, int n, FILE* f) { static char* (*g)(char*, int, FILE*) = (char* (*)(char*, int, FILE*))resolve_real("fgets"); return g(b, n, translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:491:int fseeko(FILE* f, off_t o, int w) { static int (*g)(FILE*, off_t, int) = (int (*)(FILE*, off_t, int))resolve_real("fseeko"); return g(translate_bionic_file(f), o, w); }
+src/android_stubs/libc_provider.cpp:493:off_t ftello(FILE* f) { static off_t (*g)(FILE*) = (off_t (*)(FILE*))resolve_real("ftello"); return g(translate_bionic_file(f)); }
+src/android_stubs/libc_provider.cpp:505:int setvbuf(FILE* f, char* b, int mode, size_t s) { static int (*g)(FILE*, char*, int, size_t) = (int (*)(FILE*, char*, int, size_t))resolve_real("setvbuf"); return g(translate_bionic_file(f), b, mode, s); }
+src/android_stubs/libc_provider_extra.cpp:689:    g((void*)translate_bionic_file((FILE*)stream));
+src/android_stubs/libc_provider_extra.cpp:700:    int r = g ? g((void*)translate_bionic_file((FILE*)stream), fmt, ap) : -1;
+src/android_stubs/libc_provider_extra.cpp:735:    return g(wc, (void*)translate_bionic_file((FILE*)stream));
+src/android_stubs/libc_provider_extra.cpp:740:    return g((void*)translate_bionic_file((FILE*)stream));
+src/android_stubs/libc_provider_extra.cpp:745:    return g(wc, (void*)translate_bionic_file((FILE*)stream));
+--- defer candidates (struct/handle class) ---
+src/android_stubs/libc_provider.cpp:236:int pthread_sigmask(int how, const void* s, void* o) {
+src/android_stubs/libc_provider.cpp:339:int stat(const char* path, void* buf) { static int (*g)(const char*, void*) = (int (*)(const char*, void*))resolve_real("stat"); return g(path, buf); }
+src/android_stubs/libc_provider.cpp:341:int lstat(const char* path, void* buf) { static int (*g)(const char*, void*) = (int (*)(const char*, void*))resolve_real("lstat"); return g(path, buf); }
+src/android_stubs/libc_provider.cpp:343:int fstat(int fd, void* buf) { static int (*g)(int, void*) = (int (*)(int, void*))resolve_real("fstat"); return g(fd, buf); }
+src/android_stubs/libc_provider.cpp:349:int setjmp(void* env, int save) {
+src/android_stubs/libc_provider.cpp:354:void longjmp(void* env, int val) {
+src/android_stubs/libc_provider.cpp:359:int _setjmp(void* env, int save) {
+src/android_stubs/libc_provider.cpp:364:void _longjmp(void* env, int val) {
+src/android_stubs/libc_provider_extra.cpp:336:void* opendir(const char* name) {
+src/android_stubs/libc_provider_extra.cpp:341:void* readdir(void* dir) {
+src/android_stubs/libc_provider_extra.cpp:346:int closedir(void* dir) {
+src/android_stubs/libc_provider_extra.cpp:425:int select(int nfds, void* rd, void* wr, void* ex, void* timeout) {
+src/android_stubs/libc_provider_extra.cpp:432:int sigaction(int sig, const void* act, void* old) {
+src/android_stubs/libc_provider_extra.cpp:442:int sigemptyset(void* set) {
+src/android_stubs/libc_provider_extra.cpp:447:int sigfillset(void* set) {
+
+=== 1_8q 5.6 __sF layout ===
+   901: 0000000000032ec0   456 OBJECT  GLOBAL DEFAULT   25 __sF
+   984: 0000000000032070     8 OBJECT  GLOBAL DEFAULT   24 stdin
+  1060: 0000000000032068     8 OBJECT  GLOBAL DEFAULT   24 stdout
+  1082: 0000000000032060     8 OBJECT  GLOBAL DEFAULT   24 stderr
+0000000000031fc0  0000014c00000006 R_X86_64_GLOB_DAT      0000000000032ec0 __sF@@LIBC + 0
+0000000000032060  0000014c00000001 R_X86_64_64            0000000000032ec0 __sF@@LIBC + 130
+0000000000032068  0000014c00000001 R_X86_64_64            0000000000032ec0 __sF@@LIBC + 98
+0000000000032070  0000014c00000001 R_X86_64_64            0000000000032ec0 __sF@@LIBC + 0
+
+=== 1_8q 5.7 modified-symbol offsets ===
+000000000000c190 T __strlen_chk
+000000000000c500 T __strchr_chk
+000000000000c7e0 T __strncpy_chk2
+000000000000e380 T pthread_create
+000000000000eb20 T pthread_once
+0000000000011c10 T readlink
+00000000000137e0 t translate_bionic_file
+0000000000013ad0 T fprintf
+0000000000013c70 T fputs
+0000000000013cf0 T fputc
+0000000000013ed0 T fflush
+0000000000014190 T fopen
+00000000000144d0 T fwrite
+0000000000015050 T setvbuf
+00000000000175e0 T syscall
+0000000000017ee0 T pthread_attr_setschedparam
+000000000001cbc0 T ioctl
+000000000001e150 T open
+000000000001f630 T fcntl
+000000000002bb40 T clearerr
+000000000002bfb0 T fscanf
+000000000002cd00 T strerror_r
+000000000002cdb0 T __gnu_strerror_r
+0000000000032ec0 B __sF
+
+=== 1_8q 5.8 libroblox stream offsets (__sF stride 0x98) ===
+0000000002c2b000 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x2d2b0>:
+ 2c2b000:	bc a7 ff ff 48       	mov    $0x48ffffa7,%esp
+ 2c2b005:	c7 83 98 00 00 00 00 	movl   $0x0,0x98(%rbx)
+ 2c2b00c:	00 00 00 
+ 2c2b00f:	c7 83 a0 00 00 00 ff 	movl   $0xffffffff,0xa0(%rbx)
+ 2c2b016:	ff ff ff 
+ 2c2b019:	be 98 00 00 00       	mov    $0x98,%esi
+ 2c2b01e:	48 03 35 3b b4 3c 04 	add    0x43cb43b(%rip),%rsi        # 6ff6460 <strncat@plt+0x534d00>
+ 2c2b025:	4c 8d 2d 04 4c 4c 04 	lea    0x44c4c04(%rip),%r13        # 70efc30 <__stop_ls_rbx_dyninit5@@Base+0x1e878>
+ 2c2b02c:	48 8d 15 5d 4c 4c 04 	lea    0x44c4c5d(%rip),%rdx        # 70efc90 <__stop_ls_rbx_dyninit5@@Base+0x1e8d8>
+ 2c2b033:	4c 89 ef             	mov    %r13,%rdi
+ 2c2b036:	e8 d5 03 00 00       	call   2c2b410 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x2d6c0>
+ 2c2b03b:	4c 8d 25 b6 47 4c 04 	lea    0x44c47b6(%rip),%r12        # 70ef7f8 <__stop_ls_rbx_dyninit5@@Base+0x1e440>
+ 2c2b042:	49 c7 44 24 38 00 00 	movq   $0x0,0x38(%r12)
+ 2c2b049:	00 00 
+ 2c2b04b:	4c 8d 3d 16 6c f1 03 	lea    0x3f16c16(%rip),%r15        # 6b41c68 <strncat@plt+0x80508>
+ 2c2b052:	49 8d 5f 18          	lea    0x18(%r15),%rbx
+ 2c2b056:	49 89 1c 24          	mov    %rbx,(%r12)
+ 2c2b05a:	49 83 c7 40          	add    $0x40,%r15
+ 2c2b05e:	4d 89 7c 24 08       	mov    %r15,0x8(%r12)
+ 2c2b063:	4d 8d 74 24 08       	lea    0x8(%r12),%r14
+ 2c2b068:	4c 89 f7             	mov    %r14,%rdi
+ 2c2b06b:	4c 89 ee             	mov    %r13,%rsi
+ 2c2b06e:	e8 4d a7 ff ff       	call   2c257c0 <Java_com_google_androidgamesdk_GameActivity_initializeNativeCode@@LIBROBLOX+0x27a70>
+ 2c2b073:	49 c7 84 24 90 00 00 	movq   $0x0,0x90(%r12)
+ 2c2b07a:	00 00 00 00 00 
+ 2c2b07f:	41 c7 84 24 98 00 00 	movl   $0xffffffff,0x98(%r12)
+ 2c2b086:	00 ff ff ff ff 
+ 2c2b08b:	be 30 01 00 00       	mov    $0x130,%esi
+ 2c2b090:	48 03 35 c9 b3 3c 04 	add    0x43cb3c9(%rip),%rsi        # 6ff6460 <strncat@plt+0x534d00>
+ 2c2b097:	4c 8d 2d fa 4b 4c 04 	lea    0x44c4bfa(%rip),%r13        # 70efc98 <__stop_ls_rbx_dyninit5@@Base+0x1e8e0>
+ 2c2b09e:	48                   	rex.W
+ 2c2b09f:	8d                   	.byte 0x8d
+
+=== 1_8q 5.9 deferred candidates imported by libroblox ===
+pthread_mutex_lock             IMPORTED
+pthread_cond_wait              IMPORTED
+pthread_cond_timedwait         IMPORTED
+pthread_attr_getstack          IMPORTED
+pthread_attr_setschedparam     IMPORTED
+stat                           IMPORTED
+lstat                          IMPORTED
+fstat                          IMPORTED
+select                         IMPORTED
+sigaction                      IMPORTED
+sigemptyset                    IMPORTED
+sigfillset                     IMPORTED
+opendir                        IMPORTED
+readdir                        IMPORTED
+closedir                       IMPORTED
+setjmp                         IMPORTED
+longjmp                        IMPORTED
+syscall                        IMPORTED
+
+=== 1_8q 5.10 openat/kill exported offsets ===
+0000000000022990 T kill
+000000000001e2b0 T openat
