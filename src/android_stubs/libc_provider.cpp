@@ -234,8 +234,15 @@ void* pthread_getspecific(void* k) {
 }
 
 int pthread_sigmask(int how, const void* s, void* o) {
+    // bionic LP64 sigset_t is 8 bytes; glibc reads/writes 128. Translate in
+    // both directions so a caller's 8-byte object is never overrun.
     static int (*g)(int, const void*, void*) = (int (*)(int, const void*, void*))resolve_real("pthread_sigmask");
-    return g(how, s, o);
+    unsigned long hs[16] = {0};
+    unsigned long ho[16] = {0};
+    if (s) hs[0] = *(const unsigned long*)s;
+    const int r = g(how, s ? (const void*)hs : 0, o ? (void*)ho : 0);
+    if (r == 0 && o) *(unsigned long*)o = ho[0];
+    return r;
 }
 
 unsigned long pthread_self(void) {

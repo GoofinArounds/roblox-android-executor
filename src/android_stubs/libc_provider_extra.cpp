@@ -429,9 +429,57 @@ int select(int nfds, void* rd, void* wr, void* ex, void* timeout) {
 
 // ---- signals / scheduling / terminal ----
 
+// Phase 1.8rst ABI audit (x86_64 / bionic LP64):
+//   stat/dirent/fd_set: identical bionic/glibc layout -> pass-through.
+//   pthread_mutex_t/cond_t/attr_t/rwlock_t: LP64 bionic reserves the same
+//     storage as glibc (40/48/56/56); every operation is forwarded, so the
+//     object is opaque host storage -> pass-through (no pointer->slot pool).
+//   sigset_t: bionic 8 bytes vs glibc 128 -> translated below.
+//   jmp_buf: bionic 88 vs glibc 200 -> BLOCKED; do not forward.
+union sigaction_handler_1_8rst {
+    void (*sa_handler)(int);
+    void (*sa_sigaction)(int, void*, void*);
+};
+
+struct bionic_sigaction_1_8rst {
+    int sa_flags;
+    sigaction_handler_1_8rst handler;
+    unsigned long sa_mask;      // bionic LP64 sigset_t (8 bytes)
+    void (*sa_restorer)(void);
+};
+
+struct host_sigaction_1_8rst {
+    sigaction_handler_1_8rst handler;
+    unsigned long sa_mask[16];  // glibc sigset_t (128 bytes)
+    int sa_flags;
+    int __pad;
+    void (*sa_restorer)(void);
+};
+
+static_assert(sizeof(bionic_sigaction_1_8rst) == 32, "bionic sigaction is 32 bytes");
+static_assert(sizeof(host_sigaction_1_8rst) == 152, "glibc sigaction is 152 bytes");
+
 int sigaction(int sig, const void* act, void* old) {
     static int (*g)(int, const void*, void*) = (int (*)(int, const void*, void*))resolve_real("sigaction");
-    return g(sig, act, old);
+    const bionic_sigaction_1_8rst* b = (const bionic_sigaction_1_8rst*)act;
+    bionic_sigaction_1_8rst* bo = (bionic_sigaction_1_8rst*)old;
+    host_sigaction_1_8rst h;
+    host_sigaction_1_8rst ho;
+    if (b) {
+        h.handler = b->handler;
+        h.sa_flags = b->sa_flags;
+        h.sa_restorer = b->sa_restorer;
+        for (int i = 0; i < 16; ++i) h.sa_mask[i] = 0;
+        h.sa_mask[0] = b->sa_mask;
+    }
+    const int r = g(sig, b ? &h : 0, bo ? &ho : 0);
+    if (r == 0 && bo) {
+        bo->handler = ho.handler;
+        bo->sa_flags = ho.sa_flags;
+        bo->sa_restorer = ho.sa_restorer;
+        bo->sa_mask = ho.sa_mask[0];
+    }
+    return r;
 }
 
 int sigaltstack(const void* ss, void* old) {
@@ -440,13 +488,14 @@ int sigaltstack(const void* ss, void* old) {
 }
 
 int sigemptyset(void* set) {
-    static int (*g)(void*) = (int (*)(void*))resolve_real("sigemptyset");
-    return g(set);
+    // bionic LP64 sigset_t is one 8-byte word; glibc's is 128 bytes.
+    if (set) *(unsigned long*)set = 0UL;
+    return 0;
 }
 
 int sigfillset(void* set) {
-    static int (*g)(void*) = (int (*)(void*))resolve_real("sigfillset");
-    return g(set);
+    if (set) *(unsigned long*)set = ~0UL;
+    return 0;
 }
 
 void (*signal(int sig, void (*handler)(int)))(int) {
