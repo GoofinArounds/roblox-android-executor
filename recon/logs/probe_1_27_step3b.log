@@ -1,0 +1,156 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "eglInitialize" not defined.
+Breakpoint 1 (eglInitialize) pending.
+Function "eglGetDisplay" not defined.
+Breakpoint 2 (eglGetDisplay) pending.
+Function "eglChooseConfig" not defined.
+Breakpoint 3 (eglChooseConfig) pending.
+Function "eglCreateContext" not defined.
+Breakpoint 4 (eglCreateContext) pending.
+Function "eglCreateWindowSurface" not defined.
+Breakpoint 5 (eglCreateWindowSurface) pending.
+Function "eglMakeCurrent" not defined.
+Breakpoint 6 (eglMakeCurrent) pending.
+Function "eglGetProcAddress" not defined.
+Breakpoint 7 (eglGetProcAddress) pending.
+Function "eglSwapBuffers" not defined.
+Breakpoint 8 (eglSwapBuffers) pending.
+Function "JNI_OnLoad" not defined.
+Breakpoint 9 (JNI_OnLoad) pending.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Breakpoint 9, 0x00007ffff0b685be in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_27 base=0x7fffeebc0000
+Breakpoint 10 at 0x7ffff183ce04
+Breakpoint 11 at 0x7ffff183ce38
+Breakpoint 12 at 0x7ffff183ce50
+Breakpoint 13 at 0x7ffff183ce6e
+Breakpoint 14 at 0x7ffff183ce86
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[driver] FAKE-SINGLETON: base=0x7fffeebc0000 obj=0x40e640 vtable=0x40e3c0 slot2=0x406fd0
+[stub] libandroid: ALooper_prepare(opts=1) -> 0x42dcf0 epoll=5 wake=6/7
+[stub] libandroid: ALooper_addFd looper=0x42dcf0 fd=8 ident=0x1 events=0x1 cb=(nil) data=(nil) -> 1
+[stub] libandroid: ALooper_forThread -> 0x42dcf0
+[driver] 1.26 STEP3-B looper=0x42dcf0 readfd=8 writefd=9 addFd=1 forThread=0x42dcf0
+[driver] V2InitWithParams non-null arg1: deviceModel=0x74000080 platform=0x74000090 version=0x74000030
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7ffff1864eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7ffff0cac035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7ffff79b3768, receiver=0x73000000, arg1=0x74000080)
+[New Thread 0x7fffae00f6c0 (LWP 67137) (id 2)]
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7ffff0c78f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[New Thread 0x7fffad80e6c0 (LWP 67138) (id 3)]
+[New Thread 0x7fffad00d6c0 (LWP 67139) (id 4)]
+[New Thread 0x7fffac80c6c0 (LWP 67140) (id 5)]
+[New Thread 0x7fffa7fff6c0 (LWP 67141) (id 6)]
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7ffff0f8e6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000010
+[1.10] driver: return nativeAppBridgeV2StartAppWithParams
+[1.10] driver: nativeAppBridgeStartLuaAppDM=0x7ffff0d28a6d
+[1.10] driver: call nativeAppBridgeStartLuaAppDM(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeStartLuaAppDM
+[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams=0x7ffff0fed488
+[driver] call UpdateSurfaceApp(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=(nil))
+[Thread 0x7fffac80c6c0 (LWP 67140) (id 5) exited]
+[New Thread 0x7fffa77fe6c0 (LWP 67142) (id 7)]
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[driver] return UpdateSurfaceApp rv=1515870810
+[driver] nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams=0x7ffff18383d9
+[driver] call UpdateSurfaceGame(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=0x76010008, extra=0x76010000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x76010000 -> token=0x76000011
+[driver] return UpdateSurfaceGame rv=1515870810
+[driver] nativeAppBridgeV2StartGameWithParam=0x7ffff18371b4
+[driver] call StartGameWithParam(env=0x7ffff79b3768, receiver=0x73000000, param=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000012
+[driver] return StartGameWithParam rv=1
+[driver] nativeAppBridgeV2ResumeGameWithPlatformParams=0x7ffff1838229
+[driver] call ResumeGameWithPlatformParams(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=0x76010008, extra=0x76010000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x76010000 -> token=0x76000013
+[driver] return ResumeGameWithPlatformParams rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnGameLoaded=0x7ffff18369bf
+[driver] call SendAppEventOnGameLoaded(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil))
+[driver] return SendAppEventOnGameLoaded rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnAppReady=0x7ffff1836d18
+[driver] call SendAppEventOnAppReady(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil), arg4=(nil))
+[driver] return SendAppEventOnAppReady rv=1515870810
+[driver] call SignalGameStreamingResolutionReady(fn=0x7ffff1842005)
+[driver] return SignalGameStreamingResolutionReady
+[driver] call TriggerAppConfigurationChanged(fn=0x7ffff184d3c8)
+[driver] return TriggerAppConfigurationChanged
+[driver] starting 10-tick frame loop
+[driver] tick 1 frameTimeNs=16666667
+[stub] jni: NewWeakGlobalRef obj=0xfe502b -> token=0x76000014
+[driver] tick 2 frameTimeNs=33333334
+[stub] jni: NewWeakGlobalRef obj=0x1fca056 -> token=0x76000015
+[driver] tick 3 frameTimeNs=50000001
+[stub] jni: NewWeakGlobalRef obj=0x2faf081 -> token=0x76000016
+[driver] tick 4 frameTimeNs=66666668
+[stub] jni: NewWeakGlobalRef obj=0x3f940ac -> token=0x76000017
+[driver] tick 5 frameTimeNs=83333335
+[stub] jni: NewWeakGlobalRef obj=0x4f790d7 -> token=0x76000018
+[driver] tick 6 frameTimeNs=100000002
+[stub] jni: NewWeakGlobalRef obj=0x5f5e102 -> token=0x76000019
+[driver] tick 7 frameTimeNs=116666669
+[stub] jni: NewWeakGlobalRef obj=0x6f4312d -> token=0x7600001a
+[driver] tick 8 frameTimeNs=133333336
+[stub] jni: NewWeakGlobalRef obj=0x7f28158 -> token=0x7600001b
+[driver] tick 9 frameTimeNs=150000003
+[stub] jni: NewWeakGlobalRef obj=0x8f0d183 -> token=0x7600001c
+[driver] tick 10 frameTimeNs=166666670
+[stub] jni: NewWeakGlobalRef obj=0x9ef21ae -> token=0x7600001d
+[driver] frame loop complete
+[driver] 1.27 STEP3 base=0x7fffeebc0000
+[driver] 1.27 STEP3 JavaVM slot @0x7739f60 = 0x40f2c0
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x7600001e
+[driver] 1.27 STEP3 weak token=0x7600001e
+[driver] 1.27 STEP3 built fake task=0x7fffffffd440 run=0x7ffff183ce04 payload=0x7600001e
+[driver] 1.27 STEP3 calling run directly
+=== 1_27 RUN ENTERED task=0x7fffffffd440
+=== 1_27 FLAGS at run: 0x7739e88=0 0x70aceb8=0
+=== 1_27 JNI +0xc8 (NewLocalRef) table=0x7fffae2e1888 target=0x7ffff0b8a240
+No symbol matches *(unsigned long*)($rax+0xc8).
+=== 1_27 JNI +0xf8 (GetObjectClass) table=0x7fffae2e1888 target=0x7ffff0b788da
+No symbol matches *(unsigned long*)($rax+0xf8).
+=== 1_27 JNI +0x108 (GetMethodID) table=0x7fffae2e1888 target=0x7ffff0b6e8ae
+No symbol matches *(unsigned long*)($r8+0x108).
+=== 1_27 CALLVOID callsite env=0x7ffff79b3768 obj=0x7600001e mid=0x71000680
+[driver] 1.27 STEP3 run returned
+[New Thread 0x7fffac80c6c0 (LWP 67143) (id 8)]
+[driver] 1.26 STEP4 pump spawned=1
+[pump] started
+[pump] exiting iters=50 events=0 dispatches=0
+[driver] 1.26 STEP4 pump joined iters=50 events=0 dispatches=0
+[Thread 0x7fffac80c6c0 (LWP 67143) (id 8) exited]
+[Thread 0x7fffa77fe6c0 (LWP 67142) (id 7) exited]
+[Thread 0x7fffad00d6c0 (LWP 67139) (id 4) exited]
+[Thread 0x7fffad80e6c0 (LWP 67138) (id 3) exited]
+[Thread 0x7fffae00f6c0 (LWP 67137) (id 2) exited]
+[Thread 0x7ffff79b3780 (LWP 67132) (id 1) exited]
+[Thread 0x7fffa7fff6c0 (LWP 67141) (id 6) exited]
+[New process 67132 (id 9)]
+[Inferior 1 (process 67132) exited normally]
+=== 1_27 EXITCODE=0 ===

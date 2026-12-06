@@ -1,0 +1,110 @@
+diff --git a/src/loader/main.cpp b/src/loader/main.cpp
+index b03f81e..b981115 100644
+--- a/src/loader/main.cpp
++++ b/src/loader/main.cpp
+@@ -13,6 +13,7 @@
+ #include <stdio.h>
+ #include <string>
+ #include <cstring>
++#include <cstdlib>
+ #include <execinfo.h>
+ #include <signal.h>
+ #include <unistd.h>
+@@ -367,6 +368,29 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
+     // Phase 1.26 STEP 3-B: prepare a real looper before any lifecycle call so
+     // that any libroblox ALooper_forThread() lookup during the chain finds one.
+     looper_bootstrap(handle);
++
++    // Phase 1.27 STEP 2: force the two globals that the 1.26 audit identified
++    // as gating the nativeScheduleOnFirstFrame storage path. 1.27 recon shows
++    // they are checked inside 0x6a558ae (a shared_ptr-style assign), not an
++    // enqueue/condvar routine, but this experiment is still the prompt's Path A
++    // control. Gated by RBX_1_27_FLAGS=1 so normal runs are unaffected.
++    if (const char* flags = getenv("RBX_1_27_FLAGS")) {
++        if (flags[0] == '1') {
++            void* sym = dlsym(
++                handle,
++                "Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent");
++            uintptr_t base = (sym != nullptr) ? (uintptr_t)sym - 0x1b121f0 : 0;
++            if (base != 0) {
++                *(volatile unsigned char*)(base + 0x7739e88) = 1;
++                *(volatile unsigned char*)(base + 0x70aceb8) = 1;
++                fprintf(stderr,
++                        "[driver] 1.27 STEP2 forced flags: 0x7739e88=%u 0x70aceb8=%u\n",
++                        (unsigned)*(volatile unsigned char*)(base + 0x7739e88),
++                        (unsigned)*(volatile unsigned char*)(base + 0x70aceb8));
++            }
++        }
++    }
++
+     if (full_chain) {
+         // Phase 1.25 Step 2: pass a real (non-null) jobject to
+         // V2InitWithParams. The 1.17+ chain passed nullptr for every arg, so
+@@ -567,6 +591,67 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
+         fprintf(stderr, "[driver] nativeScheduleOnFirstFrame not found via dlsym\n");
+     }
+ 
++    // Phase 1.27 STEP 3: direct invocation of the scheduler task's run wrapper.
++    // Recon shows 0x2c7ce04 is NOT a render entry; it is a JNI bridge:
++    //   1fa907a(&scope)            -> acquire JNIEnv (GetEnv/AttachCurrentThread)
++    //   env->NewLocalRef(+0x28)    -> materialise the weak-global frame object
++    //   env->GetObjectClass(obj)
++    //   env->GetMethodID(clazz, "run", "()V")
++    //   CallVoidMethod(env, obj, mid)
++    // There is no scheduler context to construct: 1fa907a returns a JNIEnv
++    // scope, and the JavaVM slot is 0x7739f60. Gated by RBX_1_27_DIRECT=1.
++    if (const char* direct = getenv("RBX_1_27_DIRECT")) {
++        if (direct[0] == '1') {
++            void* sym = dlsym(
++                handle,
++                "Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent");
++            uintptr_t base = (sym != nullptr) ? (uintptr_t)sym - 0x1b121f0 : 0;
++            fprintf(stderr, "[driver] 1.27 STEP3 base=0x%lx\n",
++                    (unsigned long)base);
++            if (base != 0) {
++                void** vm_slot = reinterpret_cast<void**>(base + 0x7739f60);
++                fprintf(stderr,
++                        "[driver] 1.27 STEP3 JavaVM slot @0x7739f60 = %p\n",
++                        *vm_slot);
++                if (*vm_slot == nullptr) {
++                    *vm_slot = ls::JniState::hostJavaVM();
++                    fprintf(stderr,
++                            "[driver] 1.27 STEP3 installed hostJavaVM=%p\n",
++                            *vm_slot);
++                }
++                using NewWeakFn = jweak (*)(JNIEnv, jobject);
++                auto new_weak =
++                    reinterpret_cast<NewWeakFn>(env->functions->slots[226]);
++                jweak tok =
++                    new_weak ? new_weak(env, ls::shim_shared_object()) : nullptr;
++                fprintf(stderr, "[driver] 1.27 STEP3 weak token=%p\n",
++                        (void*)tok);
++                // Layout from 1.26 audit: header +0x0, run +0x8, zeros +0x10,
++                // flags +0x18, refcount +0x20, payload/weak +0x28.
++                struct FakeTask {
++                    uint64_t header;
++                    void* run;
++                    uint64_t z10;
++                    uint64_t flags18;
++                    uint64_t refcount20;
++                    uint64_t payload28;
++                } task = {};
++                task.header = 0x00000000100000000ULL;
++                task.run = (void*)(base + 0x2c7ce04);
++                task.refcount20 = 1;
++                task.payload28 = (uint64_t)(uintptr_t)tok;
++                fprintf(stderr,
++                        "[driver] 1.27 STEP3 built fake task=%p run=%p payload=%p\n",
++                        (void*)&task, task.run, (void*)(uintptr_t)task.payload28);
++                using RunFn = void (*)(void*);
++                auto run_fn = reinterpret_cast<RunFn>(task.run);
++                fprintf(stderr, "[driver] 1.27 STEP3 calling run directly\n");
++                run_fn(&task);
++                fprintf(stderr, "[driver] 1.27 STEP3 run returned\n");
++            }
++        }
++    }
++
+     // Phase 1.26 STEP 4: run the looper pump for 5s after the frame loop and
+     // count dispatched fds. A dispatch requires libroblox to write to a fd it
+     // registered on this looper; with 3-B nothing is registered by libroblox,
