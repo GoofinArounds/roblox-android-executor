@@ -1,0 +1,20 @@
+=== 1_29 ENV HOST ===
+WAYLAND_DISPLAY=wayland-0
+DISPLAY=:0
+XDG_SESSION_TYPE=wayland
+XDG_RUNTIME_DIR=/run/user/1000
+--- DRI devices ---
+total 0
+drwxr-xr-x.  3 root root        100 Dec  6 02:18 .
+drwxr-xr-x. 21 root root       4660 Dec  6 02:18 ..
+drwxr-xr-x.  2 root root         80 Dec  6 02:18 by-path
+crw-rw----+  1 root video  226,   1 Dec  6 09:28 card1
+crw-rw-rw-.  1 root render 226, 128 Dec  6 02:18 renderD128
+--- system libEGL + libGLESv2 ---
+lrwxrwxrwx. 1 root root 15 Dec 31  1969 /usr/lib64/libEGL.so.1 -> libEGL.so.1.1.0
+lrwxrwxrwx. 1 root root 18 Dec 31  1969 /usr/lib64/libGLESv2.so.2 -> libGLESv2.so.2.1.0
+--- glvnd ---
+50_mesa.json
+--- mesa ---
+mesa-libEGL-26.3.1-2.fc45.x86_64
+mesa-libEGL-26.3.1-2.fc45.i686

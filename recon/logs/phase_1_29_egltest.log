@@ -1,0 +1,12 @@
+=== 1_29 STANDALONE EGL TEST (container) ===
+--- default platform ---
+eglInitialize = 1, 1.5
+exit=0
+--- EGL_PLATFORM=surfaceless ---
+eglInitialize = 1, 1.5
+exit=0
+--- EGL_PLATFORM=wayland ---
+eglInitialize = 1, 1.5
+exit=0
+--- env ---
+WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 XDG_SESSION_TYPE=wayland

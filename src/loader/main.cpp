@@ -686,6 +686,65 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
                 fprintf(stderr,
                         "[driver] 1.28 STEP2 EGL device ctor returned %p\n",
                         device);
+
+                // Phase 1.29 STEP 4: drive the device. Its vtable is a surface
+                // manager (slot +0x18 = eglSwapBuffers(display, surface)); the
+                // scene renderer itself lives elsewhere. So: confirm the real
+                // context is current, issue a real GL clear on the live pbuffer,
+                // then call the device's own present/swap entry. Gated by
+                // RBX_1_29_DRIVE=1.
+                if (const char* drive29 = getenv("RBX_1_29_DRIVE")) {
+                    if (drive29[0] == '1' && device != nullptr) {
+                        using EglGetCurrentContextFn = void* (*)(void);
+                        using GlClearColorFn = void (*)(float, float, float, float);
+                        using GlClearFn = void (*)(unsigned int);
+                        using GlGetErrorFn = unsigned int (*)(void);
+                        using EglSwapBuffersFn = unsigned int (*)(void*);
+
+                        void* eglsys = dlopen("libEGL.so.1", RTLD_LAZY | RTLD_LOCAL);
+                        void* glsys = dlopen("libGLESv2.so.2", RTLD_LAZY | RTLD_LOCAL);
+                        auto eglGetCurrentContext =
+                            eglsys ? (EglGetCurrentContextFn)dlsym(
+                                         eglsys, "eglGetCurrentContext")
+                                   : nullptr;
+                        auto glClearColor =
+                            glsys ? (GlClearColorFn)dlsym(glsys, "glClearColor")
+                                  : nullptr;
+                        auto glClear =
+                            glsys ? (GlClearFn)dlsym(glsys, "glClear") : nullptr;
+                        auto glGetError =
+                            glsys ? (GlGetErrorFn)dlsym(glsys, "glGetError")
+                                  : nullptr;
+
+                        void* cur = eglGetCurrentContext ? eglGetCurrentContext()
+                                                         : nullptr;
+                        void** vt = *reinterpret_cast<void***>(device);
+                        auto present = (vt != nullptr)
+                                           ? reinterpret_cast<EglSwapBuffersFn>(vt[3])
+                                           : nullptr;
+                        fprintf(stderr,
+                                "[driver] 1.29 STEP4 device=%p vptr=%p cur_ctx=%p present=%p\n",
+                                device, (void*)vt, cur, (void*)present);
+                        if (glClearColor && glClear) {
+                            glClearColor(0.10f, 0.20f, 0.30f, 1.0f);
+                            glClear(0x00004000u);  // GL_COLOR_BUFFER_BIT
+                            fprintf(stderr,
+                                    "[driver] 1.29 STEP4 glClear ok glerr=0x%x\n",
+                                    glGetError ? glGetError() : 0u);
+                        }
+                        if (present) {
+                            // Present the display/surface pair the ctor stored
+                            // on the device, three frames.
+                            for (int frame = 0; frame < 3; ++frame) {
+                                unsigned int r = present(device);
+                                fprintf(stderr,
+                                        "[driver] 1.29 STEP4 present frame=%d -> %u glerr=0x%x\n",
+                                        frame, r,
+                                        glGetError ? glGetError() : 0u);
+                            }
+                        }
+                    }
+                }
             }
         }
     }
