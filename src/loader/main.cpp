@@ -156,6 +156,26 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
         drive_steps(handle, env, kStartOnlySteps,
                     sizeof(kStartOnlySteps) / sizeof(kStartOnlySteps[0]));
     }
+
+    // Phase 1.19: fire the render kickoff, which Roblox's Java Activity calls
+    // after StartLuaAppDM. Without this, libroblox initializes but never
+    // attempts EGL. Signature: (JNIEnv*, jclass, jlong frameTimeNanos).
+    // Confirmed by disasm: rdi used as JNIEnv, rdx passed through to JNI call,
+    // rcx/r8/r9 not used as parameters.
+    void* sched_sym = dlsym(handle,
+        "Java_com_roblox_engine_jni_NativeGLInterface_nativeScheduleOnFirstFrame");
+    if (sched_sym != nullptr) {
+        using ScheduleFn = void (*)(JNIEnv, jclass, jlong);
+        auto fn_sched = reinterpret_cast<ScheduleFn>(sched_sym);
+        const jobject receiver = ls::shim_shared_object();
+        fprintf(stderr, "[driver] nativeScheduleOnFirstFrame=%p\n", (void*)fn_sched);
+        fprintf(stderr, "[driver] call nativeScheduleOnFirstFrame(env=%p, receiver=%p, frameTimeNs=16666667)\n",
+                static_cast<void*>(env), (void*)receiver);
+        fn_sched(env, receiver, (jlong)16666667);
+        fprintf(stderr, "[driver] return nativeScheduleOnFirstFrame\n");
+    } else {
+        fprintf(stderr, "[driver] nativeScheduleOnFirstFrame not found via dlsym\n");
+    }
 }
 
 // Phase 1.16: synthetic singleton of the correct type for 0x73dc000.
