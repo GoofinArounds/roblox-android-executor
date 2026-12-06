@@ -164,7 +164,7 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
 //   slot2 (+0x10): returns a valid pointer (used at 2c79c7c: mov (%rdi),%rax)
 //   slot21 (+0xa8): executable no-op (used at 2c79c83: call *0xa8(%rax))
 struct FakeVtable {
-    void* slots[24];
+    void* slots[64];
 };
 
 static unsigned char fake_singleton_obj[0xa8] __attribute__((aligned(16))) = {0};
@@ -186,12 +186,16 @@ static void install_fake_singleton(void* handle) {
     // slot2 return object needs a valid vtable too (it gets dereferenced after slot2 returns)
     *(void**)fake_slot2_ret_obj = (void*)&fake_slot2_ret_vtable;
     fake_slot2_ret_vtable.slots[2] = (void*)&fake_slot2_stub;   // +0x10 (return valid ptr)
+    fake_slot2_ret_vtable.slots[3] = (void*)&fake_slot20_noop;  // +0x18
+    fake_slot2_ret_vtable.slots[20] = (void*)&fake_slot20_noop; // +0xa0
     fake_slot2_ret_vtable.slots[21] = (void*)&fake_slot21_noop; // +0xa8
+    fake_slot2_ret_vtable.slots[40] = (void*)&fake_slot20_noop; // +0x140
 
-    // singleton vtable: slot2 returns synthetic object; slot20/21/22 are defensive no-ops
+    // singleton vtable: slot2 returns synthetic object; slot20/21/22/40 are defensive no-ops
     fake_singleton_vtable.slots[2] = (void*)&fake_slot2_stub;   // +0x10
     fake_singleton_vtable.slots[20] = (void*)&fake_slot20_noop; // +0xa0
     fake_singleton_vtable.slots[21] = (void*)&fake_slot21_noop; // +0xa8
+    fake_singleton_vtable.slots[40] = (void*)&fake_slot20_noop; // +0x140
 
     *(void**)fake_singleton_obj = (void*)&fake_singleton_vtable;
 
