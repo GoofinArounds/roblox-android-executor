@@ -1,0 +1,21 @@
+=== 1_32 STATIC install-path exclusivity ===
+-- slot 0x7265650 writers/readers --
+ 23d0e7f:	48 89 05 ca 47 e9 04 	mov    %rax,0x4e947ca(%rip)        # 7265650 <__stop_ls_rbx_dyninit5@@Base+0x194298>
+ 23d2095:	ff 15 b5 35 e9 04    	call   *0x4e935b5(%rip)        # 7265650 <__stop_ls_rbx_dyninit5@@Base+0x194298>
+-- installer 0x23d0e78 refs --
+ 23d0a6f:	48 8d 05 02 04 00 00 	lea    0x402(%rip),%rax        # 23d0e78 <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2StartAppWithParams@@LIBROBLOX+0x27ba>
+ 23d0e78:	48 8d 05 6a fe db 02 	lea    0x2dbfe6a(%rip),%rax        # 5190ce9 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba82f>
+-- once flag 0x73eb7e8 refs --
+ 23d0a7d:	48 8d 3d 64 ad 01 05 	lea    0x501ad64(%rip),%rdi        # 73eb7e8 <__stop_ls_rbx_dyninit5@@Base+0x31a430>
+-- method 0x23d09d0 refs (should be vtable only) --
+ 23d09d0:	55                   	push   %rbp
+-- task ctor 0x215aa8e refs --
+ 20eef09:	e8 80 bb 06 00       	call   215aa8e <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x6ea59>
+ 215aa8e:	55                   	push   %rbp
+ 5ee4417:	e8 72 66 27 fc       	call   215aa8e <Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2InitWithParams@@LIBROBLOX+0x6ea59>
+-- task vtable 0x6f69f98 refs --
+ 215aab6:	48 8d 05 db f4 e0 04 	lea    0x4e0f4db(%rip),%rax        # 6f69f98 <strncat@plt+0x4a8838>
+ 5ee3fba:	48 8d 05 d7 5f 08 01 	lea    0x1085fd7(%rip),%rax        # 6f69f98 <strncat@plt+0x4a8838>
+-- does the StartAppWithParams export body reference the install path? --
+0
+(0 = no reference)

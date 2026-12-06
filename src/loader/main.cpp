@@ -174,7 +174,7 @@ const DriverStep kFullStartupSteps[] = {
 };
 
 void drive_steps(void* handle, JNIEnv env, const DriverStep* steps, size_t count,
-                 jobject v2_init_arg1 = nullptr) {
+                 jobject v2_init_arg1 = nullptr, jobject v2_start_arg1 = nullptr) {
     const jobject receiver = ls::shim_shared_object();
     fprintf(stderr, "[1.10] driver: path=A (exported Java_* symbols)\n");
     for (size_t i = 0; i < count; ++i) {
@@ -195,6 +195,14 @@ void drive_steps(void* handle, JNIEnv env, const DriverStep* steps, size_t count
         if (v2_init_arg1 != nullptr &&
             std::strcmp(step.label, "nativeAppBridgeV2InitWithParams") == 0) {
             arg1 = v2_init_arg1;
+        }
+        // Phase 1.32 STEP 2: optionally pass a non-null params object to
+        // StartAppWithParams. Its entry (0x23ce6be) moves arg1 (rdx) to r14 and
+        // calls GetObjectClass(env, arg1) via slot 0xf8; with nullptr our shim
+        // returns nullptr. Opt-in only (RBX_1_32_NONNULL); default unchanged.
+        if (v2_start_arg1 != nullptr &&
+            std::strcmp(step.label, "nativeAppBridgeV2StartAppWithParams") == 0) {
+            arg1 = v2_start_arg1;
         }
         fprintf(stderr, "[1.10] driver: call %s(env=%p, receiver=%p, arg1=%p)\n", step.label,
                 static_cast<void*>(env), receiver, (void*)arg1);
@@ -406,8 +414,19 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
         fprintf(stderr,
                 "[driver] V2InitWithParams non-null arg1: deviceModel=%p platform=%p version=%p\n",
                 (void*)device_model, (void*)platform_name, (void*)app_version);
+        // Phase 1.32 STEP 2: opt-in non-null params object for
+        // StartAppWithParams. Case A: a distinct non-null object token; the
+        // shim's GetObjectClass returns a synthetic class for any non-null
+        // object token, so no real Java class is required.
+        jobject start_params = nullptr;
+        if (std::getenv("RBX_1_32_NONNULL") != nullptr) {
+            start_params = reinterpret_cast<jobject>(static_cast<uintptr_t>(0x73000010u));
+            fprintf(stderr, "[driver] 1.32 StartAppWithParams non-null params=%p\n",
+                    static_cast<void*>(start_params));
+        }
         drive_steps(handle, env, kFullStartupSteps,
-                    sizeof(kFullStartupSteps) / sizeof(kFullStartupSteps[0]), device_model);
+                    sizeof(kFullStartupSteps) / sizeof(kFullStartupSteps[0]),
+                    device_model, start_params);
     } else {
         drive_steps(handle, env, kStartOnlySteps,
                     sizeof(kStartOnlySteps) / sizeof(kStartOnlySteps[0]));
