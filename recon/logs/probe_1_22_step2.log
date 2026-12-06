@@ -1,0 +1,53 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "pthread_setname_np" not defined.
+Breakpoint 1 (pthread_setname_np) pending.
+Breakpoint 2 (pthread_create) pending.
+Function "pthread_create" not defined.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+=== 1_22 ST2 THREAD-NAME rdi=0x7ffff79b3780 rsi(name)=Main
+=== 1_22 ST2 THREAD-NAME rdi=0x7ffff79b3780 rsi(name)=Main
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[driver] FAKE-SINGLETON: base=0x7fffeebc0000 obj=0x40c600 vtable=0x40c380 slot2=0x405420
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7ffff1864eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7ffff79b3768, receiver=0x73000000)
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7ffff0cac035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7ffff79b3768, receiver=0x73000000)
+=== 1_22 ST2 THREAD-CREATE rdi=0x7fffffffc948 rsi(attr)=0x0 rdx(start_routine)=0x7ffff0ba01af rcx(arg)=0x7fffae6c1580
+=== 1_22 ST2 THREAD-CREATE rdi=0x7fffffffc948 rsi(attr)=0x0 rdx(start_routine)=0x7ffff0ba01af rcx(arg)=0x7fffae6c1580
+[New Thread 0x7fffae00f6c0 (LWP 206511) (id 2)]
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7ffff0c78f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7ffff79b3768, receiver=0x73000000)
+[Switching to thread 2 (Thread 0x7fffae00f6c0 (LWP 206511))]
+=== 1_22 ST2 THREAD-CREATE rdi=0x7fffaf002678 rsi(attr)=0x0 rdx(start_routine)=0x7ffff4c642eb rcx(arg)=0x7fffaf500140
+=== 1_22 ST2 THREAD-CREATE rdi=0x7fffaf002678 rsi(attr)=0x0 rdx(start_routine)=0x7ffff4c642eb rcx(arg)=0x7fffaf500140
+[New Thread 0x7fffad80e6c0 (LWP 206512) (id 3)]
+=== 1_22 ST2 THREAD-CREATE rdi=0x7fffaf1d0428 rsi(attr)=0x0 rdx(start_routine)=0x7ffff1881e90 rcx(arg)=0x7fffaf1d0400
+=== 1_22 ST2 THREAD-CREATE rdi=0x7fffaf1d0428 rsi(attr)=0x0 rdx(start_routine)=0x7ffff1881e90 rcx(arg)=0x7fffaf1d0400
+[New Thread 0x7fffad00d6c0 (LWP 206513) (id 4)]
+=== 1_22 ST2 THREAD-CREATE rdi=0x7fffae00e6c8 rsi(attr)=0x0 rdx(start_routine)=0x7ffff5566a3c rcx(arg)=0x7fffaeea7b00
+[Switching to thread 4 (Thread 0x7fffad00d6c0 (LWP 206513))]
+=== 1_22 ST2-AT-EXIT ===
+=== 1_22 ST2 THREAD-NAME rdi=0x7fffad00d6c0 rsi(name)=EventIngest TimerThread
+=== 1_22 ST2 THREAD-NAME rdi=0x7fffad00d6c0 rsi(name)=EventIngest TimerThread
+[Switching to thread 2 (Thread 0x7fffae00f6c0 (LWP 206511))]
+  Id   Target Id                                 Frame 
+  1    Thread 0x7ffff79b3780 (LWP 206506) "Main" 0x00007ffff7b28f0d in syscall () from /lib64/libc.so.6
+* 2    Thread 0x7fffae00f6c0 (LWP 206511) "Main" 0x00007ffff7aa5e7f in pthread_create@GLIBC_2.2.5 () from /lib64/libc.so.6
+  3    Thread 0x7fffad80e6c0 (LWP 206512) "Main" 0x00007ffff7aae332 in __syscall_cancel_arch () from /lib64/libc.so.6
+  4    Thread 0x7fffad00d6c0 (LWP 206513) "Main" 0x00007ffff7aacd8d in pthread_setname_np@GLIBC_2.12 () from /lib64/libc.so.6
+=== 1_22 ST2 THREAD-CREATE rdi=0x7fffae00e6c8 rsi(attr)=0x0 rdx(start_routine)=0x7ffff5566a3c rcx(arg)=0x7fffaeea7b00
+[New Thread 0x7fffac80c6c0 (LWP 206514) (id 5)]
+[Switching to thread 5 (Thread 0x7fffac80c6c0 (LWP 206514))]

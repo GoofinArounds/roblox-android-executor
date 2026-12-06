@@ -1,0 +1,88 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "eglChooseConfig" not defined.
+Breakpoint 1 (eglChooseConfig) pending.
+Function "eglCreateContext" not defined.
+Breakpoint 2 (eglCreateContext) pending.
+Function "eglCreatePbufferSurface" not defined.
+Breakpoint 3 (eglCreatePbufferSurface) pending.
+Function "eglCreateWindowSurface" not defined.
+Breakpoint 4 (eglCreateWindowSurface) pending.
+Function "eglDestroyContext" not defined.
+Breakpoint 5 (eglDestroyContext) pending.
+Function "eglDestroySurface" not defined.
+Breakpoint 6 (eglDestroySurface) pending.
+Function "eglGetConfigAttrib" not defined.
+Breakpoint 7 (eglGetConfigAttrib) pending.
+Function "eglGetCurrentContext" not defined.
+Breakpoint 8 (eglGetCurrentContext) pending.
+Function "eglGetDisplay" not defined.
+Breakpoint 9 (eglGetDisplay) pending.
+Function "eglGetError" not defined.
+Breakpoint 10 (eglGetError) pending.
+Function "eglGetProcAddress" not defined.
+Breakpoint 11 (eglGetProcAddress) pending.
+Function "eglInitialize" not defined.
+Breakpoint 12 (eglInitialize) pending.
+Function "eglMakeCurrent" not defined.
+Breakpoint 13 (eglMakeCurrent) pending.
+Function "eglQuerySurface" not defined.
+Breakpoint 14 (eglQuerySurface) pending.
+Function "eglSwapBuffers" not defined.
+Breakpoint 15 (eglSwapBuffers) pending.
+Function "eglSwapInterval" not defined.
+Breakpoint 16 (eglSwapInterval) pending.
+Function "eglTerminate" not defined.
+Breakpoint 17 (eglTerminate) pending.
+No breakpoints made.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[driver] FAKE-SINGLETON: base=0x7fffeebc0000 obj=0x40c600 vtable=0x40c380 slot2=0x405420
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7ffff1864eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7ffff79b3768, receiver=0x73000000)
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7ffff0cac035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7ffff79b3768, receiver=0x73000000)
+[New Thread 0x7fffae00f6c0 (LWP 206111) (id 2)]
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7ffff0c78f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7ffff79b3768, receiver=0x73000000)
+[New Thread 0x7fffad80e6c0 (LWP 206112) (id 3)]
+[New Thread 0x7fffad00d6c0 (LWP 206113) (id 4)]
+[New Thread 0x7fffac80c6c0 (LWP 206114) (id 5)]
+[New Thread 0x7fffa7fff6c0 (LWP 206115) (id 6)]
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7ffff0f8e6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x7ffff79b3768, receiver=0x73000000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[1.10] driver: return nativeAppBridgeV2StartAppWithParams
+[1.10] driver: nativeAppBridgeStartLuaAppDM=0x7ffff0d28a6d
+[1.10] driver: call nativeAppBridgeStartLuaAppDM(env=0x7ffff79b3768, receiver=0x73000000)
+[Thread 0x7fffac80c6c0 (LWP 206114) (id 5) exited]
+[New Thread 0x7fffa77fe6c0 (LWP 206116) (id 7)]
+[1.10] driver: return nativeAppBridgeStartLuaAppDM
+[driver] nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams=0x7ffff18383d9
+[driver] call UpdateSurfaceGame(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=(nil), extra=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[driver] return UpdateSurfaceGame rv=1515870810
+[driver] nativeScheduleOnFirstFrame=0x7ffff1838deb
+[driver] call nativeScheduleOnFirstFrame(env=0x7ffff79b3768, receiver=0x73000000, frameTimeNs=16666667)
+[driver] return nativeScheduleOnFirstFrame
+recon/logs/probe_1_22_step1.gdb:135: Error in sourced command file:
+Couldn't read debug register: No such process.
+[Thread 0x7fffa7fff6c0 (LWP 206115) (id 6) exited]
+[Thread 0x7fffad00d6c0 (LWP 206113) (id 4) exited]
+[Thread 0x7fffad80e6c0 (LWP 206112) (id 3) exited]
+[Thread 0x7fffae00f6c0 (LWP 206111) (id 2) exited]
+[Thread 0x7ffff79b3780 (LWP 206108) (id 1) exited]

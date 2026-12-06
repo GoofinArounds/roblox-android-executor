@@ -157,29 +157,34 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
                     sizeof(kStartOnlySteps) / sizeof(kStartOnlySteps[0]));
     }
 
-    // Phase 1.21: announce the surface to libroblox — the missing render trigger.
-    // Roblox's Activity calls UpdateSurfaceAppWithPlatformParams when the SurfaceView
-    // attaches. Without this, libroblox never attempts EGL.
-    // Signature from disasm (0x242d488): (JNIEnv*, jclass, jobject surface, jstring platformParams)
-    //   rdi=env, rsi=jclass, rdx=3rd arg→r15 (surface pointer), rcx=4th arg→rbx (platform params)
-    void* surface_sym = dlsym(handle,
-        "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams");
-    if (surface_sym != nullptr) {
-        using UpdateSurfFn = int (*)(JNIEnv, jclass, jobject, jstring);
-        auto fn_surf = reinterpret_cast<UpdateSurfFn>(surface_sym);
+    // Phase 1.22 Step 1: test UpdateSurfaceGame as an alternative render trigger.
+    // Signature from disasm (0x2c783d9): (JNIEnv*, jclass, jobject surface, jobject platformParams, jobject extra)
+    //   rdi=env, rsi=jclass, rdx=arg3→r12 (surface), rcx=arg4→rbx (platformParams), r8=arg5→r15 (extra)
+    void* game_sym = dlsym(handle,
+        "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams");
+    if (game_sym != nullptr) {
+        using UpdateGameFn = int (*)(JNIEnv, jclass, jobject, jobject, jobject);
+        auto fn_game = reinterpret_cast<UpdateGameFn>(game_sym);
         const jobject receiver = ls::shim_shared_object();
-        // Use our fake ANativeWindow token as surface, nullptr as platform params
         jobject fake_surface = (jobject)0x75000000ULL;
-        jstring fake_params = nullptr;
-        fprintf(stderr, "[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams=%p\n",
-                (void*)fn_surf);
-        fprintf(stderr, "[driver] call UpdateSurfaceApp(env=%p, receiver=%p, surface=%p, params=%p)\n",
-                static_cast<void*>(env), (void*)receiver, (void*)fake_surface, (void*)fake_params);
-        int rv = fn_surf(env, (jclass)receiver, fake_surface, fake_params);
-        fprintf(stderr, "[driver] return UpdateSurfaceApp rv=%d\n", rv);
+        jobject fake_params = nullptr;
+        jobject fake_extra = nullptr;
+        fprintf(stderr, "[driver] nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams=%p\n",
+                (void*)fn_game);
+        fprintf(stderr, "[driver] call UpdateSurfaceGame(env=%p, receiver=%p, surface=%p, params=%p, extra=%p)\n",
+                static_cast<void*>(env), (void*)receiver, (void*)fake_surface, (void*)fake_params, (void*)fake_extra);
+        int rv = fn_game(env, (jclass)receiver, fake_surface, fake_params, fake_extra);
+        fprintf(stderr, "[driver] return UpdateSurfaceGame rv=%d\n", rv);
     } else {
-        fprintf(stderr, "[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams not found via dlsym\n");
+        fprintf(stderr, "[driver] nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams not found via dlsym\n");
     }
+
+    // Phase 1.21: announce the surface to libroblox — SKIPPED for Step 1
+    // UpdateSurfaceApp caused UPDATE-CRASH in 1.20; testing UpdateSurfaceGame alone first.
+    //
+    // void* surface_sym = dlsym(handle,
+    //     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams");
+    // ...
 
     // Phase 1.20b: try SendAppEventOnAppReady — signals app is ready to render.
     // Signature from disasm (0x2c76d18): uses rcx, r8, r9 as args 3-5 (6 args total).
