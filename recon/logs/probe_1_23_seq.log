@@ -1,0 +1,108 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "eglChooseConfig" not defined.
+Breakpoint 1 (eglChooseConfig) pending.
+Breakpoint 2 (eglCreateContext) pending.
+Function "eglCreateContext" not defined.
+Breakpoint 3 (eglCreatePbufferSurface) pending.
+Function "eglCreatePbufferSurface" not defined.
+Breakpoint 4 (eglCreateWindowSurface) pending.
+Function "eglCreateWindowSurface" not defined.
+Breakpoint 5 (eglDestroyContext) pending.
+Function "eglDestroyContext" not defined.
+Breakpoint 6 (eglDestroySurface) pending.
+Function "eglDestroySurface" not defined.
+Function "eglGetConfigAttrib" not defined.
+Breakpoint 7 (eglGetConfigAttrib) pending.
+Function "eglGetCurrentContext" not defined.
+Breakpoint 8 (eglGetCurrentContext) pending.
+Function "eglGetDisplay" not defined.
+Breakpoint 9 (eglGetDisplay) pending.
+Function "eglGetError" not defined.
+Breakpoint 10 (eglGetError) pending.
+Function "eglGetProcAddress" not defined.
+Breakpoint 11 (eglGetProcAddress) pending.
+Function "eglInitialize" not defined.
+Breakpoint 12 (eglInitialize) pending.
+Function "eglMakeCurrent" not defined.
+Breakpoint 13 (eglMakeCurrent) pending.
+Function "eglQuerySurface" not defined.
+Breakpoint 14 (eglQuerySurface) pending.
+Function "eglSwapBuffers" not defined.
+Breakpoint 15 (eglSwapBuffers) pending.
+Function "eglSwapInterval" not defined.
+Breakpoint 16 (eglSwapInterval) pending.
+Function "eglTerminate" not defined.
+Breakpoint 17 (eglTerminate) pending.
+No breakpoints made.
+Function "pthread_create" not defined.
+Breakpoint 18 (pthread_create) pending.
+Function "pthread_setname_np" not defined.
+Breakpoint 19 (pthread_setname_np) pending.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+=== 1_23 THREAD-NAME rdi=0x7ffff79b3780 rsi(name)=Main
+=== 1_23 THREAD-NAME rdi=0x7ffff79b3780 rsi(name)=Main
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[driver] FAKE-SINGLETON: base=0x7fffeebc0000 obj=0x40d600 vtable=0x40d380 slot2=0x406690
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7ffff1864eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7ffff79b3768, receiver=0x73000000)
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7ffff0cac035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7ffff79b3768, receiver=0x73000000)
+=== 1_23 THREAD-CREATE rdi=0x7fffffffc948 rsi(attr)=0x0 rdx(start_routine)=0x7ffff0ba01af rcx(arg)=0x7fffae6c1580
+=== 1_23 THREAD-CREATE rdi=0x7fffffffc948 rsi(attr)=0x0 rdx(start_routine)=0x7ffff0ba01af rcx(arg)=0x7fffae6c1580
+[New Thread 0x7fffae00f6c0 (LWP 212845) (id 2)]
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7ffff0c78f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7ffff79b3768, receiver=0x73000000)
+[Switching to thread 2 (Thread 0x7fffae00f6c0 (LWP 212845))]
+=== 1_23 ST1-AT-STOP ===
+=== 1_23 THREAD-CREATE rdi=0x7fffaf002678 rsi(attr)=0x0 rdx(start_routine)=0x7ffff4c642eb rcx(arg)=0x7fffaf500140
+=== 1_23 THREAD-CREATE rdi=0x7fffaf002678 rsi(attr)=0x0 rdx(start_routine)=0x7ffff4c642eb rcx(arg)=0x7fffaf500140
+[New Thread 0x7fffad80e6c0 (LWP 212846) (id 3)]
+=== 1_23 THREAD-CREATE rdi=0x7fffaf1d0428 rsi(attr)=0x0 rdx(start_routine)=0x7ffff1881e90 rcx(arg)=0x7fffaf1d0400
+=== 1_23 THREAD-CREATE rdi=0x7fffaf1d0428 rsi(attr)=0x0 rdx(start_routine)=0x7ffff1881e90 rcx(arg)=0x7fffaf1d0400
+[New Thread 0x7fffad00d6c0 (LWP 212847) (id 4)]
+=== 1_23 THREAD-CREATE rdi=0x7fffae00e6c8 rsi(attr)=0x0 rdx(start_routine)=0x7ffff5566a3c rcx(arg)=0x7fffaeea7b00
+[Switching to thread 4 (Thread 0x7fffad00d6c0 (LWP 212847))]
+rdi            0x7fffad00d6c0      140736095901376
+rsi            0x7fffaef33d40      140736128564544
+rdx            0x0                 0
+rcx            0x0                 0
+rax            0x7fffad00d6c0      140736095901376
+rip            0x7fffeeb76c60      0x7fffeeb76c60 <pthread_setname_np>
+=== 1_23 THREAD-NAME rdi=0x7fffad00d6c0 rsi(name)=EventIngest TimerThread
+=== 1_23 THREAD-NAME rdi=0x7fffad00d6c0 rsi(name)=EventIngest TimerThread
+[Switching to thread 2 (Thread 0x7fffae00f6c0 (LWP 212845))]
+=== 1_23 ST1-RIP-BASE = 0x8ee5e7f
+=== 1_23 THREAD-CREATE rdi=0x7fffae00e6c8 rsi(attr)=0x0 rdx(start_routine)=0x7ffff5566a3c rcx(arg)=0x7fffaeea7b00
+[New Thread 0x7fffac80c6c0 (LWP 212848) (id 5)]
+[Switching to thread 5 (Thread 0x7fffac80c6c0 (LWP 212848))]
+#0  0x00007fffeeb6c380 in pthread_create () from build/android_stubs/libc.so
+#1  0x00007ffff0ba5bd9 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0ba5b25 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff19bdb3b in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff4a25431 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff4a1ec0f in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff0bdfc7f in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#7  0x00007ffff5566ac2 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#8  0x00007ffff7aa5c42 in start_thread () from /lib64/libc.so.6
+#9  0x00007ffff7b2b19c in __clone3 () from /lib64/libc.so.6
+=== 1_23 THREAD-CREATE rdi=0x7fffac80b650 rsi(attr)=0x0 rdx(start_routine)=0x7ffff0ba6f02 rcx(arg)=0x7fffaf9f03e0
+=== 1_23 THREAD-CREATE rdi=0x7fffac80b650 rsi(attr)=0x0 rdx(start_routine)=0x7ffff0ba6f02 rcx(arg)=0x7fffaf9f03e0
+[New Thread 0x7fffa7fff6c0 (LWP 212849) (id 6)]
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7ffff0f8e6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x7ffff79b3768, receiver=0x73000000)
+[Thread 0x7fffac80c6c0 (LWP 212848) (id 5) exited]
+[Switching to thread 6 (Thread 0x7fffa7fff6c0 (LWP 212849))]

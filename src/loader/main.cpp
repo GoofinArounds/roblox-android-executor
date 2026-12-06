@@ -157,9 +157,13 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
                     sizeof(kStartOnlySteps) / sizeof(kStartOnlySteps[0]));
     }
 
-    // Phase 1.22 Step 1: test UpdateSurfaceGame as an alternative render trigger.
-    // Signature from disasm (0x2c783d9): (JNIEnv*, jclass, jobject surface, jobject platformParams, jobject extra)
-    //   rdi=env, rsi=jclass, rdx=arg3→r12 (surface), rcx=arg4→rbx (platformParams), r8=arg5→r15 (extra)
+    // Phase 1.23 Track A: natural Android lifecycle sequence.
+    // All calls go through libroblox's Activity callback chain in real Android.
+    // Sequence: UpdateSurfaceGame → StartGameWithParam → ResumeGameWithPlatformParams
+    // → SendAppEventOnGameLoaded → SendAppEventOnAppReady → ScheduleOnFirstFrame.
+    // Signatures confirmed by disasm:
+
+    // Step 1: UpdateSurfaceGameWithPlatformParams (JNIEnv*, jclass, jobject surface, jobject platformParams, jobject extra)
     void* game_sym = dlsym(handle,
         "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams");
     if (game_sym != nullptr) {
@@ -179,34 +183,86 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
         fprintf(stderr, "[driver] nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams not found via dlsym\n");
     }
 
-    // Phase 1.21: announce the surface to libroblox — SKIPPED for Step 1
-    // UpdateSurfaceApp caused UPDATE-CRASH in 1.20; testing UpdateSurfaceGame alone first.
-    //
-    // void* surface_sym = dlsym(handle,
-    //     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams");
-    // ...
+    // Step 2: StartGameWithParam (JNIEnv*, jclass, jobject param)
+    void* start_sym = dlsym(handle,
+        "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2StartGameWithParam");
+    if (start_sym != nullptr) {
+        using StartGameFn = int (*)(JNIEnv, jclass, jobject);
+        auto fn_start = reinterpret_cast<StartGameFn>(start_sym);
+        const jobject receiver = ls::shim_shared_object();
+        jobject fake_param = nullptr;
+        fprintf(stderr, "[driver] nativeAppBridgeV2StartGameWithParam=%p\n",
+                (void*)fn_start);
+        fprintf(stderr, "[driver] call StartGameWithParam(env=%p, receiver=%p, param=%p)\n",
+                static_cast<void*>(env), (void*)receiver, (void*)fake_param);
+        int rv = fn_start(env, (jclass)receiver, fake_param);
+        fprintf(stderr, "[driver] return StartGameWithParam rv=%d\n", rv);
+    } else {
+        fprintf(stderr, "[driver] nativeAppBridgeV2StartGameWithParam not found via dlsym\n");
+    }
 
-    // Phase 1.20b: try SendAppEventOnAppReady — signals app is ready to render.
-    // Signature from disasm (0x2c76d18): uses rcx, r8, r9 as args 3-5 (6 args total).
-    // CRASH: calling this causes SIGSEGV inside libroblox. Skipping.
-    //
-    // void* ready_sym = dlsym(handle,
-    //     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2SendAppEventOnAppReady");
-    // ...
+    // Step 3: ResumeGameWithPlatformParams (JNIEnv*, jclass, jobject surface, jobject platformParams, jobject extra)
+    void* resume_sym = dlsym(handle,
+        "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2ResumeGameWithPlatformParams");
+    if (resume_sym != nullptr) {
+        using ResumeGameFn = int (*)(JNIEnv, jclass, jobject, jobject, jobject);
+        auto fn_resume = reinterpret_cast<ResumeGameFn>(resume_sym);
+        const jobject receiver = ls::shim_shared_object();
+        jobject fake_surface = (jobject)0x75000000ULL;
+        jobject fake_params = nullptr;
+        jobject fake_extra = nullptr;
+        fprintf(stderr, "[driver] nativeAppBridgeV2ResumeGameWithPlatformParams=%p\n",
+                (void*)fn_resume);
+        fprintf(stderr, "[driver] call ResumeGameWithPlatformParams(env=%p, receiver=%p, surface=%p, params=%p, extra=%p)\n",
+                static_cast<void*>(env), (void*)receiver, (void*)fake_surface, (void*)fake_params, (void*)fake_extra);
+        int rv = fn_resume(env, (jclass)receiver, fake_surface, fake_params, fake_extra);
+        fprintf(stderr, "[driver] return ResumeGameWithPlatformParams rv=%d\n", rv);
+    } else {
+        fprintf(stderr, "[driver] nativeAppBridgeV2ResumeGameWithPlatformParams not found via dlsym\n");
+    }
 
-    // Phase 1.20c: try StartGameWithParam — starts the game with parameters.
-    // Signature from disasm (0x2c771b4): uses rdx as arg 3 (jstring param).
-    // CRASH: calling this causes SIGSEGV inside libroblox. Skipping.
-    //
-    // void* start_sym = dlsym(handle,
-    //     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2StartGameWithParam");
-    // ...
+    // Step 4: SendAppEventOnGameLoaded (JNIEnv*, jclass, jobject arg1, jobject arg2, jobject arg3)
+    void* loaded_sym = dlsym(handle,
+        "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2SendAppEventOnGameLoaded");
+    if (loaded_sym != nullptr) {
+        using LoadedFn = int (*)(JNIEnv, jclass, jobject, jobject, jobject);
+        auto fn_loaded = reinterpret_cast<LoadedFn>(loaded_sym);
+        const jobject receiver = ls::shim_shared_object();
+        jobject fake_arg1 = nullptr;
+        jobject fake_arg2 = nullptr;
+        jobject fake_arg3 = nullptr;
+        fprintf(stderr, "[driver] nativeAppBridgeV2SendAppEventOnGameLoaded=%p\n",
+                (void*)fn_loaded);
+        fprintf(stderr, "[driver] call SendAppEventOnGameLoaded(env=%p, receiver=%p, arg1=%p, arg2=%p, arg3=%p)\n",
+                static_cast<void*>(env), (void*)receiver, (void*)fake_arg1, (void*)fake_arg2, (void*)fake_arg3);
+        int rv = fn_loaded(env, (jclass)receiver, fake_arg1, fake_arg2, fake_arg3);
+        fprintf(stderr, "[driver] return SendAppEventOnGameLoaded rv=%d\n", rv);
+    } else {
+        fprintf(stderr, "[driver] nativeAppBridgeV2SendAppEventOnGameLoaded not found via dlsym\n");
+    }
 
-    // Phase 1.19: fire the render kickoff, which Roblox's Java Activity calls
-    // after StartLuaAppDM. Without this, libroblox initializes but never
-    // attempts EGL. Signature: (JNIEnv*, jclass, jlong frameTimeNanos).
-    // Confirmed by disasm: rdi used as JNIEnv, rdx passed through to JNI call,
-    // rcx/r8/r9 not used as parameters.
+    // Step 5: SendAppEventOnAppReady (JNIEnv*, jclass, jobject arg1, jobject arg2, jobject arg3, jobject arg4)
+    void* ready_sym = dlsym(handle,
+        "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2SendAppEventOnAppReady");
+    if (ready_sym != nullptr) {
+        using ReadyFn = int (*)(JNIEnv, jclass, jobject, jobject, jobject, jobject);
+        auto fn_ready = reinterpret_cast<ReadyFn>(ready_sym);
+        const jobject receiver = ls::shim_shared_object();
+        jobject fake_arg1 = nullptr;
+        jobject fake_arg2 = nullptr;
+        jobject fake_arg3 = nullptr;
+        jobject fake_arg4 = nullptr;
+        fprintf(stderr, "[driver] nativeAppBridgeV2SendAppEventOnAppReady=%p\n",
+                (void*)fn_ready);
+        fprintf(stderr, "[driver] call SendAppEventOnAppReady(env=%p, receiver=%p, arg1=%p, arg2=%p, arg3=%p, arg4=%p)\n",
+                static_cast<void*>(env), (void*)receiver, (void*)fake_arg1, (void*)fake_arg2, (void*)fake_arg3, (void*)fake_arg4);
+        int rv = fn_ready(env, (jclass)receiver, fake_arg1, fake_arg2, fake_arg3, fake_arg4);
+        fprintf(stderr, "[driver] return SendAppEventOnAppReady rv=%d\n", rv);
+    } else {
+        fprintf(stderr, "[driver] nativeAppBridgeV2SendAppEventOnAppReady not found via dlsym\n");
+    }
+
+    // Step 6: ScheduleOnFirstFrame (JNIEnv*, jclass, jlong frameTimeNanos)
     void* sched_sym = dlsym(handle,
         "Java_com_roblox_engine_jni_NativeGLInterface_nativeScheduleOnFirstFrame");
     if (sched_sym != nullptr) {
