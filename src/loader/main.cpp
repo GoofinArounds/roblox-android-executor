@@ -158,6 +158,51 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
     }
 }
 
+// Phase 1.16: synthetic singleton of the correct type for 0x73dc000.
+// Gated by RBX_FAKE_SINGLETON=1 so the default path is unaffected.
+// 0x73dc000 needs a malloc(0xa8)-sized object with a valid vtable:
+//   slot2 (+0x10): returns a valid pointer (used at 2c79c7c: mov (%rdi),%rax)
+//   slot21 (+0xa8): executable no-op (used at 2c79c83: call *0xa8(%rax))
+struct FakeVtable {
+    void* slots[24];
+};
+
+static unsigned char fake_singleton_obj[0xa8] __attribute__((aligned(16))) = {0};
+static unsigned char fake_slot2_ret_obj[0x80] __attribute__((aligned(16))) = {0};
+static FakeVtable fake_singleton_vtable = {};
+static FakeVtable fake_slot2_ret_vtable = {};
+
+extern "C" void* fake_slot2_stub(void*, void*) {
+    return (void*)fake_slot2_ret_obj;
+}
+extern "C" void fake_slot21_noop(void*) { }
+extern "C" void fake_slot20_noop(void*) { }
+
+static void install_fake_singleton(void* handle) {
+    void* sym = dlsym(handle, "Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent");
+    if (sym == nullptr) return;
+    uintptr_t base = (uintptr_t)sym - 0x1b121f0;
+
+    // slot2 return object needs a valid vtable too (it gets dereferenced after slot2 returns)
+    *(void**)fake_slot2_ret_obj = (void*)&fake_slot2_ret_vtable;
+    fake_slot2_ret_vtable.slots[2] = (void*)&fake_slot2_stub;   // +0x10 (return valid ptr)
+    fake_slot2_ret_vtable.slots[21] = (void*)&fake_slot21_noop; // +0xa8
+
+    // singleton vtable: slot2 returns synthetic object; slot20/21/22 are defensive no-ops
+    fake_singleton_vtable.slots[2] = (void*)&fake_slot2_stub;   // +0x10
+    fake_singleton_vtable.slots[20] = (void*)&fake_slot20_noop; // +0xa0
+    fake_singleton_vtable.slots[21] = (void*)&fake_slot21_noop; // +0xa8
+
+    *(void**)fake_singleton_obj = (void*)&fake_singleton_vtable;
+
+    // Force EnableAppBridgeComponents flag and install the synthetic singleton
+    *(volatile unsigned char*)(base + 0x708c1f0) = 1;
+    *(volatile unsigned long*)(base + 0x73dc000) = (uintptr_t)fake_singleton_obj;
+
+    fprintf(stderr, "[driver] FAKE-SINGLETON: base=%p obj=%p vtable=%p slot2=%p\n",
+            (void*)base, (void*)fake_singleton_obj, (void*)&fake_singleton_vtable, (void*)&fake_slot2_stub);
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -220,6 +265,12 @@ int main(int argc, char** argv) {
     if (rc != JNI_VERSION_1_6) {
         fprintf(stderr, "[rbx_launcher] libroblox JNI_OnLoad returned unsupported JNI version %d\n", rc);
         return 3;
+    }
+
+    // Phase 1.16: install synthetic singleton of the correct type for 0x73dc000.
+    // Gated by RBX_FAKE_SINGLETON=1 so the default path is unchanged.
+    if (drive_app_flag && getenv("RBX_FAKE_SINGLETON")) {
+        install_fake_singleton(handle);
     }
 
     // Phase 1.10: optionally drive the Android Activity lifecycle entry points.
