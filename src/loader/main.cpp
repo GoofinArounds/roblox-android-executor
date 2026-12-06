@@ -157,11 +157,31 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
                     sizeof(kStartOnlySteps) / sizeof(kStartOnlySteps[0]));
     }
 
-    // Phase 1.23 Track A: natural Android lifecycle sequence.
+    // Phase 1.24 Step 1: natural Android lifecycle sequence.
+    // Builder Q3 recommendation: try UpdateSurfaceApp BEFORE UpdateSurfaceGame.
     // All calls go through libroblox's Activity callback chain in real Android.
-    // Sequence: UpdateSurfaceGame → StartGameWithParam → ResumeGameWithPlatformParams
-    // → SendAppEventOnGameLoaded → SendAppEventOnAppReady → ScheduleOnFirstFrame.
+    // Sequence: UpdateSurfaceApp → UpdateSurfaceGame → StartGameWithParam
+    // → ResumeGameWithPlatformParams → SendAppEventOnGameLoaded → SendAppEventOnAppReady → ScheduleOnFirstFrame.
     // Signatures confirmed by disasm:
+
+    // Step 0: UpdateSurfaceAppWithPlatformParams (JNIEnv*, jclass, jobject surface, jstring platformParams)
+    void* app_sym = dlsym(handle,
+        "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams");
+    if (app_sym != nullptr) {
+        using UpdateAppFn = int (*)(JNIEnv, jclass, jobject, jstring);
+        auto fn_app = reinterpret_cast<UpdateAppFn>(app_sym);
+        const jobject receiver = ls::shim_shared_object();
+        jobject fake_surface = (jobject)0x75000000ULL;
+        jstring fake_params = nullptr;
+        fprintf(stderr, "[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams=%p\n",
+                (void*)fn_app);
+        fprintf(stderr, "[driver] call UpdateSurfaceApp(env=%p, receiver=%p, surface=%p, params=%p)\n",
+                static_cast<void*>(env), (void*)receiver, (void*)fake_surface, (void*)fake_params);
+        int rv = fn_app(env, (jclass)receiver, fake_surface, fake_params);
+        fprintf(stderr, "[driver] return UpdateSurfaceApp rv=%d\n", rv);
+    } else {
+        fprintf(stderr, "[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams not found via dlsym\n");
+    }
 
     // Step 1: UpdateSurfaceGameWithPlatformParams (JNIEnv*, jclass, jobject surface, jobject platformParams, jobject extra)
     void* game_sym = dlsym(handle,
@@ -269,11 +289,16 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
         using ScheduleFn = void (*)(JNIEnv, jclass, jlong);
         auto fn_sched = reinterpret_cast<ScheduleFn>(sched_sym);
         const jobject receiver = ls::shim_shared_object();
-        fprintf(stderr, "[driver] nativeScheduleOnFirstFrame=%p\n", (void*)fn_sched);
-        fprintf(stderr, "[driver] call nativeScheduleOnFirstFrame(env=%p, receiver=%p, frameTimeNs=16666667)\n",
-                static_cast<void*>(env), (void*)receiver);
-        fn_sched(env, receiver, (jlong)16666667);
-        fprintf(stderr, "[driver] return nativeScheduleOnFirstFrame\n");
+        // Frame-loop hypothesis: real Android calls this every ~16ms via Choreographer.
+        // Test 10 ticks to see if EGL setup happens on the Nth frame.
+        fprintf(stderr, "[driver] starting 10-tick frame loop\n");
+        for (int i = 0; i < 10; i++) {
+            jlong frameTimeNs = (jlong)(16666667LL * (i + 1));
+            fprintf(stderr, "[driver] tick %d frameTimeNs=%lld\n", i + 1, (long long)frameTimeNs);
+            fn_sched(env, receiver, frameTimeNs);
+            usleep(16000);  // ~16ms, simulates Choreographer interval
+        }
+        fprintf(stderr, "[driver] frame loop complete\n");
     } else {
         fprintf(stderr, "[driver] nativeScheduleOnFirstFrame not found via dlsym\n");
     }
