@@ -1,0 +1,141 @@
+[ 97%] Built target dump_offsets
+[100%] Linking CXX executable rbx_launcher
+[100%] Built target rbx_launcher
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "eglChooseConfig" not defined.
+Breakpoint 1 (eglChooseConfig) pending.
+Function "eglCreateContext" not defined.
+Breakpoint 2 (eglCreateContext) pending.
+Function "eglCreatePbufferSurface" not defined.
+Breakpoint 3 (eglCreatePbufferSurface) pending.
+Function "eglCreateWindowSurface" not defined.
+Breakpoint 4 (eglCreateWindowSurface) pending.
+Function "eglDestroyContext" not defined.
+Breakpoint 5 (eglDestroyContext) pending.
+Function "eglDestroySurface" not defined.
+Breakpoint 6 (eglDestroySurface) pending.
+Function "eglGetConfigAttrib" not defined.
+Breakpoint 7 (eglGetConfigAttrib) pending.
+Function "eglGetCurrentContext" not defined.
+Breakpoint 8 (eglGetCurrentContext) pending.
+Function "eglGetDisplay" not defined.
+Breakpoint 9 (eglGetDisplay) pending.
+Function "eglGetError" not defined.
+Breakpoint 10 (eglGetError) pending.
+Function "eglGetProcAddress" not defined.
+Breakpoint 11 (eglGetProcAddress) pending.
+Function "eglInitialize" not defined.
+Breakpoint 12 (eglInitialize) pending.
+Function "eglMakeCurrent" not defined.
+Breakpoint 13 (eglMakeCurrent) pending.
+Function "eglQuerySurface" not defined.
+Breakpoint 14 (eglQuerySurface) pending.
+Function "eglSwapBuffers" not defined.
+Breakpoint 15 (eglSwapBuffers) pending.
+Function "eglSwapInterval" not defined.
+Breakpoint 16 (eglSwapInterval) pending.
+Function "eglTerminate" not defined.
+Breakpoint 17 (eglTerminate) pending.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[driver] FAKE-SINGLETON: base=0x7fffeebc0000 obj=0x40e600 vtable=0x40e380 slot2=0x406b00
+[driver] V2InitWithParams non-null arg1: deviceModel=0x74000080 platform=0x74000090 version=0x74000030
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7ffff1864eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7ffff0cac035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7ffff79b3768, receiver=0x73000000, arg1=0x74000080)
+[New Thread 0x7fffae00f6c0 (LWP 35345) (id 2)]
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7ffff0c78f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[New Thread 0x7fffad80e6c0 (LWP 35346) (id 3)]
+[New Thread 0x7fffad00d6c0 (LWP 35347) (id 4)]
+[New Thread 0x7fffac80c6c0 (LWP 35348) (id 5)]
+[New Thread 0x7fffa7fff6c0 (LWP 35349) (id 6)]
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7ffff0f8e6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000010
+[1.10] driver: return nativeAppBridgeV2StartAppWithParams
+[1.10] driver: nativeAppBridgeStartLuaAppDM=0x7ffff0d28a6d
+[1.10] driver: call nativeAppBridgeStartLuaAppDM(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeStartLuaAppDM
+[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams=0x7ffff0fed488
+[driver] call UpdateSurfaceApp(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[Thread 0x7fffac80c6c0 (LWP 35348) (id 5) exited]
+[New Thread 0x7fffa77fe6c0 (LWP 35350) (id 7)]
+[driver] return UpdateSurfaceApp rv=1515870810
+[driver] nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams=0x7ffff18383d9
+[driver] call UpdateSurfaceGame(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=0x76010008, extra=0x76010000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x76010000 -> token=0x76000011
+[driver] return UpdateSurfaceGame rv=1515870810
+[driver] nativeAppBridgeV2StartGameWithParam=0x7ffff18371b4
+[driver] call StartGameWithParam(env=0x7ffff79b3768, receiver=0x73000000, param=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000012
+[driver] return StartGameWithParam rv=1
+[driver] nativeAppBridgeV2ResumeGameWithPlatformParams=0x7ffff1838229
+[driver] call ResumeGameWithPlatformParams(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=0x76010008, extra=0x76010000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x76010000 -> token=0x76000013
+[driver] return ResumeGameWithPlatformParams rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnGameLoaded=0x7ffff18369bf
+[driver] call SendAppEventOnGameLoaded(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil))
+[driver] return SendAppEventOnGameLoaded rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnAppReady=0x7ffff1836d18
+[driver] call SendAppEventOnAppReady(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil), arg4=(nil))
+[driver] return SendAppEventOnAppReady rv=1515870810
+[driver] call SignalGameStreamingResolutionReady(fn=0x7ffff1842005)
+[driver] return SignalGameStreamingResolutionReady
+[driver] call TriggerAppConfigurationChanged(fn=0x7ffff184d3c8)
+[driver] return TriggerAppConfigurationChanged
+[driver] starting 10-tick frame loop
+[driver] tick 1 frameTimeNs=16666667
+[stub] jni: NewWeakGlobalRef obj=0xfe502b -> token=0x76000014
+[driver] tick 2 frameTimeNs=33333334
+[stub] jni: NewWeakGlobalRef obj=0x1fca056 -> token=0x76000015
+[driver] tick 3 frameTimeNs=50000001
+[stub] jni: NewWeakGlobalRef obj=0x2faf081 -> token=0x76000016
+[driver] tick 4 frameTimeNs=66666668
+[stub] jni: NewWeakGlobalRef obj=0x3f940ac -> token=0x76000017
+[driver] tick 5 frameTimeNs=83333335
+[stub] jni: NewWeakGlobalRef obj=0x4f790d7 -> token=0x76000018
+[driver] tick 6 frameTimeNs=100000002
+[stub] jni: NewWeakGlobalRef obj=0x5f5e102 -> token=0x76000019
+[driver] tick 7 frameTimeNs=116666669
+[stub] jni: NewWeakGlobalRef obj=0x6f4312d -> token=0x7600001a
+[driver] tick 8 frameTimeNs=133333336
+[stub] jni: NewWeakGlobalRef obj=0x7f28158 -> token=0x7600001b
+[driver] tick 9 frameTimeNs=150000003
+[stub] jni: NewWeakGlobalRef obj=0x8f0d183 -> token=0x7600001c
+[driver] tick 10 frameTimeNs=166666670
+[stub] jni: NewWeakGlobalRef obj=0x9ef21ae -> token=0x7600001d
+[driver] frame loop complete
+[Thread 0x7fffa77fe6c0 (LWP 35350) (id 7) exited]
+[Thread 0x7fffad00d6c0 (LWP 35347) (id 4) exited]
+[Thread 0x7fffad80e6c0 (LWP 35346) (id 3) exited]
+[Thread 0x7fffae00f6c0 (LWP 35345) (id 2) exited]
+[Thread 0x7ffff79b3780 (LWP 35342) (id 1) exited]
+[Thread 0x7fffa7fff6c0 (LWP 35349) (id 6) exited]
+[New process 35342 (id 8)]
+[Inferior 1 (process 35342) exited normally]
+=== 1_25 EXITCODE=0 ===

@@ -12,6 +12,7 @@
 #include <jni.h>
 #include <stdio.h>
 #include <string>
+#include <cstring>
 #include <execinfo.h>
 #include <signal.h>
 #include <unistd.h>
@@ -169,7 +170,8 @@ const DriverStep kFullStartupSteps[] = {
      "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeStartLuaAppDM"},
 };
 
-void drive_steps(void* handle, JNIEnv env, const DriverStep* steps, size_t count) {
+void drive_steps(void* handle, JNIEnv env, const DriverStep* steps, size_t count,
+                 jobject v2_init_arg1 = nullptr) {
     const jobject receiver = ls::shim_shared_object();
     fprintf(stderr, "[1.10] driver: path=A (exported Java_* symbols)\n");
     for (size_t i = 0; i < count; ++i) {
@@ -183,20 +185,42 @@ void drive_steps(void* handle, JNIEnv env, const DriverStep* steps, size_t count
             continue;
         }
         fprintf(stderr, "[1.10] driver: %s=%p\n", step.label, sym);
-        fprintf(stderr, "[1.10] driver: call %s(env=%p, receiver=%p)\n", step.label,
-                static_cast<void*>(env), receiver);
+        // Phase 1.25 Step 2: substitute a non-null jobject for V2InitWithParams.
+        // Its disasm (0x20ec0c0) passes arg1 (rdx) straight to GetObjectClass
+        // (slot 0xf8 = 31); GetObjectClass(nullptr) returns nullptr in our shim.
+        jobject arg1 = nullptr;
+        if (v2_init_arg1 != nullptr &&
+            std::strcmp(step.label, "nativeAppBridgeV2InitWithParams") == 0) {
+            arg1 = v2_init_arg1;
+        }
+        fprintf(stderr, "[1.10] driver: call %s(env=%p, receiver=%p, arg1=%p)\n", step.label,
+                static_cast<void*>(env), receiver, (void*)arg1);
         auto fn = reinterpret_cast<AppBridgeFn>(sym);
         // Extra arguments are ABI-harmless; JNI integer/object parameters use
         // the integer registers, and the unused slots are never read.
-        fn(env, receiver, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
+        fn(env, receiver, arg1, nullptr, nullptr, nullptr, nullptr, nullptr);
         fprintf(stderr, "[1.10] driver: return %s\n", step.label);
     }
 }
 
 void drive_app(void* handle, JNIEnv env, bool full_chain) {
     if (full_chain) {
+        // Phase 1.25 Step 2: pass a real (non-null) jobject to
+        // V2InitWithParams. The 1.17+ chain passed nullptr for every arg, so
+        // GetObjectClass(nullptr) returned nullptr. Build string tokens through
+        // our JNI table (slot 167 = NewStringUTF) and use one as arg1.
+        // Disasm 0x20ec0c0: arg1 (rdx) is passed straight to GetObjectClass
+        // (slot 0xf8 = 31); only arg1 is consumed, not separate string fields.
+        using NewStringUTFN = jstring (*)(JNIEnv, const char*);
+        auto new_utf = reinterpret_cast<NewStringUTFN>(env->functions->slots[167]);
+        jstring device_model = new_utf ? new_utf(env, "Linux-Android-Emulator") : nullptr;
+        jstring platform_name = new_utf ? new_utf(env, "Android") : nullptr;
+        jstring app_version = new_utf ? new_utf(env, "2.748.1527") : nullptr;
+        fprintf(stderr,
+                "[driver] V2InitWithParams non-null arg1: deviceModel=%p platform=%p version=%p\n",
+                (void*)device_model, (void*)platform_name, (void*)app_version);
         drive_steps(handle, env, kFullStartupSteps,
-                    sizeof(kFullStartupSteps) / sizeof(kFullStartupSteps[0]));
+                    sizeof(kFullStartupSteps) / sizeof(kFullStartupSteps[0]), device_model);
     } else {
         drive_steps(handle, env, kStartOnlySteps,
                     sizeof(kStartOnlySteps) / sizeof(kStartOnlySteps[0]));
@@ -236,8 +260,8 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
         auto fn_game = reinterpret_cast<UpdateGameFn>(game_sym);
         const jobject receiver = ls::shim_shared_object();
         jobject fake_surface = (jobject)0x75000000ULL;
-        jobject fake_params = nullptr;
-        jobject fake_extra = nullptr;
+        jobject fake_params = (jobject)0x76010008ULL;
+        jobject fake_extra = (jobject)0x76010000ULL;
         fprintf(stderr, "[driver] nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams=%p\n",
                 (void*)fn_game);
         fprintf(stderr, "[driver] call UpdateSurfaceGame(env=%p, receiver=%p, surface=%p, params=%p, extra=%p)\n",
@@ -274,8 +298,8 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
         auto fn_resume = reinterpret_cast<ResumeGameFn>(resume_sym);
         const jobject receiver = ls::shim_shared_object();
         jobject fake_surface = (jobject)0x75000000ULL;
-        jobject fake_params = nullptr;
-        jobject fake_extra = nullptr;
+        jobject fake_params = (jobject)0x76010008ULL;
+        jobject fake_extra = (jobject)0x76010000ULL;
         fprintf(stderr, "[driver] nativeAppBridgeV2ResumeGameWithPlatformParams=%p\n",
                 (void*)fn_resume);
         fprintf(stderr, "[driver] call ResumeGameWithPlatformParams(env=%p, receiver=%p, surface=%p, params=%p, extra=%p)\n",
@@ -325,6 +349,38 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
         fprintf(stderr, "[driver] return SendAppEventOnAppReady rv=%d\n", rv);
     } else {
         fprintf(stderr, "[driver] nativeAppBridgeV2SendAppEventOnAppReady not found via dlsym\n");
+    }
+
+    // Phase 1.25 Step 1: the two "ready to render" calls never tested before.
+    // Both are argument-less thunks (JNI env/jclass are unused):
+    //   SignalGameStreamingResolutionReady @0x2c82005:
+    //     mov $0x4,%edi; call 20e7782; mov %rax,%rdi; jmp 5e116d0
+    //   TriggerAppConfigurationChanged @0x2c8d3c8:
+    //     lea 0x72449b8,%rdi; jmp 216ebdc
+    void* signal_sym = dlsym(handle,
+        "Java_com_roblox_engine_jni_NativeInputInterface_nativeSignalGameStreamingResolutionReady");
+    if (signal_sym != nullptr) {
+        using SignalFn = void (*)(JNIEnv, jclass);
+        auto fn_signal = reinterpret_cast<SignalFn>(signal_sym);
+        const jobject receiver = ls::shim_shared_object();
+        fprintf(stderr, "[driver] call SignalGameStreamingResolutionReady(fn=%p)\n", signal_sym);
+        fn_signal(env, (jclass)receiver);
+        fprintf(stderr, "[driver] return SignalGameStreamingResolutionReady\n");
+    } else {
+        fprintf(stderr, "[driver] SignalGameStreamingResolutionReady not found via dlsym\n");
+    }
+
+    void* config_sym = dlsym(handle,
+        "Java_com_roblox_engine_jni_dev_DevBranchAndCommitInterface_nativeTriggerAppConfigurationChanged");
+    if (config_sym != nullptr) {
+        using ConfigFn = void (*)(JNIEnv, jclass);
+        auto fn_config = reinterpret_cast<ConfigFn>(config_sym);
+        const jobject receiver = ls::shim_shared_object();
+        fprintf(stderr, "[driver] call TriggerAppConfigurationChanged(fn=%p)\n", config_sym);
+        fn_config(env, (jclass)receiver);
+        fprintf(stderr, "[driver] return TriggerAppConfigurationChanged\n");
+    } else {
+        fprintf(stderr, "[driver] TriggerAppConfigurationChanged not found via dlsym\n");
     }
 
     // Step 6: ScheduleOnFirstFrame (JNIEnv*, jclass, jlong frameTimeNanos)

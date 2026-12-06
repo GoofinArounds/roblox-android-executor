@@ -1,0 +1,178 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "JNI_OnLoad" not defined.
+Breakpoint 1 (JNI_OnLoad) pending.
+Breakpoint 2 at 0x407260
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+=== 1_25 NEWWEAK BASE=0x7fffeebc0000
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[driver] FAKE-SINGLETON: base=0x7fffeebc0000 obj=0x40e600 vtable=0x40e380 slot2=0x406ae0
+[driver] V2InitWithParams non-null arg1: deviceModel=0x74000080 platform=0x74000090 version=0x74000030
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7ffff1864eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7ffff0cac035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7ffff79b3768, receiver=0x73000000, arg1=0x74000080)
+[New Thread 0x7fffae00f6c0 (LWP 34871) (id 2)]
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7ffff0c78f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[New Thread 0x7fffad80e6c0 (LWP 34872) (id 3)]
+[New Thread 0x7fffad00d6c0 (LWP 34873) (id 4)]
+[New Thread 0x7fffac80c6c0 (LWP 34874) (id 5)]
+[New Thread 0x7fffa7fff6c0 (LWP 34875) (id 6)]
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7ffff0f8e6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[Thread 0x7fffac80c6c0 (LWP 34874) (id 5) exited]
+[New Thread 0x7fffa77fe6c0 (LWP 34876) (id 7)]
+=== 1_25 NEWWEAK obj=0x73000000 ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0f8e7d7 in Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2StartAppWithParams () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x0000000000406081 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000010
+[1.10] driver: return nativeAppBridgeV2StartAppWithParams
+[1.10] driver: nativeAppBridgeStartLuaAppDM=0x7ffff0d28a6d
+[1.10] driver: call nativeAppBridgeStartLuaAppDM(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeStartLuaAppDM
+[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams=0x7ffff0fed488
+[driver] call UpdateSurfaceApp(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[driver] return UpdateSurfaceApp rv=1515870810
+[driver] nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams=0x7ffff18383d9
+[driver] call UpdateSurfaceGame(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=(nil), extra=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+=== 1_25 NEWWEAK obj=0x0 ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff183848f in Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00000000004063f2 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x0 -> token=0x76000011
+[driver] return UpdateSurfaceGame rv=1515870810
+[driver] nativeAppBridgeV2StartGameWithParam=0x7ffff18371b4
+[driver] call StartGameWithParam(env=0x7ffff79b3768, receiver=0x73000000, param=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+=== 1_25 NEWWEAK obj=0x73000000 ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff183759e in Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2StartGameWithParam () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x0000000000406469 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000012
+[driver] return StartGameWithParam rv=1
+[driver] nativeAppBridgeV2ResumeGameWithPlatformParams=0x7ffff1838229
+[driver] call ResumeGameWithPlatformParams(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=(nil), extra=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+=== 1_25 NEWWEAK obj=0x0 ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff18382df in Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2ResumeGameWithPlatformParams () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00000000004064f6 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x0 -> token=0x76000013
+[driver] return ResumeGameWithPlatformParams rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnGameLoaded=0x7ffff18369bf
+[driver] call SendAppEventOnGameLoaded(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil))
+[driver] return SendAppEventOnGameLoaded rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnAppReady=0x7ffff1836d18
+[driver] call SendAppEventOnAppReady(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil), arg4=(nil))
+[driver] return SendAppEventOnAppReady rv=1515870810
+[driver] call SignalGameStreamingResolutionReady(fn=0x7ffff1842005)
+[driver] return SignalGameStreamingResolutionReady
+[driver] call TriggerAppConfigurationChanged(fn=0x7ffff184d3c8)
+[driver] return TriggerAppConfigurationChanged
+[driver] starting 10-tick frame loop
+[driver] tick 1 frameTimeNs=16666667
+=== 1_25 NEWWEAK obj=0xfe502b ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff1838e15 in Java_com_roblox_engine_jni_NativeGLInterface_nativeScheduleOnFirstFrame () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x0000000000406749 in main ()
+[stub] jni: NewWeakGlobalRef obj=0xfe502b -> token=0x76000014
+[driver] tick 2 frameTimeNs=33333334
+=== 1_25 NEWWEAK obj=0x1fca056 ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff1838e15 in Java_com_roblox_engine_jni_NativeGLInterface_nativeScheduleOnFirstFrame () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x0000000000406749 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x1fca056 -> token=0x76000015
+[driver] tick 3 frameTimeNs=50000001
+=== 1_25 NEWWEAK obj=0x2faf081 ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff1838e15 in Java_com_roblox_engine_jni_NativeGLInterface_nativeScheduleOnFirstFrame () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x0000000000406749 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x2faf081 -> token=0x76000016
+[driver] tick 4 frameTimeNs=66666668
+=== 1_25 NEWWEAK obj=0x3f940ac ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff1838e15 in Java_com_roblox_engine_jni_NativeGLInterface_nativeScheduleOnFirstFrame () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x0000000000406749 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x3f940ac -> token=0x76000017
+[driver] tick 5 frameTimeNs=83333335
+=== 1_25 NEWWEAK obj=0x4f790d7 ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff1838e15 in Java_com_roblox_engine_jni_NativeGLInterface_nativeScheduleOnFirstFrame () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x0000000000406749 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x4f790d7 -> token=0x76000018
+[driver] tick 6 frameTimeNs=100000002
+=== 1_25 NEWWEAK obj=0x5f5e102 ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff1838e15 in Java_com_roblox_engine_jni_NativeGLInterface_nativeScheduleOnFirstFrame () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x0000000000406749 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x5f5e102 -> token=0x76000019
+[driver] tick 7 frameTimeNs=116666669
+=== 1_25 NEWWEAK obj=0x6f4312d ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff1838e15 in Java_com_roblox_engine_jni_NativeGLInterface_nativeScheduleOnFirstFrame () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x0000000000406749 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x6f4312d -> token=0x7600001a
+[driver] tick 8 frameTimeNs=133333336
+=== 1_25 NEWWEAK obj=0x7f28158 ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff1838e15 in Java_com_roblox_engine_jni_NativeGLInterface_nativeScheduleOnFirstFrame () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x0000000000406749 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x7f28158 -> token=0x7600001b
+[driver] tick 9 frameTimeNs=150000003
+=== 1_25 NEWWEAK obj=0x8f0d183 ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff1838e15 in Java_com_roblox_engine_jni_NativeGLInterface_nativeScheduleOnFirstFrame () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x0000000000406749 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x8f0d183 -> token=0x7600001c
+[driver] tick 10 frameTimeNs=166666670
+=== 1_25 NEWWEAK obj=0x9ef21ae ret=0x7ffff0b8a1f7 liboff=0x1fca1f7
+#0  0x0000000000407260 in ls::(anonymous namespace)::host_native_NewWeakGlobalRef(JNIEnv_*, void*) ()
+#1  0x00007ffff0b8a1f7 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff1838e15 in Java_com_roblox_engine_jni_NativeGLInterface_nativeScheduleOnFirstFrame () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x0000000000406749 in main ()
+[stub] jni: NewWeakGlobalRef obj=0x9ef21ae -> token=0x7600001d
+[driver] frame loop complete
+[Thread 0x7fffa77fe6c0 (LWP 34876) (id 7) exited]
+[Thread 0x7fffa7fff6c0 (LWP 34875) (id 6) exited]
+[Thread 0x7fffad80e6c0 (LWP 34872) (id 3) exited]
+[Thread 0x7fffae00f6c0 (LWP 34871) (id 2) exited]
+[Thread 0x7ffff79b3780 (LWP 34864) (id 1) exited]
+[Thread 0x7fffad00d6c0 (LWP 34873) (id 4) exited]
+[New process 34864 (id 8)]
+[Inferior 1 (process 34864) exited normally]
+=== 1_25 NEWWEAK EXITCODE=0 ===
