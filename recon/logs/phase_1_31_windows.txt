@@ -1,0 +1,166 @@
+=== 1_31 WINDOW L1 site=0x51905dd fde=0x5190511..0x5190817 ===
+00000000051904f0 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba036>:
+ 51904f0:	45 d0 0f             	rex.RB rorb $1,(%r15)
+ 51904f3:	28 4d e0             	sub    %cl,-0x20(%rbp)
+ 51904f6:	0f 11 4e 10          	movups %xmm1,0x10(%rsi)
+ 51904fa:	0f 11 06             	movups %xmm0,(%rsi)
+ 51904fd:	48 8b 00             	mov    (%rax),%rax
+ 5190500:	48 3b 45 f8          	cmp    -0x8(%rbp),%rax
+ 5190504:	75 06                	jne    519050c <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba052>
+ 5190506:	48 83 c4 30          	add    $0x30,%rsp
+ 519050a:	5d                   	pop    %rbp
+ 519050b:	c3                   	ret
+ 519050c:	e8 9f 0b 93 01       	call   6ac10b0 <__stack_chk_fail@plt>
+ 5190511:	55                   	push   %rbp
+ 5190512:	48 89 e5             	mov    %rsp,%rbp
+ 5190515:	41 57                	push   %r15
+ 5190517:	41 56                	push   %r14
+ 5190519:	41 55                	push   %r13
+ 519051b:	41 54                	push   %r12
+ 519051d:	53                   	push   %rbx
+ 519051e:	48 83 ec 58          	sub    $0x58,%rsp
+ 5190522:	49 89 f7             	mov    %rsi,%r15
+ 5190525:	49 89 fd             	mov    %rdi,%r13
+ 5190528:	48 8b 1d d1 60 e6 01 	mov    0x1e660d1(%rip),%rbx        # 6ff6600 <strncat@plt+0x534ea0>
+ 519052f:	48 8b 03             	mov    (%rbx),%rax
+ 5190532:	48 89 45 d0          	mov    %rax,-0x30(%rbp)
+ 5190536:	48 89 f1             	mov    %rsi,%rcx
+ 5190539:	48 29 f9             	sub    %rdi,%rcx
+ 519053c:	48 c1 f9 03          	sar    $0x3,%rcx
+ 5190540:	48 b8 cd cc cc cc cc 	movabs $0xcccccccccccccccd,%rax
+ 5190547:	cc cc cc 
+ 519054a:	48 0f af c1          	imul   %rcx,%rax
+ 519054e:	41 b6 01             	mov    $0x1,%r14b
+ 5190551:	48 83 f8 05          	cmp    $0x5,%rax
+ 5190555:	0f 87 8c 00 00 00    	ja     51905e7 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba12d>
+ 519055b:	48 8d 0d be 09 8b fb 	lea    -0x474f642(%rip),%rcx        # a40f20 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x10d12d0>
+ 5190562:	48 63 04 81          	movslq (%rcx,%rax,4),%rax
+ 5190566:	48 01 c8             	add    %rcx,%rax
+ 5190569:	ff e0                	jmp    *%rax
+ 519056b:	41 8b 45 20          	mov    0x20(%r13),%eax
+ 519056f:	41 39 47 f8          	cmp    %eax,-0x8(%r15)
+ 5190573:	0f 85 0a 02 00 00    	jne    5190783 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba2c9>
+ 5190579:	49 8b 4f e0          	mov    -0x20(%r15),%rcx
+ 519057d:	49 8b 45 08          	mov    0x8(%r13),%rax
+ 5190581:	48 39 c1             	cmp    %rax,%rcx
+ 5190584:	0f 84 11 02 00 00    	je     519079b <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba2e1>
+ 519058a:	48 8b 49 28          	mov    0x28(%rcx),%rcx
+ 519058e:	0f 92 c2             	setb   %dl
+ 5190591:	31 f6                	xor    %esi,%esi
+ 5190593:	48 3b 48 28          	cmp    0x28(%rax),%rcx
+ 5190597:	40 0f 92 c6          	setb   %sil
+ 519059b:	0f b6 c2             	movzbl %dl,%eax
+ 519059e:	0f 44 f0             	cmove  %eax,%esi
+ 51905a1:	40 84 f6             	test   %sil,%sil
+ 51905a4:	0f 85 fb 01 00 00    	jne    51907a5 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba2eb>
+ 51905aa:	e9 48 02 00 00       	jmp    51907f7 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba33d>
+ 51905af:	49 8d 75 28          	lea    0x28(%r13),%rsi
+ 51905b3:	49 83 c7 d8          	add    $0xffffffffffffffd8,%r15
+ 51905b7:	4c 89 ef             	mov    %r13,%rdi
+ 51905ba:	4c 89 fa             	mov    %r15,%rdx
+ 51905bd:	e8 36 fc ff ff       	call   51901f8 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23b9d3e>
+ 51905c2:	e9 30 02 00 00       	jmp    51907f7 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba33d>
+ 51905c7:	49 8d 75 28          	lea    0x28(%r13),%rsi
+ 51905cb:	49 8d 55 50          	lea    0x50(%r13),%rdx
+ 51905cf:	49 8d 4d 78          	lea    0x78(%r13),%rcx
+ 51905d3:	49 83 c7 d8          	add    $0xffffffffffffffd8,%r15
+ 51905d7:	4c 89 ef             	mov    %r13,%rdi
+ 51905da:	4d 89 f8             	mov    %r15,%r8
+ 51905dd:	e8 48 04 00 00       	call   5190a2a <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba570>
+ 51905e2:	e9 10 02 00 00       	jmp    51907f7 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba33d>
+ 51905e7:	4d 8d 65 50          	lea    0x50(%r13),%r12
+ 51905eb:	49 8d 75 28          	lea    0x28(%r13),%rsi
+ 51905ef:	4c                   	rex.WR
+
+=== 1_31 WINDOW L2 site=0x518f602/0x518f611 fde=0x518f1fc..0x51901f8 ===
+000000000518f5c0 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23b9106>:
+ 518f5c0:	5e                   	pop    %rsi
+ 518f5c1:	d8 4c 39 e3          	fmuls  -0x1d(%rcx,%rdi,1)
+ 518f5c5:	74 1b                	je     518f5e2 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23b9128>
+ 518f5c7:	4c 8b 43 20          	mov    0x20(%rbx),%r8
+ 518f5cb:	4d 89 44 24 20       	mov    %r8,0x20(%r12)
+ 518f5d0:	0f 10 0b             	movups (%rbx),%xmm1
+ 518f5d3:	0f 10 53 10          	movups 0x10(%rbx),%xmm2
+ 518f5d7:	41 0f 11 54 24 10    	movups %xmm2,0x10(%r12)
+ 518f5dd:	41 0f 11 0c 24       	movups %xmm1,(%r12)
+ 518f5e2:	41 0f 11 46 d8       	movups %xmm0,-0x28(%r14)
+ 518f5e7:	49 89 76 e8          	mov    %rsi,-0x18(%r14)
+ 518f5eb:	49 89 7e f0          	mov    %rdi,-0x10(%r14)
+ 518f5ef:	41 89 56 f8          	mov    %edx,-0x8(%r14)
+ 518f5f3:	41 89 46 fc          	mov    %eax,-0x4(%r14)
+ 518f5f7:	4c 39 c9             	cmp    %r9,%rcx
+ 518f5fa:	72 2b                	jb     518f627 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23b916d>
+ 518f5fc:	4c 89 e7             	mov    %r12,%rdi
+ 518f5ff:	48 89 de             	mov    %rbx,%rsi
+ 518f602:	e8 0a 0f 00 00       	call   5190511 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba057>
+ 518f607:	41 89 c7             	mov    %eax,%r15d
+ 518f60a:	4c 89 f7             	mov    %r14,%rdi
+ 518f60d:	48 8b 75 98          	mov    -0x68(%rbp),%rsi
+ 518f611:	e8 fb 0e 00 00       	call   5190511 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ba057>
+ 518f616:	84 c0                	test   %al,%al
+ 518f618:	0f 85 c8 02 00 00    	jne    518f8e6 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23b942c>
+ 518f61e:	45                   	rex.RB
+ 518f61f:	84                   	.byte 0x84
+
+=== 1_31 WINDOW L3 site=0x51825d2 fde=0x51822b8..0x518265c ===
+00000000051822b8 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23abdfe>:
+ 51822b8:	55                   	push   %rbp
+ 51822b9:	48 89 e5             	mov    %rsp,%rbp
+ 51822bc:	41 57                	push   %r15
+ 51822be:	41 56                	push   %r14
+ 51822c0:	41 55                	push   %r13
+ 51822c2:	41 54                	push   %r12
+ 51822c4:	53                   	push   %rbx
+ 51822c5:	50                   	push   %rax
+ 51822c6:	80 3d 3b f6 ed 01 00 	cmpb   $0x0,0x1edf63b(%rip)        # 7061908 <strncat@plt+0x5a01a8>
+ 51822cd:	74 27                	je     51822f6 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23abe3c>
+ 51822cf:	48 8d 05 aa 8b f0 01 	lea    0x1f08baa(%rip),%rax        # 708ae80 <strncat@plt+0x5c9720>
+ 51822d6:	80 38 00             	cmpb   $0x0,(%rax)
+ 51822d9:	74 1b                	je     51822f6 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23abe3c>
+ 51822db:	ff ce                	dec    %esi
+ 51822dd:	83 fe 0a             	cmp    $0xa,%esi
+ 51822e0:	0f 87 5d 03 00 00    	ja     5182643 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ac189>
+ 51822e6:	48 8d 05 3f ea 8b fb 	lea    -0x47415c1(%rip),%rax        # a40d2c <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x10d14c4>
+ 51822ed:	48 63 0c b0          	movslq (%rax,%rsi,4),%rcx
+ 51822f1:	48 01 c1             	add    %rax,%rcx
+ 51822f4:	ff e1                	jmp    *%rcx
+ 51822f6:	ff ce                	dec    %esi
+ 51822f8:	83 fe 0a             	cmp    $0xa,%esi
+ 51822fb:	0f 87 42 03 00 00    	ja     5182643 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ac189>
+ 5182301:	48 8d 05 f8 e9 8b fb 	lea    -0x4741608(%rip),%rax        # a40d00 <Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent@@LIBROBLOX-0x10d14f0>
+ 5182308:	48 63 0c b0          	movslq (%rax,%rsi,4),%rcx
+ 518230c:	48 01 c1             	add    %rax,%rcx
+ 518230f:	ff e1                	jmp    *%rcx
+ 5182311:	48 8b 07             	mov    (%rdi),%rax
+ 5182314:	48 8b 77 08          	mov    0x8(%rdi),%rsi
+ 5182318:	48 89 f1             	mov    %rsi,%rcx
+ 518231b:	48 29 c1             	sub    %rax,%rcx
+ 518231e:	48                   	rex.W
+ 518231f:	c1                   	.byte 0xc1
+--- L3 case-8 block -> L2 ---
+0000000005182587 <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23ac0cd>:
+ 5182587:	48 8b 07             	mov    (%rdi),%rax
+ 518258a:	48 8b 77 08          	mov    0x8(%rdi),%rsi
+ 518258e:	48 89 f1             	mov    %rsi,%rcx
+ 5182591:	48 29 c1             	sub    %rax,%rcx
+ 5182594:	48 c1 f9 03          	sar    $0x3,%rcx
+ 5182598:	48 ba cd cc cc cc cc 	movabs $0xcccccccccccccccd,%rdx
+ 518259f:	cc cc cc 
+ 51825a2:	48 0f af d1          	imul   %rcx,%rdx
+ 51825a6:	48 0f bd ca          	bsr    %rdx,%rcx
+ 51825aa:	83 f1 3f             	xor    $0x3f,%ecx
+ 51825ad:	01 c9                	add    %ecx,%ecx
+ 51825af:	48 83 f1 7e          	xor    $0x7e,%rcx
+ 51825b3:	31 d2                	xor    %edx,%edx
+ 51825b5:	48 39 c6             	cmp    %rax,%rsi
+ 51825b8:	48 0f 45 d1          	cmovne %rcx,%rdx
+ 51825bc:	48 89 c7             	mov    %rax,%rdi
+ 51825bf:	b9 01 00 00 00       	mov    $0x1,%ecx
+ 51825c4:	48 83 c4 08          	add    $0x8,%rsp
+ 51825c8:	5b                   	pop    %rbx
+ 51825c9:	41 5c                	pop    %r12
+ 51825cb:	41 5d                	pop    %r13
+ 51825cd:	41 5e                	pop    %r14
+ 51825cf:	41 5f                	pop    %r15
+ 51825d1:	5d                   	pop    %rbp
+ 51825d2:	e9 25 cc 00 00       	jmp    518f1fc <Java_org_fmod_FMOD_OutputAAudioHeadphonesChanged@@LIBROBLOX+0x23b8d42>
