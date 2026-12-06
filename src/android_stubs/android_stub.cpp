@@ -57,12 +57,114 @@ extern "C" int ANativeWindow_acquire(ANativeWindow* window) {
     return 0;
 }
 
-// Token range for windows (disjoint from 1.9's other token ranges 0x7000-0x7400)
-static constexpr uintptr_t kNativeWindowToken = 0x75000000ULL;
+// Opaque window struct with a real vtable. libroblox dereferences the
+// pointer returned by ANativeWindow_fromSurface, so it must point to
+// valid memory with a valid vtable (slot 0 = vtable pointer).
+struct FakeANativeWindow {
+    const void* vtable;     // +0x00
+    int32_t width;          // +0x08
+    int32_t height;         // +0x0C
+    int32_t format;         // +0x10
+    int32_t transform;      // +0x14
+    int32_t dataSpace;      // +0x18
+    int32_t usage;          // +0x1C
+};
+
+// Vtable no-op implementations. libroblox may call through these.
+static int32_t fake_setBuffersGeometry(ANativeWindow*, int32_t, int32_t, int32_t) { return 0; }
+static int32_t fake_lock(ANativeWindow*, int*, int*) { return 0; }
+static int32_t fake_unlockAndPost(ANativeWindow*) { return 0; }
+static int32_t fake_dequeueBuffer(ANativeWindow*, void**, int32_t*) { return 0; }
+static int32_t fake_queueBuffer(ANativeWindow*, void*) { return 0; }
+static int32_t fake_cancel(ANativeWindow*) { return 0; }
+static int32_t fake_refresh(ANativeWindow*) { return 0; }
+static int32_t fake_query(ANativeWindow*, int32_t, int32_t*) { return 0; }
+static int32_t fake_perform(ANativeWindow*, int32_t, ...) { return 0; }
+
+// 64-slot vtable, all slots filled with no-op functions to prevent NULL
+// dereference when libroblox calls beyond slot 7.
+static const void* g_fake_window_vtable[64] = {
+    (const void*)fake_setBuffersGeometry,  // +0x00
+    (const void*)fake_setBuffersGeometry,  // +0x08
+    (const void*)fake_lock,                // +0x10
+    (const void*)fake_unlockAndPost,       // +0x18
+    (const void*)fake_cancel,              // +0x20
+    (const void*)fake_dequeueBuffer,       // +0x28
+    (const void*)fake_queueBuffer,         // +0x30
+    (const void*)fake_refresh,             // +0x38
+    (const void*)fake_query,               // +0x40
+    (const void*)fake_perform,             // +0x48
+    (const void*)fake_query,               // +0x50
+    (const void*)fake_perform,             // +0x58
+    (const void*)fake_query,               // +0x60
+    (const void*)fake_perform,             // +0x68
+    (const void*)fake_query,               // +0x70
+    (const void*)fake_perform,             // +0x78
+    (const void*)fake_query,               // +0x80
+    (const void*)fake_perform,             // +0x88
+    (const void*)fake_query,               // +0x90
+    (const void*)fake_perform,             // +0x98
+    (const void*)fake_query,               // +0xA0
+    (const void*)fake_perform,             // +0xA8
+    (const void*)fake_query,               // +0xB0
+    (const void*)fake_perform,             // +0xB8
+    (const void*)fake_query,               // +0xC0
+    (const void*)fake_perform,             // +0xC8
+    (const void*)fake_query,               // +0xD0
+    (const void*)fake_perform,             // +0xD8
+    (const void*)fake_query,               // +0xE0
+    (const void*)fake_perform,             // +0xE8
+    (const void*)fake_query,               // +0xF0
+    (const void*)fake_perform,             // +0xF8
+    (const void*)fake_query,               // +0x100
+    (const void*)fake_perform,             // +0x108
+    (const void*)fake_query,               // +0x110
+    (const void*)fake_perform,             // +0x118
+    (const void*)fake_query,               // +0x120
+    (const void*)fake_perform,             // +0x128
+    (const void*)fake_query,               // +0x130
+    (const void*)fake_perform,             // +0x138
+    (const void*)fake_query,               // +0x140
+    (const void*)fake_perform,             // +0x148
+    (const void*)fake_query,               // +0x150
+    (const void*)fake_perform,             // +0x158
+    (const void*)fake_query,               // +0x160
+    (const void*)fake_perform,             // +0x168
+    (const void*)fake_query,               // +0x170
+    (const void*)fake_perform,             // +0x178
+    (const void*)fake_query,               // +0x180
+    (const void*)fake_perform,             // +0x188
+    (const void*)fake_query,               // +0x190
+    (const void*)fake_perform,             // +0x198
+    (const void*)fake_query,               // +0x1A0
+    (const void*)fake_perform,             // +0x1A8
+    (const void*)fake_query,               // +0x1B0
+    (const void*)fake_perform,             // +0x1B8
+    (const void*)fake_query,               // +0x1C0
+    (const void*)fake_perform,             // +0x1C8
+    (const void*)fake_query,               // +0x1D0
+    (const void*)fake_perform,             // +0x1D8
+    (const void*)fake_query,               // +0x1E0
+    (const void*)fake_perform,             // +0x1E8
+    (const void*)fake_query,               // +0x1F0
+    (const void*)fake_perform,             // +0x1F8
+};
+// Fill remaining slots (indices 32-63) with fake_query at runtime is not possible
+// in a static initializer, so instead declare the array with all 64 explicit entries:
+
+static FakeANativeWindow g_fake_window = {
+    g_fake_window_vtable,   // vtable
+    1920,                   // width
+    1080,                   // height
+    1,                      // format (RGBA_8888)
+    0,                      // transform
+    0,                      // dataSpace
+    0,                      // usage
+};
 
 extern "C" void* ANativeWindow_fromSurface(void* surface) {
     fprintf(stderr, "[stub] libandroid: ANativeWindow_fromSurface called\n");
-    return (ANativeWindow)kNativeWindowToken;
+    return (ANativeWindow)&g_fake_window;
 }
 
 extern "C" int ANativeWindow_getWidth(ANativeWindow* window, int* width) {

@@ -157,42 +157,29 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
                     sizeof(kStartOnlySteps) / sizeof(kStartOnlySteps[0]));
     }
 
-    // Phase 1.20: announce the surface to libroblox — the missing render trigger.
+    // Phase 1.21: announce the surface to libroblox — the missing render trigger.
     // Roblox's Activity calls UpdateSurfaceAppWithPlatformParams when the SurfaceView
     // attaches. Without this, libroblox never attempts EGL.
     // Signature from disasm (0x242d488): (JNIEnv*, jclass, jobject surface, jstring platformParams)
     //   rdi=env, rsi=jclass, rdx=3rd arg→r15 (surface pointer), rcx=4th arg→rbx (platform params)
-    // NOTE: Calling this with (nullptr, nullptr) causes a SIGSEGV inside libroblox
-    //       after ANativeWindow_release (UPDATE-CRASH). Skipping for now; will retry
-    //       in 1.21 with corrected signature or alternate surface token.
-    //
-    // void* surface_sym = dlsym(handle,
-    //     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams");
-    // ...
-
-    // Phase 1.20b: try SendAppEventOnAppReady — signals app is ready to render.
-    // Signature from disasm (0x2c76d18): uses rcx, r8, r9 as args 3-5 (6 args total).
-    // CRASH: calling this causes SIGSEGV inside libroblox. Skipping; will retry
-    //        in 1.21 with corrected signature or alternate approach.
-    //
-    // void* ready_sym = dlsym(handle,
-    //     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2SendAppEventOnAppReady");
-    // ...
-
-    // Phase 1.20: announce the surface to libroblox — the missing render trigger.
-    // Roblox's Activity calls UpdateSurfaceAppWithPlatformParams when the SurfaceView
-    // attaches. Without this, libroblox never attempts EGL.
-    // Signature from disasm (0x242d488): (JNIEnv*, jclass, jobject surface, jstring platformParams)
-    //   rdi=env, rsi=jclass, rdx=3rd arg→r15 (surface pointer), rcx=4th arg→rbx (platform params)
-    // NOTE: Calling this causes SIGSEGV inside libroblox (UPDATE-CRASH). The crash occurs
-    //       after ANativeWindow_fromSurface/ANativeWindow_release are called, suggesting
-    //       libroblox tries to use the surface token or platform params in a way that
-    //       requires real Android framework integration. Skipping the call body; leaving
-    //       the dlsym lookup as documentation of the attempted interface.
-    //
-    // void* surface_sym = dlsym(handle,
-    //     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams");
-    // ...
+    void* surface_sym = dlsym(handle,
+        "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams");
+    if (surface_sym != nullptr) {
+        using UpdateSurfFn = int (*)(JNIEnv, jclass, jobject, jstring);
+        auto fn_surf = reinterpret_cast<UpdateSurfFn>(surface_sym);
+        const jobject receiver = ls::shim_shared_object();
+        // Use our fake ANativeWindow token as surface, nullptr as platform params
+        jobject fake_surface = (jobject)0x75000000ULL;
+        jstring fake_params = nullptr;
+        fprintf(stderr, "[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams=%p\n",
+                (void*)fn_surf);
+        fprintf(stderr, "[driver] call UpdateSurfaceApp(env=%p, receiver=%p, surface=%p, params=%p)\n",
+                static_cast<void*>(env), (void*)receiver, (void*)fake_surface, (void*)fake_params);
+        int rv = fn_surf(env, (jclass)receiver, fake_surface, fake_params);
+        fprintf(stderr, "[driver] return UpdateSurfaceApp rv=%d\n", rv);
+    } else {
+        fprintf(stderr, "[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams not found via dlsym\n");
+    }
 
     // Phase 1.20b: try SendAppEventOnAppReady — signals app is ready to render.
     // Signature from disasm (0x2c76d18): uses rcx, r8, r9 as args 3-5 (6 args total).
@@ -258,17 +245,17 @@ static void install_fake_singleton(void* handle) {
 
     // slot2 return object needs a valid vtable too (it gets dereferenced after slot2 returns)
     *(void**)fake_slot2_ret_obj = (void*)&fake_slot2_ret_vtable;
+    // Fill ALL 64 slots to prevent NULL dereference when libroblox calls any slot
+    for (int i = 0; i < 64; ++i) {
+        fake_slot2_ret_vtable.slots[i] = (void*)&fake_slot20_noop;
+    }
     fake_slot2_ret_vtable.slots[2] = (void*)&fake_slot2_stub;   // +0x10 (return valid ptr)
-    fake_slot2_ret_vtable.slots[3] = (void*)&fake_slot20_noop;  // +0x18
-    fake_slot2_ret_vtable.slots[20] = (void*)&fake_slot20_noop; // +0xa0
-    fake_slot2_ret_vtable.slots[21] = (void*)&fake_slot21_noop; // +0xa8
-    fake_slot2_ret_vtable.slots[40] = (void*)&fake_slot20_noop; // +0x140
 
-    // singleton vtable: slot2 returns synthetic object; slot20/21/22/40 are defensive no-ops
+    // singleton vtable: fill ALL slots with no-ops, then override specific ones
+    for (int i = 0; i < 64; ++i) {
+        fake_singleton_vtable.slots[i] = (void*)&fake_slot20_noop;
+    }
     fake_singleton_vtable.slots[2] = (void*)&fake_slot2_stub;   // +0x10
-    fake_singleton_vtable.slots[20] = (void*)&fake_slot20_noop; // +0xa0
-    fake_singleton_vtable.slots[21] = (void*)&fake_slot21_noop; // +0xa8
-    fake_singleton_vtable.slots[40] = (void*)&fake_slot20_noop; // +0x140
 
     *(void**)fake_singleton_obj = (void*)&fake_singleton_vtable;
 
