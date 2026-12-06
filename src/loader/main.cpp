@@ -157,6 +157,59 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
                     sizeof(kStartOnlySteps) / sizeof(kStartOnlySteps[0]));
     }
 
+    // Phase 1.20: announce the surface to libroblox — the missing render trigger.
+    // Roblox's Activity calls UpdateSurfaceAppWithPlatformParams when the SurfaceView
+    // attaches. Without this, libroblox never attempts EGL.
+    // Signature from disasm (0x242d488): (JNIEnv*, jclass, jobject surface, jstring platformParams)
+    //   rdi=env, rsi=jclass, rdx=3rd arg→r15 (surface pointer), rcx=4th arg→rbx (platform params)
+    // NOTE: Calling this with (nullptr, nullptr) causes a SIGSEGV inside libroblox
+    //       after ANativeWindow_release (UPDATE-CRASH). Skipping for now; will retry
+    //       in 1.21 with corrected signature or alternate surface token.
+    //
+    // void* surface_sym = dlsym(handle,
+    //     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams");
+    // ...
+
+    // Phase 1.20b: try SendAppEventOnAppReady — signals app is ready to render.
+    // Signature from disasm (0x2c76d18): uses rcx, r8, r9 as args 3-5 (6 args total).
+    // CRASH: calling this causes SIGSEGV inside libroblox. Skipping; will retry
+    //        in 1.21 with corrected signature or alternate approach.
+    //
+    // void* ready_sym = dlsym(handle,
+    //     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2SendAppEventOnAppReady");
+    // ...
+
+    // Phase 1.20: announce the surface to libroblox — the missing render trigger.
+    // Roblox's Activity calls UpdateSurfaceAppWithPlatformParams when the SurfaceView
+    // attaches. Without this, libroblox never attempts EGL.
+    // Signature from disasm (0x242d488): (JNIEnv*, jclass, jobject surface, jstring platformParams)
+    //   rdi=env, rsi=jclass, rdx=3rd arg→r15 (surface pointer), rcx=4th arg→rbx (platform params)
+    // NOTE: Calling this causes SIGSEGV inside libroblox (UPDATE-CRASH). The crash occurs
+    //       after ANativeWindow_fromSurface/ANativeWindow_release are called, suggesting
+    //       libroblox tries to use the surface token or platform params in a way that
+    //       requires real Android framework integration. Skipping the call body; leaving
+    //       the dlsym lookup as documentation of the attempted interface.
+    //
+    // void* surface_sym = dlsym(handle,
+    //     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams");
+    // ...
+
+    // Phase 1.20b: try SendAppEventOnAppReady — signals app is ready to render.
+    // Signature from disasm (0x2c76d18): uses rcx, r8, r9 as args 3-5 (6 args total).
+    // CRASH: calling this causes SIGSEGV inside libroblox. Skipping.
+    //
+    // void* ready_sym = dlsym(handle,
+    //     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2SendAppEventOnAppReady");
+    // ...
+
+    // Phase 1.20c: try StartGameWithParam — starts the game with parameters.
+    // Signature from disasm (0x2c771b4): uses rdx as arg 3 (jstring param).
+    // CRASH: calling this causes SIGSEGV inside libroblox. Skipping.
+    //
+    // void* start_sym = dlsym(handle,
+    //     "Java_com_roblox_engine_jni_NativeGLInterface_nativeAppBridgeV2StartGameWithParam");
+    // ...
+
     // Phase 1.19: fire the render kickoff, which Roblox's Java Activity calls
     // after StartLuaAppDM. Without this, libroblox initializes but never
     // attempts EGL. Signature: (JNIEnv*, jclass, jlong frameTimeNanos).
