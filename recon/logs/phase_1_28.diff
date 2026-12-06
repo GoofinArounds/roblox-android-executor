@@ -1,0 +1,49 @@
+diff --git a/src/loader/main.cpp b/src/loader/main.cpp
+index b981115..e54c29c 100644
+--- a/src/loader/main.cpp
++++ b/src/loader/main.cpp
+@@ -652,6 +652,44 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
+         }
+     }
+ 
++    // Phase 1.28 STEP 2: invoke the internal EGL render-device constructor
++    // directly, bypassing the Java chain. Recon finds every EGL call (104
++    // sites, 16 imports) inside the internal render module:
++    //   0x338ca54(window, arg2) -> operator new(0x50)
++    //                            -> 0x338caa8(this, window, arg2)
++    //   0x338caa8: eglGetDisplay -> eglInitialize -> eglChooseConfig ->
++    //              eglCreateContext -> eglMakeCurrent -> eglGetProcAddress x68
++    // No enclosing function is dlsym-able (all are internal) and no pthread
++    // start routine reaches them, so this is the prompt's Path B: invoke by
++    // vaddr. arg2 == 0 selects the windowed path, which only needs an
++    // ANativeWindow* that the libandroid stubs accept opaquely. Gated by
++    // RBX_1_28_DIRECT=1 so the default path is unchanged.
++    if (const char* direct28 = getenv("RBX_1_28_DIRECT")) {
++        if (direct28[0] == '1') {
++            void* sym = dlsym(
++                handle,
++                "Java_com_roblox_engine_jni_InputTraceBridge_nativeRecordTouchEvent");
++            uintptr_t base = (sym != nullptr) ? (uintptr_t)sym - 0x1b121f0 : 0;
++            fprintf(stderr, "[driver] 1.28 STEP2 base=0x%lx\n",
++                    (unsigned long)base);
++            if (base != 0) {
++                // Opaque, writable stand-in for ANativeWindow. The libandroid
++                // stubs only log/return; getWidth/getHeight write through the
++                // second (ABI-mismatched) argument, which is this buffer.
++                static unsigned char fake_window[0x100] = {};
++                using EglDeviceCtor = void* (*)(void*, void*);
++                auto ctor = reinterpret_cast<EglDeviceCtor>(base + 0x338ca54);
++                fprintf(stderr,
++                        "[driver] 1.28 STEP2 invoking EGL device ctor=%p window=%p arg2=0\n",
++                        (void*)ctor, (void*)fake_window);
++                void* device = ctor(fake_window, (void*)0);
++                fprintf(stderr,
++                        "[driver] 1.28 STEP2 EGL device ctor returned %p\n",
++                        device);
++            }
++        }
++    }
++
+     // Phase 1.26 STEP 4: run the looper pump for 5s after the frame loop and
+     // count dispatched fds. A dispatch requires libroblox to write to a fd it
+     // registered on this looper; with 3-B nothing is registered by libroblox,

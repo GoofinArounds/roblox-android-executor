@@ -1,0 +1,284 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "eglGetDisplay" not defined.
+Breakpoint 1 (eglGetDisplay) pending.
+Function "eglInitialize" not defined.
+Breakpoint 2 (eglInitialize) pending.
+Function "eglChooseConfig" not defined.
+Breakpoint 3 (eglChooseConfig) pending.
+Function "eglCreateContext" not defined.
+Breakpoint 4 (eglCreateContext) pending.
+Function "eglCreateWindowSurface" not defined.
+Breakpoint 5 (eglCreateWindowSurface) pending.
+Function "eglCreatePbufferSurface" not defined.
+Breakpoint 6 (eglCreatePbufferSurface) pending.
+Function "eglMakeCurrent" not defined.
+Breakpoint 7 (eglMakeCurrent) pending.
+Function "eglGetProcAddress" not defined.
+Breakpoint 8 (eglGetProcAddress) pending.
+Function "eglQuerySurface" not defined.
+Breakpoint 9 (eglQuerySurface) pending.
+Function "eglSwapInterval" not defined.
+Breakpoint 10 (eglSwapInterval) pending.
+Function "eglSwapBuffers" not defined.
+Breakpoint 11 (eglSwapBuffers) pending.
+Function "eglGetCurrentContext" not defined.
+Breakpoint 12 (eglGetCurrentContext) pending.
+Function "JNI_OnLoad" not defined.
+Breakpoint 13 (JNI_OnLoad) pending.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Breakpoint 13, 0x00007ffff0b685be in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_28 base=0x7fffeebc0000
+Breakpoint 14 at 0x7ffff1f4ca54
+Breakpoint 15 at 0x7ffff1f4ca7a
+Breakpoint 16 at 0x7ffff1f4cb72
+Breakpoint 17 at 0x7ffff1f4cb8b
+Breakpoint 18 at 0x7ffff1f4cd01
+Breakpoint 19 at 0x7ffff1f4cd7c
+Breakpoint 20 at 0x7ffff1f4db8a
+Breakpoint 21 at 0x7ffff1f4e0fb
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[driver] FAKE-SINGLETON: base=0x7fffeebc0000 obj=0x40e640 vtable=0x40e3c0 slot2=0x407060
+[stub] libandroid: ALooper_prepare(opts=1) -> 0x42dcf0 epoll=5 wake=6/7
+[stub] libandroid: ALooper_addFd looper=0x42dcf0 fd=8 ident=0x1 events=0x1 cb=(nil) data=(nil) -> 1
+[stub] libandroid: ALooper_forThread -> 0x42dcf0
+[driver] 1.26 STEP3-B looper=0x42dcf0 readfd=8 writefd=9 addFd=1 forThread=0x42dcf0
+[driver] V2InitWithParams non-null arg1: deviceModel=0x74000080 platform=0x74000090 version=0x74000030
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7ffff1864eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7ffff0cac035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7ffff79b3768, receiver=0x73000000, arg1=0x74000080)
+[New Thread 0x7fffae00f6c0 (LWP 75352) (id 2)]
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7ffff0c78f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[New Thread 0x7fffad80e6c0 (LWP 75353) (id 3)]
+[New Thread 0x7fffad00d6c0 (LWP 75354) (id 4)]
+[New Thread 0x7fffac80c6c0 (LWP 75355) (id 5)]
+[New Thread 0x7fffa7fff6c0 (LWP 75356) (id 6)]
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7ffff0f8e6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000010
+[1.10] driver: return nativeAppBridgeV2StartAppWithParams
+[1.10] driver: nativeAppBridgeStartLuaAppDM=0x7ffff0d28a6d
+[1.10] driver: call nativeAppBridgeStartLuaAppDM(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeStartLuaAppDM
+[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams=0x7ffff0fed488
+[driver] call UpdateSurfaceApp(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[driver] return UpdateSurfaceApp rv=1515870810
+[driver] nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams=0x7ffff18383d9
+[driver] call UpdateSurfaceGame(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=0x76010008, extra=0x76010000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x76010000 -> token=0x76000011
+[driver] return UpdateSurfaceGame rv=1515870810
+[driver] nativeAppBridgeV2StartGameWithParam=0x7ffff18371b4
+[driver] call StartGameWithParam(env=0x7ffff79b3768, receiver=0x73000000, param=(nil))
+[Thread 0x7fffac80c6c0 (LWP 75355) (id 5) exited]
+[New Thread 0x7fffa77fe6c0 (LWP 75357) (id 7)]
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000012
+[driver] return StartGameWithParam rv=1
+[driver] nativeAppBridgeV2ResumeGameWithPlatformParams=0x7ffff1838229
+[driver] call ResumeGameWithPlatformParams(env=0x7ffff79b3768, receiver=0x73000000, surface=0x75000000, params=0x76010008, extra=0x76010000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x76010000 -> token=0x76000013
+[driver] return ResumeGameWithPlatformParams rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnGameLoaded=0x7ffff18369bf
+[driver] call SendAppEventOnGameLoaded(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil))
+[driver] return SendAppEventOnGameLoaded rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnAppReady=0x7ffff1836d18
+[driver] call SendAppEventOnAppReady(env=0x7ffff79b3768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil), arg4=(nil))
+[driver] return SendAppEventOnAppReady rv=1515870810
+[driver] call SignalGameStreamingResolutionReady(fn=0x7ffff1842005)
+[driver] return SignalGameStreamingResolutionReady
+[driver] call TriggerAppConfigurationChanged(fn=0x7ffff184d3c8)
+[driver] return TriggerAppConfigurationChanged
+[driver] starting 10-tick frame loop
+[driver] tick 1 frameTimeNs=16666667
+[stub] jni: NewWeakGlobalRef obj=0xfe502b -> token=0x76000014
+[driver] tick 2 frameTimeNs=33333334
+[stub] jni: NewWeakGlobalRef obj=0x1fca056 -> token=0x76000015
+[driver] tick 3 frameTimeNs=50000001
+[stub] jni: NewWeakGlobalRef obj=0x2faf081 -> token=0x76000016
+[driver] tick 4 frameTimeNs=66666668
+[stub] jni: NewWeakGlobalRef obj=0x3f940ac -> token=0x76000017
+[driver] tick 5 frameTimeNs=83333335
+[stub] jni: NewWeakGlobalRef obj=0x4f790d7 -> token=0x76000018
+[driver] tick 6 frameTimeNs=100000002
+[stub] jni: NewWeakGlobalRef obj=0x5f5e102 -> token=0x76000019
+[driver] tick 7 frameTimeNs=116666669
+[stub] jni: NewWeakGlobalRef obj=0x6f4312d -> token=0x7600001a
+[driver] tick 8 frameTimeNs=133333336
+[stub] jni: NewWeakGlobalRef obj=0x7f28158 -> token=0x7600001b
+[driver] tick 9 frameTimeNs=150000003
+[stub] jni: NewWeakGlobalRef obj=0x8f0d183 -> token=0x7600001c
+[driver] tick 10 frameTimeNs=166666670
+[stub] jni: NewWeakGlobalRef obj=0x9ef21ae -> token=0x7600001d
+[driver] frame loop complete
+[driver] 1.28 STEP2 base=0x7fffeebc0000
+[driver] 1.28 STEP2 invoking EGL device ctor=0x7ffff1f4ca54 window=0x40e700 arg2=0
+=== 1_28 CTOR ENTERED window=0x0 arg2=0x0
+=== 1_28 CTOR CALL this=0x7fffae124580 window=0x40e700 arg2=0x0
+[stub] libandroid: ANativeWindow_acquire called
+=== 1_28 ABOUT-EGL-GET-DISPLAY
+=== 1_28 EGL-GET-DISPLAY rdi=0x0
+[stub] libEGL: eglGetDisplay called
+=== 1_28 ABOUT-EGL-INITIALIZE display=0x7fffeeba3025
+=== 1_28 EGL-INITIALIZE dpy=0x7fffeeba3025 major=0x0 minor=0x0
+[stub] libEGL: eglInitialize called
+=== 1_28 ABOUT-EGL-CHOOSE-CONFIG
+=== 1_28 EGL-CHOOSE-CONFIG dpy=0x7fffeeba3025 attribs=0x7fffffffd200 configs=0x7fffffffd2c0 size=1
+[stub] libEGL: eglChooseConfig called
+=== 1_28 ABOUT-EGL-CREATE-CONTEXT
+=== 1_28 EGL-CREATE-CONTEXT dpy=0x7fffeeba3025 cfg=0x7fffeeba3024 share=0x0 attribs=0x7fffef33b1c4
+[stub] libEGL: eglCreateContext called
+=== 1_28 ABOUT-EGL-CREATE-WINDOW-SURFACE
+=== 1_28 EGL-CREATE-WINDOW-SURFACE dpy=0x7fffeeba3025 cfg=0x7fffeeba3024 win=0x40e700 attribs=0x0
+[stub] libEGL: eglCreateWindowSurface called
+=== 1_28 ABOUT-EGL-MAKE-CURRENT
+=== 1_28 EGL-MAKE-CURRENT dpy=0x7fffeeba3025 draw=0x7fffeeba3022 read=0x7fffeeba3022 ctx=0x7fffeeba3023
+[stub] libEGL: eglMakeCurrent called
+=== 1_28 EGL-QUERY-SURFACE dpy=0x7fffeeba3025 surf=0x7fffeeba3022 attr=0x3057 val=0x7fffae1245b8
+[stub] libEGL: eglQuerySurface called
+=== 1_28 EGL-QUERY-SURFACE dpy=0x7fffeeba3025 surf=0x7fffeeba3022 attr=0x3056 val=0x7fffae1245bc
+[stub] libEGL: eglGetConfigAttrib called
+=== 1_28 EGL-SWAP-INTERVAL dpy=0x7fffeeba3025 interval=0
+[stub] libEGL: eglSwapInterval called
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef0c5c6
+[stub] libEGL: eglGetProcAddress called
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeedea550
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeeeef0fa
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef9e731
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef033155
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee24cfe
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee5f738
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef014a6a
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee5f744
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef033167
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeeeef10f
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef81cf4
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0e128a
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef138465
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee7b426
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeefbbf59
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee24d13
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef04fa74
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef033178
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef0c5d8
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeefbbf6c
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeeff7613
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeefbbf6c
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee7b436
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef033192
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0c2f59
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0890c2
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef155623
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee24d2a
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee99697
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef81d08
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeeeef120
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef9e749
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef04fa8e
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef64d91
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee07238
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef04faa2
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef81d15
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee42877
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef2b037
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef2b05b
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef014a79
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef9e75a
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee07246
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeeff7629
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0e1297
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee5f752
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef171afb
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef47d7b
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeefd955e
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0890d1
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef138475
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0fd684
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee07257
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeeeb698b
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef47d8b
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeefd9571
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef04fab4
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0a5fc5
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef155635
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0c2f6b
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeefbbf7f
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0890e7
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0e12aa
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee42898
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef2b073
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef04face
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef13848e
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeeff7639
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeeeef130
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeeeef140
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef64d9c
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef155652
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeefd9588
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeedea565
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeeeef150
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee428aa
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef64daf
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee0726b
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef014a94
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeeeb699d
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef0c5f5
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee24d36
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef1384a2
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0fd695
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee5f762
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeefd9598
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeeeb69b0
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef0c60b
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeefd95a9
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeef2b037
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0e12c3
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0331a1
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0e12ea
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef1384bb
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0c2f83
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef06bd99
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffef0fd6a5
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee996a6
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee7b44c
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee7b45f
+=== 1_28 EGL-GET-PROC-ADDRESS name=0x7fffeee5f775
+[driver] 1.28 STEP2 EGL device ctor returned 0x7fffae124580
+[New Thread 0x7fffac80c6c0 (LWP 75358) (id 8)]
+[pump] started
+[driver] 1.26 STEP4 pump spawned=1
+[pump] exiting iters=50 events=0 dispatches=0
+[driver] 1.26 STEP4 pump joined iters=50 events=0 dispatches=0
+[Thread 0x7fffac80c6c0 (LWP 75358) (id 8) exited]
+[Thread 0x7fffa77fe6c0 (LWP 75357) (id 7) exited]
+[Thread 0x7fffad00d6c0 (LWP 75354) (id 4) exited]
+[Thread 0x7fffad80e6c0 (LWP 75353) (id 3) exited]
+[Thread 0x7fffae00f6c0 (LWP 75352) (id 2) exited]
+[Thread 0x7ffff79b3780 (LWP 75347) (id 1) exited]
+[Thread 0x7fffa7fff6c0 (LWP 75356) (id 6) exited]
+[New process 75347 (id 9)]
+[Inferior 1 (process 75347) exited normally]
+=== 1_28 EXITCODE=0 ===
