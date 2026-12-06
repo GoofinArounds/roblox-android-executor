@@ -1,0 +1,53 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "JNI_OnLoad" not defined.
+Breakpoint 1 (JNI_OnLoad) pending.
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+
+Breakpoint 1, 0x00007ffff0b685be in JNI_OnLoad () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+=== 1_15 BASE = 0x7fffeebc0000
+=== 1_15 FLAG-BEFORE 708c1f0 = 0x0
+=== 1_15 SINGLETON-BEFORE 73dc000 = 0x0
+=== 1_15 VTABLE-BEFORE 6f58f88+0x10 = 0x7ffff0c476f2
+=== 1_15 VTABLE-BEFORE 6f58f88+0xa8 = 0x7ffff5708970
+=== 1_15 FORCED 708c1f0=0x1
+=== 1_15 PATCHED vtable+0x10 = 0x7ffff18305b0
+=== 1_15 PATCHED vtable+0xa8 = 0x7ffff18305b0
+=== 1_15 FORCED 73dc000 = 0x7ffff5f9c0c0
+Breakpoint 2 at 0x7ffff1839bb2
+Breakpoint 3 at 0x7ffff1839c7c
+Breakpoint 4 at 0x7ffff0fecc9c
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7ffff1864eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7ffff79b3768, receiver=0x73000000)
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7ffff0cac035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7ffff79b3768, receiver=0x73000000)
+[New Thread 0x7fffae00f6c0 (LWP 113187) (id 2)]
+[Switching to thread 2 (Thread 0x7fffae00f6c0 (LWP 113187))]
+=== 1_15 AT-2c79bb2 tid=2 rax(vtable)=0x7ffff5b18f88
+=== 1_15 AT-2c79bb2 calling slot2 at 0x7ffff18305b0
+libunwind: _Unwind_Resume - _Unwind_Resume() can't return
+
+Thread 2 "Main" received signal SIGABRT, Aborted.
+0x00007ffff7aa7cec in __pthread_kill_implementation () from /lib64/libc.so.6
+=== 1_15 STOP RIP-BASE = 0x8ee7cec
+=== 1_15 SINGLETON-AFTER-RUN 73dc000 = 0x7ffff5f9c0c0
+#0  0x00007ffff7aa7cec in __pthread_kill_implementation () from /lib64/libc.so.6
+#1  0x00007ffff7a4bf4e in raise () from /lib64/libc.so.6
+#2  0x00007ffff7a3343f in abort () from /lib64/libc.so.6
+#3  0x00007fffeeb69100 in abort () from build/android_stubs/libc.so
+#4  0x00007ffff183063e in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff0ba022f in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#6  0x00007ffff7aa5c42 in start_thread () from /lib64/libc.so.6
+#7  0x00007ffff7b2b19c in __clone3 () from /lib64/libc.so.6
