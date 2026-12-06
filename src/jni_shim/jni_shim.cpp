@@ -1,7 +1,9 @@
 #include "jni_shim.h"
 
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <mutex>
 #include <string>
 #include <unordered_map>
@@ -267,6 +269,11 @@ enum NativeSlot : int {
     kGetJavaVM = 219,
     kGetStringRegion = 220,
     kGetStringUTFRegion = 221,
+    // Phase 1.24b: UpdateSurfaceGame calls slot 0x710 (226) directly, which is
+    // NewWeakGlobalRef in the JNI 1.6 table. It was falling through to
+    // host_native_Unimplemented and returning NULL.
+    kNewWeakGlobalRef = 226,
+    kDeleteWeakGlobalRef = 227,
     kExceptionCheck = 228,
     kNewDirectByteBuffer = 229,
     kGetDirectBufferAddress = 230,
@@ -439,6 +446,24 @@ jboolean host_native_IsSameObject(JNIEnv, jobject a, jobject b) {
 
 jobject host_native_NewLocalRef(JNIEnv, jobject obj) {
     return obj;
+}
+
+// Phase 1.24b: weak global references. The host stand-in has no weak table, so
+// hand out a distinct non-NULL token per call. Until now slots 226/227 fell
+// through to host_native_Unimplemented (NULL), which is what UpdateSurfaceGame
+// stored before returning.
+static std::atomic<uintptr_t> g_weak_ref_counter{0x76000010};
+
+jweak host_native_NewWeakGlobalRef(JNIEnv, jobject obj) {
+    uintptr_t token = g_weak_ref_counter.fetch_add(1);
+    fprintf(stderr, "[stub] jni: NewWeakGlobalRef obj=0x%lx -> token=0x%lx\n",
+            (unsigned long)(uintptr_t)obj, (unsigned long)token);
+    return reinterpret_cast<jweak>(token);
+}
+
+void host_native_DeleteWeakGlobalRef(JNIEnv, jweak ref) {
+    fprintf(stderr, "[stub] jni: DeleteWeakGlobalRef ref=0x%lx (no-op)\n",
+            (unsigned long)(uintptr_t)ref);
 }
 
 jint host_native_EnsureLocalCapacity(JNIEnv, jint) {
@@ -719,6 +744,10 @@ JavaVM* JniState::hostJavaVM() {
         reinterpret_cast<JNIGenericFn>(&host_native_IsSameObject);
     g_host_native.slots[kNewLocalRef] =
         reinterpret_cast<JNIGenericFn>(&host_native_NewLocalRef);
+    g_host_native.slots[kNewWeakGlobalRef] =
+        reinterpret_cast<JNIGenericFn>(&host_native_NewWeakGlobalRef);
+    g_host_native.slots[kDeleteWeakGlobalRef] =
+        reinterpret_cast<JNIGenericFn>(&host_native_DeleteWeakGlobalRef);
     g_host_native.slots[kEnsureLocalCapacity] =
         reinterpret_cast<JNIGenericFn>(&host_native_EnsureLocalCapacity);
     g_host_native.slots[kGetObjectClass] =

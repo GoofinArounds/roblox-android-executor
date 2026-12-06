@@ -68,6 +68,51 @@ void install_signal_handlers() {
     sigaction(SIGBUS,  &sa, nullptr);
 }
 
+// Phase 1.24b: diagnostic tracer. Installed AFTER the 1.8b handler so it is the
+// active outermost handler: every crash is logged (address + backtrace) before
+// signal_handler resets to SIG_DFL and re-raises. Without this we were blind to
+// masked crashes.
+struct sigaction g_prev_segv;
+struct sigaction g_prev_abrt;
+struct sigaction g_prev_bus;
+
+void trace_signal(int sig, siginfo_t* info, void* ctx) {
+    void* bt[16];
+    int n = backtrace(bt, 16);
+    fprintf(stderr, "[trace] SIG%d addr=%p\n", sig, info != nullptr ? info->si_addr : nullptr);
+    for (int i = 0; i < n; ++i) {
+        Dl_info dl;
+        if (dladdr(bt[i], &dl) && dl.dli_fname != nullptr) {
+            uintptr_t offset = (uintptr_t)bt[i] - (uintptr_t)dl.dli_fbase;
+            fprintf(stderr, "[trace]   frame %2d: %s+%#lx\n", i, dl.dli_fname,
+                    (unsigned long)offset);
+        }
+    }
+    // Chain to the previous handler (the existing 1.8b one, or default).
+    const struct sigaction* prev =
+        (sig == SIGSEGV) ? &g_prev_segv :
+        (sig == SIGABRT) ? &g_prev_abrt : &g_prev_bus;
+    if ((prev->sa_flags & SA_SIGINFO) != 0 && prev->sa_sigaction != nullptr) {
+        prev->sa_sigaction(sig, info, ctx);
+    } else if (prev->sa_handler == SIG_DFL || prev->sa_handler == SIG_IGN ||
+               prev->sa_handler == nullptr) {
+        signal(sig, prev->sa_handler == nullptr ? SIG_DFL : prev->sa_handler);
+        raise(sig);
+    } else {
+        prev->sa_handler(sig);
+    }
+}
+
+void install_signal_tracer() {
+    struct sigaction sa = {};
+    sa.sa_sigaction = trace_signal;
+    sa.sa_flags = SA_SIGINFO | SA_RESTART;
+    sigemptyset(&sa.sa_mask);
+    sigaction(SIGSEGV, &sa, &g_prev_segv);
+    sigaction(SIGABRT, &sa, &g_prev_abrt);
+    sigaction(SIGBUS,  &sa, &g_prev_bus);
+}
+
 // JNI_OnLoad contract as consumed on the Linux host: the ART runtime hands
 // the library a JavaVM* plus a JNIEnv* interface pointer; the return value is
 // the highest JNI version the library supports.
@@ -358,6 +403,11 @@ static void install_fake_singleton(void* handle) {
 int main(int argc, char** argv) {
     // Phase 1.8b: install signal handlers BEFORE dlopen
     install_signal_handlers();
+    // Phase 1.24b: install the tracer after the 1.8b handler so it becomes the
+    // active outermost handler and chains into the 1.8b handler. (Installing it
+    // first would let install_signal_handlers overwrite it, so no trace would
+    // ever be emitted.)
+    install_signal_tracer();
 
     std::string lib_path = "/usr/lib/libroblox.so";
     std::string lib_dir = "/usr/lib";
