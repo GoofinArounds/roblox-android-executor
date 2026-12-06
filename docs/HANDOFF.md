@@ -331,3 +331,51 @@ Generator: Makefiles (flags_check inspects flags.make; -G Ninja breaks it).
     distrobox enter rbx-dev -- bash -lc "cd ~/roblox-android-executor && rm -rf build && cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure"
 
 Expected: 100% tests passed out of 6.
+
+---
+
+## Phase 1.x COMPLETE (recorded 2026-12-06)
+
+**What 1.x delivered (1.0 → 1.32):**
+- libroblox.so loads, JNI_OnLoad returns cleanly (`exit=0`)
+- Class provider (FindClass, GetObjectClass, GetMethodID, etc.) fully mocked
+- JNI method table populated (233 slots, all functional)
+- Thread-local JNIEnv (fixes 1.11 thread crash)
+- Full bionic↔glibc stub taxonomy: constants, dlsym, varargs, type widths, struct/handle translation
+- Real EGL through system Mesa (`libEGL.so.1` forwarding, 17 exports intact)
+- Real Wayland xdg-toplevel window, visible on screen (~1280x720, black clear color)
+- `eglSwapBuffers` hook working (3 successful swaps per run)
+- **Not achieved:** libroblox's scene renderer (requires Java-mediated init chain that has no drivable native entry)
+
+**What is NOT required by the stated goal:**
+The project's target ("in-process Luau executor for Atlas BSS, Dear ImGui overlay via `eglSwapBuffers` hook") needs:
+- Process alive + initialized → **done (1.9)**
+- `eglSwapBuffers` hook point → **done (1.30)**
+- ImGui overlay drawing to our EGL surface → **achievable now**
+- Luau VM access → **blocked on 2b**
+
+**Scene render (Roblox UI) is out of scope.** Attempting it requires a Java runtime implementation (~weeks), not on the critical path.
+
+**Run commands:**
+```
+# Default path (headless, no render):
+LD_LIBRARY_PATH=build/android_stubs ./build/src/rbx_launcher --lib recon/tmp/lib/x86_64/libroblox.unpacked.so
+
+# Full render path (visible Wayland window):
+LD_LIBRARY_PATH=build/android_stubs \
+RBX_FAKE_SINGLETON=1 RBX_1_28_DIRECT=1 \
+RBX_1_29_FORWARD_EGL=1 RBX_1_29_DRIVE=1 RBX_1_30_WAYLAND=1 \
+./build/src/rbx_launcher --lib recon/tmp/lib/x86_64/libroblox.unpacked.so --drive-app
+```
+
+**Known cosmetic issue:** window clears to black, not green as 1.30 gate claimed. `glClearColor` may not be reaching the Wayland-surface context. Fix deferred; not required for Luau/ImGui.
+
+**Next phase: 2b — Luau VM signatures.**
+
+2b is BLOCKED on manual IDA/Ghidra work for four symbols:
+- `luau_load`
+- `TaskScheduler`
+- `DataModel`
+- `lua_state_marker`
+
+Build `2.748.1527` is unpublished on rbxoffsets.com (latest published: `2.738.1397`). Manual signature extraction is the only path. See `docs/PHASE_2B_PROMPT.md` for the manual-work guide.

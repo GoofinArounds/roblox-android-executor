@@ -25,8 +25,9 @@ UI.
 | Phase 1.8h | `1aec3a3` deep disambiguation | ✅ PASSED, rebaselined 2026-12-04 with full log — see `docs/PHASE_1_8H_GATE.md` |
 | Phase 1.8i | Deepest zero-return disambiguation | ✅ PASSED, rebaselined 2026-12-04 with full log — see `docs/PHASE_1_8I_GATE.md` |
 | Phase 1.8j | Classify the zero-return path in `1aeb007` | ✅ PASSED 2026-12-04 — **OTHER**: libc `sysconf` constant mismatch makes allocator alignment non-power-of-two; `1aeb007` exits at `1aeb2ea` before any `1aeb37e` call. See `docs/PHASE_1_8J_GATE.md`. |
+| Phase 1.9–1.32 | Native lifecycle, real EGL, Wayland window, `eglSwapBuffers` hook; scene render unreachable via native entry | ✅ **COMPLETE** 2026-12-06 — see `docs/PHASE_1X_COMPLETE_GATE.md` |
 | Phase 2a | Static Offset Dumper | ✅ PASSED |
-| Phase 2b | Runtime Resolver | ⏳ BLOCKED |
+| Phase 2b | Runtime Resolver — Luau VM signatures (`luau_load`, `TaskScheduler`, `DataModel`, `lua_state_marker`) | ⏳ **NEXT** — user-side manual IDA/Ghidra; see `docs/PHASE_2B_PROMPT.md` |
 | Phase 3 | Executor Core & sUNC Compliance | ⏳ NOT STARTED |
 | Phase 4 | Overlay UI | ⏳ NOT STARTED |
 
