@@ -15,19 +15,21 @@ UI.
 | Phase 1.5 | Bionic libc/libm/libdl providers (ABI-corrected) | ✅ PASSED |
 | Phase 1.6 | Headless GLES2/EGL stub surface | ✅ PASSED |
 | Phase 1.7 | APS2 packed-relocation unpack | ✅ PASSED |
-| Phase 1.8 | Data-import providers (`AMEDIAFORMAT_KEY_*`, libc data globals) | ✅ PASSED |
-| Phase 1.8b | Allocator abort diagnosis (signal handler, getentropy) | ✅ PASSED |
-| Phase 1.8c | Full allocator disassembly + breakpoint sweep | ✅ PASSED |
-| Phase 1.8d | Discriminate 0x80-allocation failure path | ✅ PASSED |
-| Phase 1.8e | NULL-return site classification | ✅ PASSED (single-site) — see `docs/PHASE_1_8E_GATE.md` |
-| Phase 1.8f | `1aebdfa` NULL-reason disambiguation | ✅ PASSED — see `docs/PHASE_1_8F_GATE.md` |
-| Phase 1.8g | `1aebeac` NULL-reason disambiguation | ✅ PASSED — see `docs/PHASE_1_8G_GATE.md` |
-| Phase 1.8h | `1aec3a3` deep disambiguation | ✅ PASSED, rebaselined 2026-12-04 with full log — see `docs/PHASE_1_8H_GATE.md` |
-| Phase 1.8i | Deepest zero-return disambiguation | ✅ PASSED, rebaselined 2026-12-04 with full log — see `docs/PHASE_1_8I_GATE.md` |
-| Phase 1.8j | Classify the zero-return path in `1aeb007` | ✅ PASSED 2026-12-04 — **OTHER**: libc `sysconf` constant mismatch makes allocator alignment non-power-of-two; `1aeb007` exits at `1aeb2ea` before any `1aeb37e` call. See `docs/PHASE_1_8J_GATE.md`. |
-| Phase 1.9–1.32 | Native lifecycle, real EGL, Wayland window, `eglSwapBuffers` hook; scene render unreachable via native entry | ✅ **COMPLETE** 2026-12-06 — see `docs/PHASE_1X_COMPLETE_GATE.md` |
+| Phase 1.8 | Data-import providers | ✅ PASSED |
+| Phase 1.8b–1.8i | Allocator abort diagnosis chain | ✅ PASSED |
+| Phase 1.8j–1.8q | Stub taxonomy sweep (constants, dlsym, varargs, types, structs) | ✅ PASSED |
+| Phase 1.8rst | Struct/handle completions + HardAssert classification | ✅ PASSED |
+| Phase 1.9 | JNI capability surface (class provider, method table) | ✅ PASSED |
+| Phase 1.10–1.11 | App-lifecycle driver + thread-local JNIEnv | ✅ PASSED |
+| Phase 1.12–1.16 | Singleton chain (EnableAppBridgeComponents, 0x73dc000) | ✅ PASSED |
+| Phase 1.17–1.22 | Lifecycle sequence probes | ✅ PASSED |
+| Phase 1.23–1.27 | Scheduler / Java-bridge diagnostics | ✅ PASSED |
+| Phase 1.28–1.29 | Direct EGL caller discovery + system Mesa forwarder | ✅ PASSED |
+| Phase 1.30 | Real Wayland visible window | ✅ PASSED |
+| Phase 1.31–1.32 | Scene-renderer chain traced → GATE-UNREACHABLE | ✅ PASSED |
+| **Phase 1.x** | **Libroblox initialized + EGL + visible window** | **✅ COMPLETE** |
 | Phase 2a | Static Offset Dumper | ✅ PASSED |
-| Phase 2b | Runtime Resolver — Luau VM signatures (`luau_load`, `TaskScheduler`, `DataModel`, `lua_state_marker`) | ⏳ **NEXT** — user-side manual IDA/Ghidra; see `docs/PHASE_2B_PROMPT.md` |
+| **Phase 2b** | **Luau VM signatures (user-side manual IDA/Ghidra)** | **⏳ NEXT** |
 | Phase 3 | Executor Core & sUNC Compliance | ⏳ NOT STARTED |
 | Phase 4 | Overlay UI | ⏳ NOT STARTED |
 
@@ -50,10 +52,20 @@ UI.
 - **libcurl** (for `rbxoffsets_client.cpp` cross-reference)
 - **Roblox Android APK** (for recon extraction) — build `com.roblox.client 2.748.1527/22294`
 
-### Host Dependencies (Arch Linux example)
+### Host Dependencies (Bazzite / Fedora Atomic)
+
+The host is Fedora Atomic. Do **not** `rpm-ostree` layer Mesa dev packages (conflicts with Bazzite-patched Mesa). Build inside a Distrobox container:
 
 ```bash
-sudo pacman -S cmake gcc python python-pip libcurl
+distrobox create --name rbx-dev --image registry.fedoraproject.org/fedora:latest -Y
+distrobox enter rbx-dev -- sudo dnf install -y gcc gcc-c++ cmake make ninja-build \
+  mesa-libGLES-devel mesa-libEGL-devel libcurl-devel gdb binutils python3
+```
+
+Build (from inside the container):
+
+```bash
+distrobox enter rbx-dev -- bash -lc 'cd ~/roblox-android-executor && rm -rf build && cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure'
 ```
 
 ## Building
