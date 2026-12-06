@@ -726,10 +726,20 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
                                 "[driver] 1.29 STEP4 device=%p vptr=%p cur_ctx=%p present=%p\n",
                                 device, (void*)vt, cur, (void*)present);
                         if (glClearColor && glClear) {
-                            glClearColor(0.10f, 0.20f, 0.30f, 1.0f);
+                            // Phase 1.30: with the Wayland window the same clear
+                            // lands in a visible toplevel, so use an obvious
+                            // colour for eyeball confirmation.
+                            const char* wl30 = getenv("RBX_1_30_WAYLAND");
+                            const bool visible30 =
+                                wl30 && wl30[0] == '1';
+                            if (visible30)
+                                glClearColor(0.05f, 0.85f, 0.35f, 1.0f);
+                            else
+                                glClearColor(0.10f, 0.20f, 0.30f, 1.0f);
                             glClear(0x00004000u);  // GL_COLOR_BUFFER_BIT
                             fprintf(stderr,
-                                    "[driver] 1.29 STEP4 glClear ok glerr=0x%x\n",
+                                    "[driver] 1.30 STEP4 glClear visible=%d ok glerr=0x%x\n",
+                                    visible30 ? 1 : 0,
                                     glGetError ? glGetError() : 0u);
                         }
                         if (present) {

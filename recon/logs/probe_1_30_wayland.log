@@ -1,0 +1,141 @@
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[driver] FAKE-SINGLETON: base=0x7f4d61000000 obj=0x40e640 vtable=0x40e3c0 slot2=0x407270
+[stub] libandroid: ALooper_prepare(opts=1) -> 0x2a184c40 epoll=5 wake=6/7
+[stub] libandroid: ALooper_addFd looper=0x2a184c40 fd=8 ident=0x1 events=0x1 cb=(nil) data=(nil) -> 1
+[stub] libandroid: ALooper_forThread -> 0x2a184c40
+[driver] 1.26 STEP3-B looper=0x2a184c40 readfd=8 writefd=9 addFd=1 forThread=0x2a184c40
+[driver] V2InitWithParams non-null arg1: deviceModel=0x74000080 platform=0x74000090 version=0x74000030
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7f4d63ca4eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7f4d69df5768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7f4d630ec035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7f4d69df5768, receiver=0x73000000, arg1=0x74000080)
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7f4d630b8f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7f4d69df5768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7f4d633ce6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x7f4d69df5768, receiver=0x73000000, arg1=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000010
+[1.10] driver: return nativeAppBridgeV2StartAppWithParams
+[1.10] driver: nativeAppBridgeStartLuaAppDM=0x7f4d63168a6d
+[1.10] driver: call nativeAppBridgeStartLuaAppDM(env=0x7f4d69df5768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeStartLuaAppDM
+[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams=0x7f4d6342d488
+[driver] call UpdateSurfaceApp(env=0x7f4d69df5768, receiver=0x73000000, surface=0x75000000, params=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[driver] return UpdateSurfaceApp rv=1515870810
+[driver] nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams=0x7f4d63c783d9
+[driver] call UpdateSurfaceGame(env=0x7f4d69df5768, receiver=0x73000000, surface=0x75000000, params=0x76010008, extra=0x76010000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x76010000 -> token=0x76000011
+[driver] return UpdateSurfaceGame rv=1515870810
+[driver] nativeAppBridgeV2StartGameWithParam=0x7f4d63c771b4
+[driver] call StartGameWithParam(env=0x7f4d69df5768, receiver=0x73000000, param=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000012
+[driver] return StartGameWithParam rv=1
+[driver] nativeAppBridgeV2ResumeGameWithPlatformParams=0x7f4d63c78229
+[driver] call ResumeGameWithPlatformParams(env=0x7f4d69df5768, receiver=0x73000000, surface=0x75000000, params=0x76010008, extra=0x76010000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x76010000 -> token=0x76000013
+[driver] return ResumeGameWithPlatformParams rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnGameLoaded=0x7f4d63c769bf
+[driver] call SendAppEventOnGameLoaded(env=0x7f4d69df5768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil))
+[driver] return SendAppEventOnGameLoaded rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnAppReady=0x7f4d63c76d18
+[driver] call SendAppEventOnAppReady(env=0x7f4d69df5768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil), arg4=(nil))
+[driver] return SendAppEventOnAppReady rv=1515870810
+[driver] call SignalGameStreamingResolutionReady(fn=0x7f4d63c82005)
+[driver] return SignalGameStreamingResolutionReady
+[driver] call TriggerAppConfigurationChanged(fn=0x7f4d63c8d3c8)
+[driver] return TriggerAppConfigurationChanged
+[driver] starting 10-tick frame loop
+[driver] tick 1 frameTimeNs=16666667
+[stub] jni: NewWeakGlobalRef obj=0xfe502b -> token=0x76000014
+[driver] tick 2 frameTimeNs=33333334
+[stub] jni: NewWeakGlobalRef obj=0x1fca056 -> token=0x76000015
+[driver] tick 3 frameTimeNs=50000001
+[stub] jni: NewWeakGlobalRef obj=0x2faf081 -> token=0x76000016
+[driver] tick 4 frameTimeNs=66666668
+[stub] jni: NewWeakGlobalRef obj=0x3f940ac -> token=0x76000017
+[driver] tick 5 frameTimeNs=83333335
+[stub] jni: NewWeakGlobalRef obj=0x4f790d7 -> token=0x76000018
+[driver] tick 6 frameTimeNs=100000002
+[stub] jni: NewWeakGlobalRef obj=0x5f5e102 -> token=0x76000019
+[driver] tick 7 frameTimeNs=116666669
+[stub] jni: NewWeakGlobalRef obj=0x6f4312d -> token=0x7600001a
+[driver] tick 8 frameTimeNs=133333336
+[stub] jni: NewWeakGlobalRef obj=0x7f28158 -> token=0x7600001b
+[driver] tick 9 frameTimeNs=150000003
+[stub] jni: NewWeakGlobalRef obj=0x8f0d183 -> token=0x7600001c
+[driver] tick 10 frameTimeNs=166666670
+[stub] jni: NewWeakGlobalRef obj=0x9ef21ae -> token=0x7600001d
+[driver] frame loop complete
+[driver] 1.28 STEP2 base=0x7f4d61000000
+[driver] 1.28 STEP2 invoking EGL device ctor=0x7f4d6438ca54 window=0x40e700 arg2=0
+[stub] libandroid: ANativeWindow_acquire called
+[egl_fwd] system libEGL.so.1 = 0x2a188610
+[egl_fwd] system libGLESv2.so.2 = 0x2a18a760
+[egl_fwd] 1.30 WAYLAND-BIND wl_compositor v4 name=1 -> 0x2a1903d0
+[egl_fwd] 1.30 WAYLAND-BIND xdg_wm_base v1 name=10 -> 0x2a193350
+[egl_fwd] 1.30 WAYLAND-READY wl_display=0x2a18c040 compositor=0x2a1903d0 xdg_wm_base=0x2a193350
+[egl_fwd] 1.30 WAYLAND-DISPLAY wl_display=0x2a18c040 egl=0x2a1e7090
+[egl_fwd] eglInitialize(0x2a1e7090) -> 1 (maj=-1 min=-1)
+[egl_fwd] eglChooseConfig: forwarding with EGL_WINDOW_BIT request
+[egl_fwd] eglChooseConfig -> 1 (num=1 cfg0=0x2a2314d0)
+[egl_fwd] eglCreateContext(0x2a1e7090,0x2a2314d0) -> 0x2a230570
+[egl_fwd] 1.30 WAYLAND-TOPLEVEL-CONFIGURE w=0 h=0
+[egl_fwd] 1.30 WAYLAND-CONFIGURE xdg_surface=0x2a1e7e30 serial=340
+[egl_fwd] 1.30 WAYLAND-ACK-CONFIGURE serial=340
+[egl_fwd] 1.30 WAYLAND-EGL-WINDOW wl_surface=0x2a1ed170 size=1280x720 -> 0x2a344d40
+[egl_fwd] 1.30 WAYLAND-CREATE-WINDOW-SURFACE wl_egl_window=0x2a344d40 -> 0x2a344de0
+[egl_fwd] eglMakeCurrent(0x2a1e7090,0x2a344de0,0x2a344de0,0x2a230570) -> 1
+[egl_fwd] eglQuerySurface(0x2a344de0, 0x3057) -> 1 val=1280
+[egl_fwd] eglQuerySurface(0x2a344de0, 0x3056) -> 1 val=720
+[egl_fwd] eglSwapInterval(0x2a1e7090,0) -> 1
+[egl_fwd] eglGetProcAddress('glBindVertexArray') -> 0x7f4d1d3d8c20
+[egl_fwd] eglGetProcAddress('glDeleteVertexArrays') -> 0x7f4d1d3dc000
+[egl_fwd] eglGetProcAddress('glGenVertexArrays') -> 0x7f4d1d3deaa0
+[egl_fwd] eglGetProcAddress('glMapBuffer') -> 0x7f4d1d3e4420
+[egl_fwd] eglGetProcAddress('glUnmapBuffer') -> 0x7f4d1d3ee6c0
+[egl_fwd] eglGetProcAddress('glMapBufferRange') -> 0x7f4d1d3e4480
+[egl_fwd] eglGetProcAddress('glTexImage3D') -> 0x7f4d1d3ec760
+[egl_fwd] eglGetProcAddress('glTexSubImage3D') -> 0x7f4d1d3ecd20
+[egl_fwd] eglGetProcAddress('glCompressedTexImage3D') -> 0x7f4d1d3daa00
+[egl_fwd] eglGetProcAddress('glCompressedTexSubImage3D') -> 0x7f4d1d3dab00
+[egl_fwd] eglGetProcAddress('glCopyImageSubData') -> 0x7f4d1d3dafe0
+[egl_fwd] eglGetProcAddress('glTexStorage2D') -> 0x7f4d1d3ecac0
+[egl_fwd] eglGetProcAddress('glTexStorage3D') -> 0x7f4d1d3ecb20
+[egl_fwd] eglGetProcAddress('glFenceSync') -> 0x7f4d1d3dd900
+[egl_fwd] eglGetProcAddress('glDeleteSync') -> 0x7f4d1d3dbf20
+[egl_fwd] eglGetProcAddress('glClientWaitSync') -> 0x7f4d1d3d9c20
+[egl_fwd] eglGetProcAddress('glWaitSync') -> 0x7f4d1d3f19c0
+[egl_fwd] eglGetProcAddress('glBlitFramebuffer') -> 0x7f4d1d3d9380
+[egl_fwd] eglGetProcAddress('glRenderbufferStorageMultisample') -> 0x7f4d1d3e9e80
+[egl_fwd] eglGetProcAddress('glInvalidateFramebuffer') -> 0x7f4d1d3e33c0
+[egl_fwd] eglGetProcAddress('glDrawBuffers') -> 0x7f4d1d3dc760
+[egl_fwd] eglGetProcAddress('glClearBufferiv') -> 0x7f4d1d3d9800
+[egl_fwd] eglGetProcAddress('glClearBufferfv') -> 0x7f4d1d3d97e0
+[egl_fwd] eglGetProcAddress('glClearBufferfi') -> 0x7f4d1d3d97c0
+[egl_fwd] eglGetProcAddress('glUniformBlockBinding') -> 0x7f4d1d3ee1e0
+[egl_fwd] eglGetProcAddress: further calls suppressed
+[driver] 1.28 STEP2 EGL device ctor returned 0x7f4d20564580
+[driver] 1.29 STEP4 device=0x7f4d20564580 vptr=0x7f4d67ba3c78 cur_ctx=0x2a230570 present=0x7f4d6438ddc4
+[driver] 1.30 STEP4 glClear visible=1 ok glerr=0x0
+[egl_fwd] eglSwapBuffers(0x2a1e7090,0x2a344de0) -> 1
+[driver] 1.29 STEP4 present frame=0 -> 1 glerr=0x0
+[egl_fwd] eglSwapBuffers(0x2a1e7090,0x2a344de0) -> 1
+[driver] 1.29 STEP4 present frame=1 -> 1 glerr=0x0
+[egl_fwd] eglSwapBuffers(0x2a1e7090,0x2a344de0) -> 1
+[driver] 1.29 STEP4 present frame=2 -> 1 glerr=0x0
+[driver] 1.26 STEP4 pump spawned=1
+[pump] started
+[pump] exiting iters=50 events=0 dispatches=0
+[driver] 1.26 STEP4 pump joined iters=50 events=0 dispatches=0

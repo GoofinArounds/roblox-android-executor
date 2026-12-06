@@ -1,0 +1,315 @@
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[driver] FAKE-SINGLETON: base=0x7fad4d934000 obj=0x40e640 vtable=0x40e3c0 slot2=0x407270
+[stub] libandroid: ALooper_prepare(opts=1) -> 0x37008c40 epoll=5 wake=6/7
+[stub] libandroid: ALooper_addFd looper=0x37008c40 fd=8 ident=0x1 events=0x1 cb=(nil) data=(nil) -> 1
+[stub] libandroid: ALooper_forThread -> 0x37008c40
+[driver] 1.26 STEP3-B looper=0x37008c40 readfd=8 writefd=9 addFd=1 forThread=0x37008c40
+[driver] V2InitWithParams non-null arg1: deviceModel=0x74000080 platform=0x74000090 version=0x74000030
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7fad505d8eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7fad56728768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7fad4fa20035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7fad56728768, receiver=0x73000000, arg1=0x74000080)
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7fad4f9ecf75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7fad56728768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7fad4fd026be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x7fad56728768, receiver=0x73000000, arg1=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000010
+[1.10] driver: return nativeAppBridgeV2StartAppWithParams
+[1.10] driver: nativeAppBridgeStartLuaAppDM=0x7fad4fa9ca6d
+[1.10] driver: call nativeAppBridgeStartLuaAppDM(env=0x7fad56728768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeStartLuaAppDM
+[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams=0x7fad4fd61488
+[driver] call UpdateSurfaceApp(env=0x7fad56728768, receiver=0x73000000, surface=0x75000000, params=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[driver] return UpdateSurfaceApp rv=1515870810
+[driver] nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams=0x7fad505ac3d9
+[driver] call UpdateSurfaceGame(env=0x7fad56728768, receiver=0x73000000, surface=0x75000000, params=0x76010008, extra=0x76010000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x76010000 -> token=0x76000011
+[driver] return UpdateSurfaceGame rv=1515870810
+[driver] nativeAppBridgeV2StartGameWithParam=0x7fad505ab1b4
+[driver] call StartGameWithParam(env=0x7fad56728768, receiver=0x73000000, param=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000012
+[driver] return StartGameWithParam rv=1
+[driver] nativeAppBridgeV2ResumeGameWithPlatformParams=0x7fad505ac229
+[driver] call ResumeGameWithPlatformParams(env=0x7fad56728768, receiver=0x73000000, surface=0x75000000, params=0x76010008, extra=0x76010000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x76010000 -> token=0x76000013
+[driver] return ResumeGameWithPlatformParams rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnGameLoaded=0x7fad505aa9bf
+[driver] call SendAppEventOnGameLoaded(env=0x7fad56728768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil))
+[driver] return SendAppEventOnGameLoaded rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnAppReady=0x7fad505aad18
+[driver] call SendAppEventOnAppReady(env=0x7fad56728768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil), arg4=(nil))
+[driver] return SendAppEventOnAppReady rv=1515870810
+[driver] call SignalGameStreamingResolutionReady(fn=0x7fad505b6005)
+[driver] return SignalGameStreamingResolutionReady
+[driver] call TriggerAppConfigurationChanged(fn=0x7fad505c13c8)
+[driver] return TriggerAppConfigurationChanged
+[driver] starting 10-tick frame loop
+[driver] tick 1 frameTimeNs=16666667
+[stub] jni: NewWeakGlobalRef obj=0xfe502b -> token=0x76000014
+[driver] tick 2 frameTimeNs=33333334
+[stub] jni: NewWeakGlobalRef obj=0x1fca056 -> token=0x76000015
+[driver] tick 3 frameTimeNs=50000001
+[stub] jni: NewWeakGlobalRef obj=0x2faf081 -> token=0x76000016
+[driver] tick 4 frameTimeNs=66666668
+[stub] jni: NewWeakGlobalRef obj=0x3f940ac -> token=0x76000017
+[driver] tick 5 frameTimeNs=83333335
+[stub] jni: NewWeakGlobalRef obj=0x4f790d7 -> token=0x76000018
+[driver] tick 6 frameTimeNs=100000002
+[stub] jni: NewWeakGlobalRef obj=0x5f5e102 -> token=0x76000019
+[driver] tick 7 frameTimeNs=116666669
+[stub] jni: NewWeakGlobalRef obj=0x6f4312d -> token=0x7600001a
+[driver] tick 8 frameTimeNs=133333336
+[stub] jni: NewWeakGlobalRef obj=0x7f28158 -> token=0x7600001b
+[driver] tick 9 frameTimeNs=150000003
+[stub] jni: NewWeakGlobalRef obj=0x8f0d183 -> token=0x7600001c
+[driver] tick 10 frameTimeNs=166666670
+[stub] jni: NewWeakGlobalRef obj=0x9ef21ae -> token=0x7600001d
+[driver] frame loop complete
+[driver] 1.28 STEP2 base=0x7fad4d934000
+[driver] 1.28 STEP2 invoking EGL device ctor=0x7fad50cc0a54 window=0x40e700 arg2=0
+[stub] libandroid: ANativeWindow_acquire called
+[egl_fwd] system libEGL.so.1 = 0x3700c610
+[egl_fwd] system libGLESv2.so.2 = 0x3700e760
+[17:26:46.160779] {Default Queue}  -> wl_display#1.get_registry(new id wl_registry#2)
+[17:26:46.160797] {Default Queue}  -> wl_display#1.sync(new id wl_callback#3)
+[17:26:46.161164] {Display Queue} wl_display#1.delete_id(3)
+[17:26:46.161183] {Default Queue} wl_registry#2.global(1, "wl_compositor", 6)
+[17:26:46.161195] {Default Queue}  -> wl_registry#2.bind(1, "wl_compositor", 4, new id [unknown]#4)
+[egl_fwd] 1.30 WAYLAND-BIND wl_compositor v4 name=1 -> 0x37014630
+[17:26:46.161211] {Default Queue} wl_registry#2.global(2, "wl_shm", 2)
+[17:26:46.161219] {Default Queue} wl_registry#2.global(5, "zxdg_output_manager_v1", 3)
+[17:26:46.161227] {Default Queue} wl_registry#2.global(6, "wl_data_device_manager", 3)
+[17:26:46.161235] {Default Queue} wl_registry#2.global(7, "xdg_toplevel_drag_manager_v1", 1)
+[17:26:46.161242] {Default Queue} wl_registry#2.global(8, "zwp_primary_selection_device_manager_v1", 1)
+[17:26:46.161250] {Default Queue} wl_registry#2.global(9, "wl_subcompositor", 1)
+[17:26:46.161258] {Default Queue} wl_registry#2.global(10, "xdg_wm_base", 7)
+[17:26:46.161266] {Default Queue}  -> wl_registry#2.bind(10, "xdg_wm_base", 1, new id [unknown]#5)
+[egl_fwd] 1.30 WAYLAND-BIND xdg_wm_base v1 name=10 -> 0x37017840
+[17:26:46.161280] {Default Queue} wl_registry#2.global(11, "gtk_shell1", 7)
+[17:26:46.161288] {Default Queue} wl_registry#2.global(12, "wp_viewporter", 1)
+[17:26:46.161296] {Default Queue} wl_registry#2.global(13, "wp_fractional_scale_manager_v1", 1)
+[17:26:46.161304] {Default Queue} wl_registry#2.global(14, "zwp_pointer_gestures_v1", 3)
+[17:26:46.161311] {Default Queue} wl_registry#2.global(15, "zwp_tablet_manager_v2", 2)
+[17:26:46.161319] {Default Queue} wl_registry#2.global(16, "wp_pointer_warp_v1", 1)
+[17:26:46.161327] {Default Queue} wl_registry#2.global(17, "wl_seat", 10)
+[17:26:46.161335] {Default Queue} wl_registry#2.global(18, "zwp_relative_pointer_manager_v1", 1)
+[17:26:46.161342] {Default Queue} wl_registry#2.global(19, "zwp_pointer_constraints_v1", 1)
+[17:26:46.161350] {Default Queue} wl_registry#2.global(20, "zxdg_exporter_v2", 1)
+[17:26:46.161358] {Default Queue} wl_registry#2.global(21, "zxdg_importer_v2", 1)
+[17:26:46.161365] {Default Queue} wl_registry#2.global(22, "zxdg_exporter_v1", 1)
+[17:26:46.161373] {Default Queue} wl_registry#2.global(23, "zxdg_importer_v1", 1)
+[17:26:46.161381] {Default Queue} wl_registry#2.global(24, "zwp_linux_dmabuf_v1", 5)
+[17:26:46.161388] {Default Queue} wl_registry#2.global(25, "wp_single_pixel_buffer_manager_v1", 1)
+[17:26:46.161396] {Default Queue} wl_registry#2.global(26, "zwp_keyboard_shortcuts_inhibit_manager_v1", 1)
+[17:26:46.161407] {Default Queue} wl_registry#2.global(27, "zwp_text_input_manager_v3", 2)
+[17:26:46.161415] {Default Queue} wl_registry#2.global(28, "wp_presentation", 2)
+[17:26:46.161422] {Default Queue} wl_registry#2.global(29, "xdg_activation_v1", 1)
+[17:26:46.161443] {Default Queue} wl_registry#2.global(30, "zwp_idle_inhibit_manager_v1", 1)
+[17:26:46.161466] {Default Queue} wl_registry#2.global(31, "wp_linux_drm_syncobj_manager_v1", 1)
+[17:26:46.161474] {Default Queue} wl_registry#2.global(32, "xdg_wm_dialog_v1", 1)
+[17:26:46.161481] {Default Queue} wl_registry#2.global(33, "wp_color_manager_v1", 2)
+[17:26:46.161489] {Default Queue} wl_registry#2.global(34, "xdg_session_manager_v1", 1)
+[17:26:46.161497] {Default Queue} wl_registry#2.global(35, "xdg_system_bell_v1", 1)
+[17:26:46.161505] {Default Queue} wl_registry#2.global(36, "xdg_toplevel_tag_manager_v1", 1)
+[17:26:46.161512] {Default Queue} wl_registry#2.global(37, "wp_drm_lease_device_v1", 1)
+[17:26:46.161520] {Default Queue} wl_registry#2.global(38, "wp_commit_timing_manager_v1", 1)
+[17:26:46.161528] {Default Queue} wl_registry#2.global(39, "wp_fifo_manager_v1", 1)
+[17:26:46.161535] {Default Queue} wl_registry#2.global(40, "wp_cursor_shape_manager_v1", 2)
+[17:26:46.161543] {Default Queue} wl_registry#2.global(41, "wp_color_representation_manager_v1", 1)
+[17:26:46.161551] {Default Queue} wl_registry#2.global(42, "ext_background_effect_manager_v1", 1)
+[17:26:46.161559] {Default Queue} wl_registry#2.global(43, "wl_fixes", 1)
+[17:26:46.161567] {Default Queue} wl_registry#2.global(46, "wl_output", 4)
+[17:26:46.161575] {Default Queue} wl_registry#2.global(47, "wl_output", 4)
+[17:26:46.161582] {Default Queue} wl_callback#3.done(10204)
+[17:26:46.161591] {Default Queue}  -> wl_display#1.sync(new id wl_callback#3)
+[17:26:46.161773] {Display Queue} wl_display#1.delete_id(3)
+[17:26:46.161790] {Default Queue} wl_callback#3.done(10204)
+[egl_fwd] 1.30 WAYLAND-READY wl_display=0x37010040 compositor=0x37014630 xdg_wm_base=0x37017840
+[egl_fwd] 1.30 WAYLAND-DISPLAY wl_display=0x37010040 egl=0x3706b670
+[17:26:46.184318] {mesa egl display queue}  -> wl_display#1.get_registry(new id wl_registry#3)
+[17:26:46.184335] {mesa egl display queue}  -> wl_display#1.sync(new id wl_callback#6)
+[17:26:46.184513] {Display Queue} wl_display#1.delete_id(6)
+[17:26:46.184530] {mesa egl display queue} wl_registry#3.global(1, "wl_compositor", 6)
+[17:26:46.184539] {mesa egl display queue} wl_registry#3.global(2, "wl_shm", 2)
+[17:26:46.184547] {mesa egl display queue} wl_registry#3.global(5, "zxdg_output_manager_v1", 3)
+[17:26:46.184554] {mesa egl display queue} wl_registry#3.global(6, "wl_data_device_manager", 3)
+[17:26:46.184562] {mesa egl display queue} wl_registry#3.global(7, "xdg_toplevel_drag_manager_v1", 1)
+[17:26:46.184569] {mesa egl display queue} wl_registry#3.global(8, "zwp_primary_selection_device_manager_v1", 1)
+[17:26:46.184576] {mesa egl display queue} wl_registry#3.global(9, "wl_subcompositor", 1)
+[17:26:46.184584] {mesa egl display queue} wl_registry#3.global(10, "xdg_wm_base", 7)
+[17:26:46.184591] {mesa egl display queue} wl_registry#3.global(11, "gtk_shell1", 7)
+[17:26:46.184598] {mesa egl display queue} wl_registry#3.global(12, "wp_viewporter", 1)
+[17:26:46.184605] {mesa egl display queue} wl_registry#3.global(13, "wp_fractional_scale_manager_v1", 1)
+[17:26:46.184613] {mesa egl display queue} wl_registry#3.global(14, "zwp_pointer_gestures_v1", 3)
+[17:26:46.184620] {mesa egl display queue} wl_registry#3.global(15, "zwp_tablet_manager_v2", 2)
+[17:26:46.184628] {mesa egl display queue} wl_registry#3.global(16, "wp_pointer_warp_v1", 1)
+[17:26:46.184635] {mesa egl display queue} wl_registry#3.global(17, "wl_seat", 10)
+[17:26:46.184642] {mesa egl display queue} wl_registry#3.global(18, "zwp_relative_pointer_manager_v1", 1)
+[17:26:46.184650] {mesa egl display queue} wl_registry#3.global(19, "zwp_pointer_constraints_v1", 1)
+[17:26:46.184657] {mesa egl display queue} wl_registry#3.global(20, "zxdg_exporter_v2", 1)
+[17:26:46.184665] {mesa egl display queue} wl_registry#3.global(21, "zxdg_importer_v2", 1)
+[17:26:46.184672] {mesa egl display queue} wl_registry#3.global(22, "zxdg_exporter_v1", 1)
+[17:26:46.184679] {mesa egl display queue} wl_registry#3.global(23, "zxdg_importer_v1", 1)
+[17:26:46.184701] {mesa egl display queue} wl_registry#3.global(24, "zwp_linux_dmabuf_v1", 5)
+[17:26:46.184727] {mesa egl display queue}  -> wl_registry#3.bind(24, "zwp_linux_dmabuf_v1", 4, new id [unknown]#7)
+[17:26:46.184736] {mesa egl display queue} wl_registry#3.global(25, "wp_single_pixel_buffer_manager_v1", 1)
+[17:26:46.184744] {mesa egl display queue} wl_registry#3.global(26, "zwp_keyboard_shortcuts_inhibit_manager_v1", 1)
+[17:26:46.184751] {mesa egl display queue} wl_registry#3.global(27, "zwp_text_input_manager_v3", 2)
+[17:26:46.184759] {mesa egl display queue} wl_registry#3.global(28, "wp_presentation", 2)
+[17:26:46.184766] {mesa egl display queue}  -> wl_registry#3.bind(28, "wp_presentation", 1, new id [unknown]#8)
+[17:26:46.184774] {mesa egl display queue} wl_registry#3.global(29, "xdg_activation_v1", 1)
+[17:26:46.184782] {mesa egl display queue} wl_registry#3.global(30, "zwp_idle_inhibit_manager_v1", 1)
+[17:26:46.184789] {mesa egl display queue} wl_registry#3.global(31, "wp_linux_drm_syncobj_manager_v1", 1)
+[17:26:46.184797] {mesa egl display queue} wl_registry#3.global(32, "xdg_wm_dialog_v1", 1)
+[17:26:46.184804] {mesa egl display queue} wl_registry#3.global(33, "wp_color_manager_v1", 2)
+[17:26:46.184811] {mesa egl display queue} wl_registry#3.global(34, "xdg_session_manager_v1", 1)
+[17:26:46.184818] {mesa egl display queue} wl_registry#3.global(35, "xdg_system_bell_v1", 1)
+[17:26:46.184826] {mesa egl display queue} wl_registry#3.global(36, "xdg_toplevel_tag_manager_v1", 1)
+[17:26:46.184833] {mesa egl display queue} wl_registry#3.global(37, "wp_drm_lease_device_v1", 1)
+[17:26:46.184840] {mesa egl display queue} wl_registry#3.global(38, "wp_commit_timing_manager_v1", 1)
+[17:26:46.184848] {mesa egl display queue} wl_registry#3.global(39, "wp_fifo_manager_v1", 1)
+[17:26:46.184855] {mesa egl display queue} wl_registry#3.global(40, "wp_cursor_shape_manager_v1", 2)
+[17:26:46.184862] {mesa egl display queue} wl_registry#3.global(41, "wp_color_representation_manager_v1", 1)
+[17:26:46.184870] {mesa egl display queue} wl_registry#3.global(42, "ext_background_effect_manager_v1", 1)
+[17:26:46.184877] {mesa egl display queue} wl_registry#3.global(43, "wl_fixes", 1)
+[17:26:46.184885] {mesa egl display queue}  -> wl_registry#3.bind(43, "wl_fixes", 1, new id [unknown]#9)
+[17:26:46.184892] {mesa egl display queue} wl_registry#3.global(46, "wl_output", 4)
+[17:26:46.184900] {mesa egl display queue} wl_registry#3.global(47, "wl_output", 4)
+[17:26:46.184907] {mesa egl display queue} wl_callback#6.done(10204)
+[17:26:46.184916] {mesa egl display queue}  -> zwp_linux_dmabuf_v1#7.get_default_feedback(new id zwp_linux_dmabuf_feedback_v1#6)
+[17:26:46.184932] {mesa egl display queue}  -> wl_display#1.sync(new id wl_callback#10)
+[17:26:46.185110] {Display Queue} wl_display#1.delete_id(10)
+[17:26:46.185119] {mesa egl display queue} wp_presentation#8.clock_id(1)
+[17:26:46.185127] {mesa egl display queue} zwp_linux_dmabuf_feedback_v1#6.format_table(fd 13, 4144)
+[17:26:46.185164] {mesa egl display queue} zwp_linux_dmabuf_feedback_v1#6.main_device(array[8])
+[17:26:46.186051] {mesa egl display queue} zwp_linux_dmabuf_feedback_v1#6.tranche_target_device(array[8])
+[17:26:46.186065] {mesa egl display queue} zwp_linux_dmabuf_feedback_v1#6.tranche_flags(0)
+[17:26:46.186073] {mesa egl display queue} zwp_linux_dmabuf_feedback_v1#6.tranche_formats(array[518])
+[17:26:46.186091] {mesa egl display queue} zwp_linux_dmabuf_feedback_v1#6.tranche_done()
+[17:26:46.186099] {mesa egl display queue} zwp_linux_dmabuf_feedback_v1#6.done()
+[17:26:46.186106] {mesa egl display queue} wl_callback#10.done(10204)
+[17:26:46.186115] {mesa egl display queue}  -> zwp_linux_dmabuf_feedback_v1#6.destroy()
+[egl_fwd] eglInitialize(0x3706b670) -> 1 (maj=-1 min=-1)
+[egl_fwd] eglChooseConfig: forwarding with EGL_WINDOW_BIT request
+[egl_fwd] eglChooseConfig -> 1 (num=1 cfg0=0x370b5c80)
+[egl_fwd] eglCreateContext(0x3706b670,0x370b5c80) -> 0x370b4d20
+[17:26:46.214028] {Default Queue}  -> wl_compositor#4.create_surface(new id wl_surface#10)
+[17:26:46.214047] {Default Queue}  -> xdg_wm_base#5.get_xdg_surface(new id xdg_surface#11, wl_surface#10)
+[17:26:46.214069] {Default Queue}  -> xdg_surface#11.get_toplevel(new id xdg_toplevel#12)
+[17:26:46.214097] {Default Queue}  -> xdg_toplevel#12.set_title("libroblox (1.30)")
+[17:26:46.214104] {Default Queue}  -> xdg_toplevel#12.set_app_id("libroblox-1.30")
+[17:26:46.214111] {Default Queue}  -> wl_surface#10.commit()
+[17:26:46.214120] {Default Queue}  -> wl_display#1.sync(new id wl_callback#13)
+[17:26:46.221630] {Display Queue} wl_display#1.delete_id(6)
+[17:26:46.221674] {Display Queue} wl_display#1.delete_id(13)
+[17:26:46.221684] {Default Queue} xdg_toplevel#12.configure(0, 0, array[0])
+[egl_fwd] 1.30 WAYLAND-TOPLEVEL-CONFIGURE w=0 h=0
+[17:26:46.221703] {Default Queue} xdg_surface#11.configure(346)
+[egl_fwd] 1.30 WAYLAND-CONFIGURE xdg_surface=0x371c94e0 serial=346
+[17:26:46.221720] {Default Queue} wl_callback#13.done(10204)
+[17:26:46.221733] {Default Queue}  -> xdg_surface#11.ack_configure(346)
+[egl_fwd] 1.30 WAYLAND-ACK-CONFIGURE serial=346
+[egl_fwd] 1.30 WAYLAND-EGL-WINDOW wl_surface=0x370180e0 size=1280x720 -> 0x371c9950
+[17:26:46.221787] {mesa egl surface queue}  -> zwp_linux_dmabuf_v1#7.get_surface_feedback(new id zwp_linux_dmabuf_feedback_v1#13, wl_surface#10)
+[17:26:46.221818] {mesa egl display queue}  -> wl_display#1.sync(new id wl_callback#6)
+[17:26:46.243680] {Display Queue} wl_display#1.delete_id(6)
+[17:26:46.243724] {mesa egl display queue} wl_callback#6.done(10204)
+[egl_fwd] 1.30 WAYLAND-CREATE-WINDOW-SURFACE wl_egl_window=0x371c9950 -> 0x371c9a00
+[17:26:46.244332] {mesa egl surface queue} zwp_linux_dmabuf_feedback_v1#13.format_table(fd 16, 4144)
+[17:26:46.244395] {mesa egl surface queue} zwp_linux_dmabuf_feedback_v1#13.main_device(array[8])
+[17:26:46.244403] {mesa egl surface queue} zwp_linux_dmabuf_feedback_v1#13.tranche_target_device(array[8])
+[17:26:46.244409] {mesa egl surface queue} zwp_linux_dmabuf_feedback_v1#13.tranche_flags(0)
+[17:26:46.244419] {mesa egl surface queue} zwp_linux_dmabuf_feedback_v1#13.tranche_formats(array[518])
+[17:26:46.244430] {mesa egl surface queue} zwp_linux_dmabuf_feedback_v1#13.tranche_done()
+[17:26:46.244437] {mesa egl surface queue} zwp_linux_dmabuf_feedback_v1#13.done()
+[egl_fwd] eglMakeCurrent(0x3706b670,0x371c9a00,0x371c9a00,0x370b4d20) -> 1
+[egl_fwd] eglQuerySurface(0x371c9a00, 0x3057) -> 1 val=1280
+[egl_fwd] eglQuerySurface(0x371c9a00, 0x3056) -> 1 val=720
+[egl_fwd] eglSwapInterval(0x3706b670,0) -> 1
+[egl_fwd] eglGetProcAddress('glBindVertexArray') -> 0x7fad0c50dc20
+[egl_fwd] eglGetProcAddress('glDeleteVertexArrays') -> 0x7fad0c511000
+[egl_fwd] eglGetProcAddress('glGenVertexArrays') -> 0x7fad0c513aa0
+[egl_fwd] eglGetProcAddress('glMapBuffer') -> 0x7fad0c519420
+[egl_fwd] eglGetProcAddress('glUnmapBuffer') -> 0x7fad0c5236c0
+[egl_fwd] eglGetProcAddress('glMapBufferRange') -> 0x7fad0c519480
+[egl_fwd] eglGetProcAddress('glTexImage3D') -> 0x7fad0c521760
+[egl_fwd] eglGetProcAddress('glTexSubImage3D') -> 0x7fad0c521d20
+[egl_fwd] eglGetProcAddress('glCompressedTexImage3D') -> 0x7fad0c50fa00
+[egl_fwd] eglGetProcAddress('glCompressedTexSubImage3D') -> 0x7fad0c50fb00
+[egl_fwd] eglGetProcAddress('glCopyImageSubData') -> 0x7fad0c50ffe0
+[egl_fwd] eglGetProcAddress('glTexStorage2D') -> 0x7fad0c521ac0
+[egl_fwd] eglGetProcAddress('glTexStorage3D') -> 0x7fad0c521b20
+[egl_fwd] eglGetProcAddress('glFenceSync') -> 0x7fad0c512900
+[egl_fwd] eglGetProcAddress('glDeleteSync') -> 0x7fad0c510f20
+[egl_fwd] eglGetProcAddress('glClientWaitSync') -> 0x7fad0c50ec20
+[egl_fwd] eglGetProcAddress('glWaitSync') -> 0x7fad0c5269c0
+[egl_fwd] eglGetProcAddress('glBlitFramebuffer') -> 0x7fad0c50e380
+[egl_fwd] eglGetProcAddress('glRenderbufferStorageMultisample') -> 0x7fad0c51ee80
+[egl_fwd] eglGetProcAddress('glInvalidateFramebuffer') -> 0x7fad0c5183c0
+[egl_fwd] eglGetProcAddress('glDrawBuffers') -> 0x7fad0c511760
+[egl_fwd] eglGetProcAddress('glClearBufferiv') -> 0x7fad0c50e800
+[egl_fwd] eglGetProcAddress('glClearBufferfv') -> 0x7fad0c50e7e0
+[egl_fwd] eglGetProcAddress('glClearBufferfi') -> 0x7fad0c50e7c0
+[egl_fwd] eglGetProcAddress('glUniformBlockBinding') -> 0x7fad0c5231e0
+[egl_fwd] eglGetProcAddress: further calls suppressed
+[driver] 1.28 STEP2 EGL device ctor returned 0x7fad0ce94580
+[driver] 1.29 STEP4 device=0x7fad0ce94580 vptr=0x7fad544d7c78 cur_ctx=0x370b4d20 present=0x7fad50cc1dc4
+[driver] 1.30 STEP4 glClear visible=1 ok glerr=0x0
+[17:26:46.251676] {mesa egl display queue}  -> zwp_linux_dmabuf_v1#7.create_params(new id zwp_linux_buffer_params_v1#6)
+[17:26:46.252276] {mesa egl surface queue}  -> zwp_linux_buffer_params_v1#6.add(fd 17, 0, 0, 5120, 33554432, 3586819)
+[17:26:46.252307] {mesa egl surface queue}  -> zwp_linux_buffer_params_v1#6.add(fd 18, 1, 3932160, 1536, 33554432, 3586819)
+[17:26:46.252315] {mesa egl surface queue}  -> zwp_linux_buffer_params_v1#6.create_immed(new id wl_buffer#14, 1280, 720, 808669784, 0)
+[17:26:46.252328] {mesa egl surface queue}  -> zwp_linux_buffer_params_v1#6.destroy()
+[17:26:46.252337] {mesa egl surface queue}  -> wl_surface#10.attach(wl_buffer#14, 0, 0)
+[17:26:46.252345] {mesa egl surface queue}  -> wl_surface#10.damage_buffer(0, 0, 2147483647, 2147483647)
+[17:26:46.252352] {mesa egl surface queue}  -> wl_surface#10.commit()
+[17:26:46.252359] {mesa egl surface queue}  -> wl_display#1.sync(new id wl_callback#15)
+[egl_fwd] eglSwapBuffers(0x3706b670,0x371c9a00) -> 1
+[driver] 1.29 STEP4 present frame=0 -> 1 glerr=0x0
+[17:26:46.253413] {Display Queue} wl_display#1.delete_id(6)
+[17:26:46.253430] {Display Queue} wl_display#1.delete_id(15)
+[17:26:46.253436] {mesa egl surface queue} wl_callback#15.done(10204)
+[17:26:46.253726] {mesa egl display queue}  -> zwp_linux_dmabuf_v1#7.create_params(new id zwp_linux_buffer_params_v1#15)
+[17:26:46.253776] {mesa egl surface queue}  -> zwp_linux_buffer_params_v1#15.add(fd 17, 0, 0, 5120, 33554432, 3586819)
+[17:26:46.253801] {mesa egl surface queue}  -> zwp_linux_buffer_params_v1#15.add(fd 18, 1, 3932160, 1536, 33554432, 3586819)
+[17:26:46.253809] {mesa egl surface queue}  -> zwp_linux_buffer_params_v1#15.create_immed(new id wl_buffer#6, 1280, 720, 808669784, 0)
+[17:26:46.253821] {mesa egl surface queue}  -> zwp_linux_buffer_params_v1#15.destroy()
+[17:26:46.253829] {mesa egl surface queue}  -> wl_surface#10.attach(wl_buffer#6, 0, 0)
+[17:26:46.253837] {mesa egl surface queue}  -> wl_surface#10.damage_buffer(0, 0, 2147483647, 2147483647)
+[17:26:46.253844] {mesa egl surface queue}  -> wl_surface#10.commit()
+[17:26:46.253850] {mesa egl surface queue}  -> wl_display#1.sync(new id wl_callback#16)
+[egl_fwd] eglSwapBuffers(0x3706b670,0x371c9a00) -> 1
+[driver] 1.29 STEP4 present frame=1 -> 1 glerr=0x0
+[17:26:46.261004] {Display Queue} wl_display#1.delete_id(15)
+[17:26:46.261078] {Display Queue} wl_display#1.delete_id(16)
+[17:26:46.261096] {mesa egl surface queue} wl_buffer#14.release()
+[17:26:46.261117] {mesa egl surface queue}  -> wl_buffer#14.destroy()
+[17:26:46.261138] {mesa egl surface queue} wl_callback#16.done(10205)
+[17:26:46.261618] {mesa egl display queue}  -> zwp_linux_dmabuf_v1#7.create_params(new id zwp_linux_buffer_params_v1#16)
+[17:26:46.261748] {mesa egl surface queue}  -> zwp_linux_buffer_params_v1#16.add(fd 17, 0, 0, 5120, 33554432, 3586819)
+[17:26:46.261784] {mesa egl surface queue}  -> zwp_linux_buffer_params_v1#16.add(fd 18, 1, 3932160, 1536, 33554432, 3586819)
+[17:26:46.261806] {mesa egl surface queue}  -> zwp_linux_buffer_params_v1#16.create_immed(new id wl_buffer#15, 1280, 720, 808669784, 0)
+[17:26:46.261838] {mesa egl surface queue}  -> zwp_linux_buffer_params_v1#16.destroy()
+[17:26:46.261859] {mesa egl surface queue}  -> wl_surface#10.attach(wl_buffer#15, 0, 0)
+[17:26:46.261879] {mesa egl surface queue}  -> wl_surface#10.damage_buffer(0, 0, 2147483647, 2147483647)
+[17:26:46.261898] {mesa egl surface queue}  -> wl_surface#10.commit()
+[17:26:46.261915] {mesa egl surface queue}  -> wl_display#1.sync(new id wl_callback#17)
+[egl_fwd] eglSwapBuffers(0x3706b670,0x371c9a00) -> 1
+[driver] 1.29 STEP4 present frame=2 -> 1 glerr=0x0
+[driver] 1.26 STEP4 pump spawned=1
+[pump] started
+[pump] exiting iters=50 events=0 dispatches=0
+[driver] 1.26 STEP4 pump joined iters=50 events=0 dispatches=0
