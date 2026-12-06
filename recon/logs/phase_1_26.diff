@@ -1,0 +1,487 @@
+diff --git a/src/android_stubs/android_stub.cpp b/src/android_stubs/android_stub.cpp
+index a27174d..0ff5ee0 100644
+--- a/src/android_stubs/android_stub.cpp
++++ b/src/android_stubs/android_stub.cpp
+@@ -4,6 +4,12 @@
+ 
+ #include <stdio.h>
+ #include <cstdint>
++#include <errno.h>
++#include <fcntl.h>
++#include <pthread.h>
++#include <string.h>
++#include <sys/epoll.h>
++#include <unistd.h>
+ 
+ struct ANativeWindowStruct;
+ typedef struct ANativeWindowStruct* ANativeWindow;
+@@ -204,39 +210,230 @@ extern "C" int AInputQueue_drain(AInputQueue* queue, int timeoutMillis, void** o
+     return 0;
+ }
+ 
+-extern "C" int ALooper_acquire(void* looper) {
+-    fprintf(stderr, "[stub] libandroid: ALooper_acquire called\n");
+-    return 0;
+-}
+-
+-extern "C" int ALooper_release(void* looper) {
+-    fprintf(stderr, "[stub] libandroid: ALooper_release called\n");
+-    return 0;
+-}
+-
+-extern "C" int ALooper_prepare(int looperThreads) {
+-    fprintf(stderr, "[stub] libandroid: ALooper_prepare called\n");
+-    return 0;
++// Phase 1.26: real ALooper (epoll-backed). The previous stubs had the wrong
++// return types and argument lists, so libroblox would have read bogus values if
++// it ever reached them. This implements the Android NDK ABI:
++//   ALooper_prepare(int opts) -> ALooper*
++//   ALooper_forThread(void)   -> ALooper*
++//   ALooper_addFd(looper, fd, ident, events, callback, data) -> int
++//   ALooper_pollOnce(timeoutMillis, outFd, outEvents, outData) -> int
++// Returns: ALOOPER_POLL_WAKE (-1), CALLBACK (-2), TIMEOUT (-3), ERROR (-4),
++// or the registered ident (>= 0) for callback-less fds.
++namespace {
++struct ALooperFdReg {
++    int fd;
++    int ident;
++    int events;
++    void* callback;
++    void* data;
++};
++struct ALooperImpl {
++    int epoll_fd = -1;
++    int wake_read_fd = -1;
++    int wake_write_fd = -1;
++    ALooperFdReg fds[64];
++    int fd_count = 0;
++    pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
++};
++thread_local ALooperImpl* tls_looper = nullptr;
++ALooperImpl* g_looper = nullptr;
++pthread_mutex_t g_looper_mu = PTHREAD_MUTEX_INITIALIZER;
++
++ALooperImpl* current_looper() {
++    if (tls_looper != nullptr) {
++        return tls_looper;
++    }
++    // Phase 1.26 adaptation: pump threads do not inherit the preparing
++    // thread's TLS, so fall back to the single host looper. This is what lets
++    // the driver's pump thread poll the looper prepared on the main thread.
++    pthread_mutex_lock(&g_looper_mu);
++    ALooperImpl* l = g_looper;
++    pthread_mutex_unlock(&g_looper_mu);
++    return l;
++}
++}  // namespace
++
++extern "C" void ALooper_acquire(void* looper) {
++    fprintf(stderr, "[stub] libandroid: ALooper_acquire(%p) called\n", looper);
++}
++
++extern "C" void ALooper_release(void* looper) {
++    fprintf(stderr, "[stub] libandroid: ALooper_release(%p) called\n", looper);
++}
++
++extern "C" void* ALooper_prepare(int opts) {
++    if (tls_looper != nullptr) {
++        fprintf(stderr, "[stub] libandroid: ALooper_prepare(opts=%d) -> existing %p\n",
++                opts, (void*)tls_looper);
++        return tls_looper;
++    }
++    auto* impl = new ALooperImpl();
++    impl->epoll_fd = epoll_create1(EPOLL_CLOEXEC);
++    int p[2] = {-1, -1};
++    if (pipe(p) == 0) {
++        impl->wake_read_fd = p[0];
++        impl->wake_write_fd = p[1];
++        fcntl(p[0], F_SETFD, FD_CLOEXEC);
++        fcntl(p[1], F_SETFD, FD_CLOEXEC);
++        fcntl(p[0], F_SETFL, fcntl(p[0], F_GETFL) | O_NONBLOCK);
++        fcntl(p[1], F_SETFL, fcntl(p[1], F_GETFL) | O_NONBLOCK);
++        if (impl->epoll_fd >= 0) {
++            struct epoll_event ev = {};
++            ev.events = EPOLLIN;
++            ev.data.fd = impl->wake_read_fd;
++            epoll_ctl(impl->epoll_fd, EPOLL_CTL_ADD, impl->wake_read_fd, &ev);
++        }
++    }
++    tls_looper = impl;
++    pthread_mutex_lock(&g_looper_mu);
++    if (g_looper == nullptr) {
++        g_looper = impl;
++    }
++    pthread_mutex_unlock(&g_looper_mu);
++    fprintf(stderr,
++            "[stub] libandroid: ALooper_prepare(opts=%d) -> %p epoll=%d wake=%d/%d\n",
++            opts, (void*)impl, impl->epoll_fd, impl->wake_read_fd,
++            impl->wake_write_fd);
++    return impl;
+ }
+ 
+ extern "C" int ALooper_loop(void* looper) {
+-    fprintf(stderr, "[stub] libandroid: ALooper_loop called\n");
++    fprintf(stderr, "[stub] libandroid: ALooper_loop(%p) called\n", looper);
+     return 0;
+ }
+ 
+-extern "C" int ALooper_addFd(void* looper, int fd, int events, void* data, void* fn) {
+-    fprintf(stderr, "[stub] libandroid: ALooper_addFd called\n");
+-    return 0;
++extern "C" int ALooper_addFd(void* looper, int fd, int ident, int events,
++                             void* callback, void* data) {
++    ALooperImpl* impl = (looper != nullptr) ? static_cast<ALooperImpl*>(looper)
++                                            : current_looper();
++    if (impl == nullptr || impl->epoll_fd < 0) {
++        fprintf(stderr,
++                "[stub] libandroid: ALooper_addFd fd=%d ident=0x%x events=0x%x -> no looper\n",
++                fd, ident, events);
++        return -1;
++    }
++    struct epoll_event ev = {};
++    uint32_t ep_events = EPOLLERR | EPOLLHUP;
++    if (events & 1) {
++        ep_events |= EPOLLIN;
++    }
++    if (events & 4) {
++        ep_events |= EPOLLOUT;
++    }
++    ev.events = ep_events;
++    ev.data.fd = fd;
++    if (epoll_ctl(impl->epoll_fd, EPOLL_CTL_ADD, fd, &ev) != 0) {
++        fprintf(stderr,
++                "[stub] libandroid: ALooper_addFd fd=%d ident=0x%x events=0x%x -> epoll_ctl errno=%d\n",
++                fd, ident, events, errno);
++        return -1;
++    }
++    pthread_mutex_lock(&impl->mu);
++    if (impl->fd_count < 64) {
++        impl->fds[impl->fd_count++] = {fd, ident, events, callback, data};
++    }
++    pthread_mutex_unlock(&impl->mu);
++    fprintf(stderr,
++            "[stub] libandroid: ALooper_addFd looper=%p fd=%d ident=0x%x events=0x%x cb=%p data=%p -> 1\n",
++            (void*)impl, fd, ident, events, callback, data);
++    return 1;
+ }
+ 
+ extern "C" int ALooper_removeFd(void* looper, int fd) {
+-    fprintf(stderr, "[stub] libandroid: ALooper_removeFd called\n");
+-    return 0;
+-}
+-
+-extern "C" int ALooper_pollOnce(void* looper, int timeoutMillis, void* data, void* fn) {
+-    fprintf(stderr, "[stub] libandroid: ALooper_pollOnce called\n");
+-    return 0;
++    ALooperImpl* impl = (looper != nullptr) ? static_cast<ALooperImpl*>(looper)
++                                            : current_looper();
++    if (impl == nullptr || impl->epoll_fd < 0) {
++        return -1;
++    }
++    int rv = (epoll_ctl(impl->epoll_fd, EPOLL_CTL_DEL, fd, nullptr) == 0) ? 1 : -1;
++    pthread_mutex_lock(&impl->mu);
++    for (int i = 0; i < impl->fd_count; ++i) {
++        if (impl->fds[i].fd == fd) {
++            impl->fds[i] = impl->fds[--impl->fd_count];
++            break;
++        }
++    }
++    pthread_mutex_unlock(&impl->mu);
++    fprintf(stderr, "[stub] libandroid: ALooper_removeFd fd=%d -> %d\n", fd, rv);
++    return rv;
++}
++
++extern "C" int ALooper_pollOnce(int timeoutMillis, int* outFd, int* outEvents,
++                                void** outData) {
++    ALooperImpl* impl = current_looper();
++    if (impl == nullptr || impl->epoll_fd < 0) {
++        return -4;  // ALOOPER_POLL_ERROR
++    }
++    struct epoll_event evs[16];
++    int n = epoll_wait(impl->epoll_fd, evs, 16, timeoutMillis);
++    if (n < 0) {
++        return (errno == EINTR) ? -1 : -4;  // EINTR -> WAKE, else ERROR
++    }
++    if (n == 0) {
++        return -3;  // ALOOPER_POLL_TIMEOUT
++    }
++    for (int i = 0; i < n; ++i) {
++        const int fd = evs[i].data.fd;
++        if (fd == impl->wake_read_fd) {
++            char buf[64];
++            while (read(impl->wake_read_fd, buf, sizeof(buf)) > 0) {
++            }
++            return -1;  // ALOOPER_POLL_WAKE
++        }
++        ALooperFdReg reg = {};
++        bool found = false;
++        pthread_mutex_lock(&impl->mu);
++        for (int j = 0; j < impl->fd_count; ++j) {
++            if (impl->fds[j].fd == fd) {
++                reg = impl->fds[j];
++                found = true;
++                break;
++            }
++        }
++        pthread_mutex_unlock(&impl->mu);
++        if (!found) {
++            if (outFd) *outFd = fd;
++            if (outEvents) *outEvents = evs[i].events;
++            if (outData) *outData = nullptr;
++            return 0;
++        }
++        if (reg.callback != nullptr) {
++            auto cb = reinterpret_cast<int (*)(int, int, void*)>(reg.callback);
++            int rv = cb(fd, evs[i].events, reg.data);
++            fprintf(stderr,
++                    "[stub] libandroid: ALooper_pollOnce callback fd=%d cb=%p data=%p -> %d\n",
++                    fd, reg.callback, reg.data, rv);
++            return -2;  // ALOOPER_POLL_CALLBACK
++        }
++        if (outFd) *outFd = fd;
++        if (outEvents) *outEvents = evs[i].events;
++        if (outData) *outData = reg.data;
++        return reg.ident;
++    }
++    return -3;
++}
++
++extern "C" int ALooper_pollAll(int timeoutMillis, int* outFd, int* outEvents,
++                               void** outData) {
++    for (;;) {
++        int rv = ALooper_pollOnce(timeoutMillis, outFd, outEvents, outData);
++        if (rv != -2) {  // keep pumping while callbacks keep firing
++            return rv;
++        }
++        timeoutMillis = 0;
++    }
++}
++
++extern "C" void ALooper_wake(void* looper) {
++    ALooperImpl* impl = (looper != nullptr) ? static_cast<ALooperImpl*>(looper)
++                                            : current_looper();
++    if (impl == nullptr || impl->wake_write_fd < 0) {
++        return;
++    }
++    char c = 1;
++    ssize_t ignored = write(impl->wake_write_fd, &c, 1);
++    (void)ignored;
++    fprintf(stderr, "[stub] libandroid: ALooper_wake(%p) called\n", (void*)impl);
+ }
+ 
+ extern "C" void* AHardwareBuffer_acquire(void* buffer) {
+@@ -249,9 +446,10 @@ extern "C" int AHardwareBuffer_release(void* buffer) {
+     return 0;
+ }
+ 
+-extern "C" void* ALooper_forThread(int threadId) {
+-    fprintf(stderr, "[stub] libandroid: ALooper_forThread called\n");
+-    return nullptr;
++extern "C" void* ALooper_forThread() {
++    ALooperImpl* impl = (tls_looper != nullptr) ? tls_looper : current_looper();
++    fprintf(stderr, "[stub] libandroid: ALooper_forThread -> %p\n", (void*)impl);
++    return impl;
+ }
+ 
+ extern "C" void* AAsset_getBuffer(void* asset, void** buf) {
+diff --git a/src/loader/main.cpp b/src/loader/main.cpp
+index ff4614f..b03f81e 100644
+--- a/src/loader/main.cpp
++++ b/src/loader/main.cpp
+@@ -16,6 +16,8 @@
+ #include <execinfo.h>
+ #include <signal.h>
+ #include <unistd.h>
++#include <fcntl.h>
++#include <pthread.h>
+ 
+ #include "jni_shim.h"
+ #include "linker_shim.h"
+@@ -203,7 +205,168 @@ void drive_steps(void* handle, JNIEnv env, const DriverStep* steps, size_t count
+     }
+ }
+ 
++// Phase 1.26 STEP 3-B / STEP 4: real-ALooper bootstrap + pump.
++//
++// 3-A (calling GameActivity_initializeNativeCode) was rejected in the STEP 1
++// audit. Evidence: the exported entry 0x2bfdd50 is a thunk that preserves six
++// argument registers (rdi..r9) before tail-jumping to 0x2bfdda0, while the only
++// matching native-method descriptor in .rodata is
++//   "initializeNativeCode" / "(JLcom/google/androidgamesdk/gametextinput/State;)V"
++// i.e. four C arguments. The body also requires ALooper_forThread() != NULL at
++// 0x2bfde9b and passes a jobject to AAssetManager_fromJava (0x2bfe1ac). We do
++// not have a defensible 6-arg contract, so we bootstrap a host looper directly
++// (the prompt's 3-B path) instead of guessing.
++namespace {
++
++struct LooperApi {
++    void* (*prepare)(int) = nullptr;
++    void* (*for_thread)() = nullptr;
++    int (*add_fd)(void*, int, int, int, void*, void*) = nullptr;
++    int (*remove_fd)(void*, int) = nullptr;
++    int (*poll_once)(int, int*, int*, void**) = nullptr;
++    void (*wake)(void*) = nullptr;
++};
++
++LooperApi g_looper_api;
++void* g_looper = nullptr;
++int g_looper_read_fd = -1;
++int g_looper_write_fd = -1;
++pthread_t g_pump_tid;
++bool g_pump_started = false;
++volatile bool g_pump_running = false;
++volatile int g_pump_iters = 0;
++volatile int g_pump_events = 0;
++volatile int g_pump_dispatches = 0;
++
++void* resolve_looper_symbol(void* handle, const char* name) {
++    void* sym = dlsym(handle, name);
++    if (sym != nullptr) {
++        return sym;
++    }
++    void* android = dlopen("libandroid.so", RTLD_NOW | RTLD_GLOBAL);
++    if (android != nullptr) {
++        sym = dlsym(android, name);
++        if (sym != nullptr) {
++            return sym;
++        }
++    }
++    return dlsym(RTLD_DEFAULT, name);
++}
++
++bool resolve_looper_api(void* handle) {
++    g_looper_api.prepare = reinterpret_cast<decltype(g_looper_api.prepare)>(
++        resolve_looper_symbol(handle, "ALooper_prepare"));
++    g_looper_api.for_thread = reinterpret_cast<decltype(g_looper_api.for_thread)>(
++        resolve_looper_symbol(handle, "ALooper_forThread"));
++    g_looper_api.add_fd = reinterpret_cast<decltype(g_looper_api.add_fd)>(
++        resolve_looper_symbol(handle, "ALooper_addFd"));
++    g_looper_api.remove_fd = reinterpret_cast<decltype(g_looper_api.remove_fd)>(
++        resolve_looper_symbol(handle, "ALooper_removeFd"));
++    g_looper_api.poll_once = reinterpret_cast<decltype(g_looper_api.poll_once)>(
++        resolve_looper_symbol(handle, "ALooper_pollOnce"));
++    g_looper_api.wake = reinterpret_cast<decltype(g_looper_api.wake)>(
++        resolve_looper_symbol(handle, "ALooper_wake"));
++    return g_looper_api.prepare != nullptr && g_looper_api.for_thread != nullptr &&
++           g_looper_api.add_fd != nullptr && g_looper_api.poll_once != nullptr;
++}
++
++// Phase 1.26 STEP 3-B: create a real looper on the driver thread and register a
++// wake pipe. The GameActivity bootstrap registers its own pipe with a callback
++// at 0x2c021e0; that callback dereferences state+0x120 (fd), state+0xc8 (mutex)
++// and state+0x20 (buffer), so fabricating a state struct for it would fault.
++// We therefore register a callback-less fd (data=NULL), which is safe and still
++// exercises prepare/forThread/addFd/pollOnce end to end.
++void looper_bootstrap(void* handle) {
++    if (!resolve_looper_api(handle)) {
++        fprintf(stderr,
++                "[driver] 1.26 STEP3-B looper API unavailable (prepare=%p addFd=%p pollOnce=%p)\n",
++                (void*)g_looper_api.prepare, (void*)g_looper_api.add_fd,
++                (void*)g_looper_api.poll_once);
++        return;
++    }
++    g_looper = g_looper_api.prepare(1);
++    if (g_looper == nullptr) {
++        fprintf(stderr, "[driver] 1.26 STEP3-B ALooper_prepare(1) returned NULL\n");
++        return;
++    }
++    int p[2] = {-1, -1};
++    if (pipe(p) != 0) {
++        fprintf(stderr, "[driver] 1.26 STEP3-B pipe() failed\n");
++        return;
++    }
++    g_looper_read_fd = p[0];
++    g_looper_write_fd = p[1];
++    fcntl(g_looper_read_fd, F_SETFD, FD_CLOEXEC);
++    fcntl(g_looper_write_fd, F_SETFD, FD_CLOEXEC);
++    // ALOOPER_EVENT_INPUT == 1; ident==1; callback==NULL; data==NULL.
++    int add = g_looper_api.add_fd(g_looper, g_looper_read_fd, 1, 1, nullptr, nullptr);
++    void* ft = g_looper_api.for_thread();
++    fprintf(stderr,
++            "[driver] 1.26 STEP3-B looper=%p readfd=%d writefd=%d addFd=%d forThread=%p\n",
++            g_looper, g_looper_read_fd, g_looper_write_fd, add, ft);
++}
++
++void* looper_pump_thread(void*) {
++    fprintf(stderr, "[pump] started\n");
++    int iters = 0;
++    int events = 0;
++    int dispatches = 0;
++    while (g_pump_running) {
++        int fd = 0;
++        int ev = 0;
++        void* data = nullptr;
++        int r = g_looper_api.poll_once(100, &fd, &ev, &data);
++        ++iters;
++        if (r >= 0) {
++            ++events;
++            if (data != nullptr) {
++                // Replicates the pump at 0x2ca2d9d: call *0x10(outData).
++                void** words = static_cast<void**>(data);
++                auto cb = reinterpret_cast<void (*)(void*)>(words[2]);
++                if (cb != nullptr) {
++                    fprintf(stderr, "[pump] dispatch cb=%p data=%p\n", (void*)cb, data);
++                    cb(data);
++                    ++dispatches;
++                }
++            }
++        }
++    }
++    g_pump_iters = iters;
++    g_pump_events = events;
++    g_pump_dispatches = dispatches;
++    fprintf(stderr, "[pump] exiting iters=%d events=%d dispatches=%d\n", iters,
++            events, dispatches);
++    return nullptr;
++}
++
++void looper_pump_start() {
++    if (g_looper == nullptr || g_looper_api.poll_once == nullptr) {
++        return;
++    }
++    g_pump_running = true;
++    g_pump_started =
++        (pthread_create(&g_pump_tid, nullptr, looper_pump_thread, nullptr) == 0);
++    fprintf(stderr, "[driver] 1.26 STEP4 pump spawned=%d\n", (int)g_pump_started);
++}
++
++void looper_pump_stop() {
++    if (!g_pump_started) {
++        return;
++    }
++    g_pump_running = false;
++    pthread_join(g_pump_tid, nullptr);
++    g_pump_started = false;
++    fprintf(stderr,
++            "[driver] 1.26 STEP4 pump joined iters=%d events=%d dispatches=%d\n",
++            g_pump_iters, g_pump_events, g_pump_dispatches);
++}
++
++}  // namespace
++
+ void drive_app(void* handle, JNIEnv env, bool full_chain) {
++    // Phase 1.26 STEP 3-B: prepare a real looper before any lifecycle call so
++    // that any libroblox ALooper_forThread() lookup during the chain finds one.
++    looper_bootstrap(handle);
+     if (full_chain) {
+         // Phase 1.25 Step 2: pass a real (non-null) jobject to
+         // V2InitWithParams. The 1.17+ chain passed nullptr for every arg, so
+@@ -403,6 +566,18 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
+     } else {
+         fprintf(stderr, "[driver] nativeScheduleOnFirstFrame not found via dlsym\n");
+     }
++
++    // Phase 1.26 STEP 4: run the looper pump for 5s after the frame loop and
++    // count dispatched fds. A dispatch requires libroblox to write to a fd it
++    // registered on this looper; with 3-B nothing is registered by libroblox,
++    // so this number is the direct measurement of that gap.
++    looper_pump_start();
++    if (g_pump_started) {
++        for (int i = 0; i < 50; ++i) {
++            usleep(100000);
++        }
++        looper_pump_stop();
++    }
+ }
+ 
+ // Phase 1.16: synthetic singleton of the correct type for 0x73dc000.

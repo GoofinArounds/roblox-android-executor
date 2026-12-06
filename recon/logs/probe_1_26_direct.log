@@ -1,0 +1,97 @@
+[ 41%] Built target stub_android
+[ 56%] Built target provider_libm
+[ 56%] Built target stub_opensles
+[ 56%] Built target stub_egl
+[ 61%] Built target provider_libdl
+[ 69%] Built target provider_libc
+[ 76%] Building CXX object src/CMakeFiles/rbx_launcher.dir/loader/main.cpp.o
+[ 87%] Built target rbx_offsets_core
+[ 92%] Built target stub_roblox
+[ 97%] Built target dump_offsets
+[100%] Linking CXX executable rbx_launcher
+[100%] Built target rbx_launcher
+=== 1_26 DIRECT DRIVE RUN ===
+[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0
+[driver] FAKE-SINGLETON: base=0x7fafec090000 obj=0x40e640 vtable=0x40e3c0 slot2=0x406dc0
+[stub] libandroid: ALooper_prepare(opts=1) -> 0x2d48bcf0 epoll=5 wake=6/7
+[stub] libandroid: ALooper_addFd looper=0x2d48bcf0 fd=8 ident=0x1 events=0x1 cb=(nil) data=(nil) -> 1
+[stub] libandroid: ALooper_forThread -> 0x2d48bcf0
+[driver] 1.26 STEP3-B looper=0x2d48bcf0 readfd=8 writefd=9 addFd=1 forThread=0x2d48bcf0
+[driver] V2InitWithParams non-null arg1: deviceModel=0x74000080 platform=0x74000090 version=0x74000030
+[1.10] driver: path=A (exported Java_* symbols)
+[1.10] driver: nativeAppBridgeSetInitParams=0x7fafeed34eca
+[1.10] driver: call nativeAppBridgeSetInitParams(env=0x7faff4e85768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeSetInitParams
+[1.10] driver: nativeAppBridgeV2InitWithParams=0x7fafee17c035
+[1.10] driver: call nativeAppBridgeV2InitWithParams(env=0x7faff4e85768, receiver=0x73000000, arg1=0x74000080)
+[1.10] driver: return nativeAppBridgeV2InitWithParams
+[1.10] driver: nativeAppBridgeAppStart=0x7fafee148f75
+[1.10] driver: call nativeAppBridgeAppStart(env=0x7faff4e85768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeAppStart
+[1.10] driver: nativeAppBridgeV2StartAppWithParams=0x7fafee45e6be
+[1.10] driver: call nativeAppBridgeV2StartAppWithParams(env=0x7faff4e85768, receiver=0x73000000, arg1=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000010
+[1.10] driver: return nativeAppBridgeV2StartAppWithParams
+[1.10] driver: nativeAppBridgeStartLuaAppDM=0x7fafee1f8a6d
+[1.10] driver: call nativeAppBridgeStartLuaAppDM(env=0x7faff4e85768, receiver=0x73000000, arg1=(nil))
+[1.10] driver: return nativeAppBridgeStartLuaAppDM
+[driver] nativeAppBridgeV2UpdateSurfaceAppWithPlatformParams=0x7fafee4bd488
+[driver] call UpdateSurfaceApp(env=0x7faff4e85768, receiver=0x73000000, surface=0x75000000, params=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[driver] return UpdateSurfaceApp rv=1515870810
+[driver] nativeAppBridgeV2UpdateSurfaceGameWithPlatformParams=0x7fafeed083d9
+[driver] call UpdateSurfaceGame(env=0x7faff4e85768, receiver=0x73000000, surface=0x75000000, params=0x76010008, extra=0x76010000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x76010000 -> token=0x76000011
+[driver] return UpdateSurfaceGame rv=1515870810
+[driver] nativeAppBridgeV2StartGameWithParam=0x7fafeed071b4
+[driver] call StartGameWithParam(env=0x7faff4e85768, receiver=0x73000000, param=(nil))
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x73000000 -> token=0x76000012
+[driver] return StartGameWithParam rv=1
+[driver] nativeAppBridgeV2ResumeGameWithPlatformParams=0x7fafeed08229
+[driver] call ResumeGameWithPlatformParams(env=0x7faff4e85768, receiver=0x73000000, surface=0x75000000, params=0x76010008, extra=0x76010000)
+[stub] libandroid: ANativeWindow_fromSurface called
+[stub] libandroid: ANativeWindow_release called
+[stub] jni: NewWeakGlobalRef obj=0x76010000 -> token=0x76000013
+[driver] return ResumeGameWithPlatformParams rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnGameLoaded=0x7fafeed069bf
+[driver] call SendAppEventOnGameLoaded(env=0x7faff4e85768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil))
+[driver] return SendAppEventOnGameLoaded rv=1515870810
+[driver] nativeAppBridgeV2SendAppEventOnAppReady=0x7fafeed06d18
+[driver] call SendAppEventOnAppReady(env=0x7faff4e85768, receiver=0x73000000, arg1=(nil), arg2=(nil), arg3=(nil), arg4=(nil))
+[driver] return SendAppEventOnAppReady rv=1515870810
+[driver] call SignalGameStreamingResolutionReady(fn=0x7fafeed12005)
+[driver] return SignalGameStreamingResolutionReady
+[driver] call TriggerAppConfigurationChanged(fn=0x7fafeed1d3c8)
+[driver] return TriggerAppConfigurationChanged
+[driver] starting 10-tick frame loop
+[driver] tick 1 frameTimeNs=16666667
+[stub] jni: NewWeakGlobalRef obj=0xfe502b -> token=0x76000014
+[driver] tick 2 frameTimeNs=33333334
+[stub] jni: NewWeakGlobalRef obj=0x1fca056 -> token=0x76000015
+[driver] tick 3 frameTimeNs=50000001
+[stub] jni: NewWeakGlobalRef obj=0x2faf081 -> token=0x76000016
+[driver] tick 4 frameTimeNs=66666668
+[stub] jni: NewWeakGlobalRef obj=0x3f940ac -> token=0x76000017
+[driver] tick 5 frameTimeNs=83333335
+[stub] jni: NewWeakGlobalRef obj=0x4f790d7 -> token=0x76000018
+[driver] tick 6 frameTimeNs=100000002
+[stub] jni: NewWeakGlobalRef obj=0x5f5e102 -> token=0x76000019
+[driver] tick 7 frameTimeNs=116666669
+[stub] jni: NewWeakGlobalRef obj=0x6f4312d -> token=0x7600001a
+[driver] tick 8 frameTimeNs=133333336
+[stub] jni: NewWeakGlobalRef obj=0x7f28158 -> token=0x7600001b
+[driver] tick 9 frameTimeNs=150000003
+[stub] jni: NewWeakGlobalRef obj=0x8f0d183 -> token=0x7600001c
+[driver] tick 10 frameTimeNs=166666670
+[stub] jni: NewWeakGlobalRef obj=0x9ef21ae -> token=0x7600001d
+[driver] frame loop complete
+[driver] 1.26 STEP4 pump spawned=1
+[pump] started
+[pump] exiting iters=50 events=0 dispatches=0
+[driver] 1.26 STEP4 pump joined iters=50 events=0 dispatches=0

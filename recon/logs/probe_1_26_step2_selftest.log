@@ -1,0 +1,9 @@
+[stub] libandroid: ALooper_prepare(opts=1) -> 0x3e068020 epoll=3 wake=4/5
+[stub] libandroid: ALooper_forThread -> 0x3e068020
+[stub] libandroid: ALooper_addFd looper=0x3e068020 fd=6 ident=0x1234 events=0x1 cb=(nil) data=0xdeadbeef -> 1
+[stub] libandroid: ALooper_removeFd fd=6 -> 1
+[stub] libandroid: ALooper_wake(0x3e068020) called
+POLL r=0x1234 fd=6 data=0xdeadbeef ev=0x1
+REMOVE rm=1
+WAKE-POLL r=0xffffffff (expect -0x1)
+RESULT rc=0

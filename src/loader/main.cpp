@@ -16,6 +16,8 @@
 #include <execinfo.h>
 #include <signal.h>
 #include <unistd.h>
+#include <fcntl.h>
+#include <pthread.h>
 
 #include "jni_shim.h"
 #include "linker_shim.h"
@@ -203,7 +205,168 @@ void drive_steps(void* handle, JNIEnv env, const DriverStep* steps, size_t count
     }
 }
 
+// Phase 1.26 STEP 3-B / STEP 4: real-ALooper bootstrap + pump.
+//
+// 3-A (calling GameActivity_initializeNativeCode) was rejected in the STEP 1
+// audit. Evidence: the exported entry 0x2bfdd50 is a thunk that preserves six
+// argument registers (rdi..r9) before tail-jumping to 0x2bfdda0, while the only
+// matching native-method descriptor in .rodata is
+//   "initializeNativeCode" / "(JLcom/google/androidgamesdk/gametextinput/State;)V"
+// i.e. four C arguments. The body also requires ALooper_forThread() != NULL at
+// 0x2bfde9b and passes a jobject to AAssetManager_fromJava (0x2bfe1ac). We do
+// not have a defensible 6-arg contract, so we bootstrap a host looper directly
+// (the prompt's 3-B path) instead of guessing.
+namespace {
+
+struct LooperApi {
+    void* (*prepare)(int) = nullptr;
+    void* (*for_thread)() = nullptr;
+    int (*add_fd)(void*, int, int, int, void*, void*) = nullptr;
+    int (*remove_fd)(void*, int) = nullptr;
+    int (*poll_once)(int, int*, int*, void**) = nullptr;
+    void (*wake)(void*) = nullptr;
+};
+
+LooperApi g_looper_api;
+void* g_looper = nullptr;
+int g_looper_read_fd = -1;
+int g_looper_write_fd = -1;
+pthread_t g_pump_tid;
+bool g_pump_started = false;
+volatile bool g_pump_running = false;
+volatile int g_pump_iters = 0;
+volatile int g_pump_events = 0;
+volatile int g_pump_dispatches = 0;
+
+void* resolve_looper_symbol(void* handle, const char* name) {
+    void* sym = dlsym(handle, name);
+    if (sym != nullptr) {
+        return sym;
+    }
+    void* android = dlopen("libandroid.so", RTLD_NOW | RTLD_GLOBAL);
+    if (android != nullptr) {
+        sym = dlsym(android, name);
+        if (sym != nullptr) {
+            return sym;
+        }
+    }
+    return dlsym(RTLD_DEFAULT, name);
+}
+
+bool resolve_looper_api(void* handle) {
+    g_looper_api.prepare = reinterpret_cast<decltype(g_looper_api.prepare)>(
+        resolve_looper_symbol(handle, "ALooper_prepare"));
+    g_looper_api.for_thread = reinterpret_cast<decltype(g_looper_api.for_thread)>(
+        resolve_looper_symbol(handle, "ALooper_forThread"));
+    g_looper_api.add_fd = reinterpret_cast<decltype(g_looper_api.add_fd)>(
+        resolve_looper_symbol(handle, "ALooper_addFd"));
+    g_looper_api.remove_fd = reinterpret_cast<decltype(g_looper_api.remove_fd)>(
+        resolve_looper_symbol(handle, "ALooper_removeFd"));
+    g_looper_api.poll_once = reinterpret_cast<decltype(g_looper_api.poll_once)>(
+        resolve_looper_symbol(handle, "ALooper_pollOnce"));
+    g_looper_api.wake = reinterpret_cast<decltype(g_looper_api.wake)>(
+        resolve_looper_symbol(handle, "ALooper_wake"));
+    return g_looper_api.prepare != nullptr && g_looper_api.for_thread != nullptr &&
+           g_looper_api.add_fd != nullptr && g_looper_api.poll_once != nullptr;
+}
+
+// Phase 1.26 STEP 3-B: create a real looper on the driver thread and register a
+// wake pipe. The GameActivity bootstrap registers its own pipe with a callback
+// at 0x2c021e0; that callback dereferences state+0x120 (fd), state+0xc8 (mutex)
+// and state+0x20 (buffer), so fabricating a state struct for it would fault.
+// We therefore register a callback-less fd (data=NULL), which is safe and still
+// exercises prepare/forThread/addFd/pollOnce end to end.
+void looper_bootstrap(void* handle) {
+    if (!resolve_looper_api(handle)) {
+        fprintf(stderr,
+                "[driver] 1.26 STEP3-B looper API unavailable (prepare=%p addFd=%p pollOnce=%p)\n",
+                (void*)g_looper_api.prepare, (void*)g_looper_api.add_fd,
+                (void*)g_looper_api.poll_once);
+        return;
+    }
+    g_looper = g_looper_api.prepare(1);
+    if (g_looper == nullptr) {
+        fprintf(stderr, "[driver] 1.26 STEP3-B ALooper_prepare(1) returned NULL\n");
+        return;
+    }
+    int p[2] = {-1, -1};
+    if (pipe(p) != 0) {
+        fprintf(stderr, "[driver] 1.26 STEP3-B pipe() failed\n");
+        return;
+    }
+    g_looper_read_fd = p[0];
+    g_looper_write_fd = p[1];
+    fcntl(g_looper_read_fd, F_SETFD, FD_CLOEXEC);
+    fcntl(g_looper_write_fd, F_SETFD, FD_CLOEXEC);
+    // ALOOPER_EVENT_INPUT == 1; ident==1; callback==NULL; data==NULL.
+    int add = g_looper_api.add_fd(g_looper, g_looper_read_fd, 1, 1, nullptr, nullptr);
+    void* ft = g_looper_api.for_thread();
+    fprintf(stderr,
+            "[driver] 1.26 STEP3-B looper=%p readfd=%d writefd=%d addFd=%d forThread=%p\n",
+            g_looper, g_looper_read_fd, g_looper_write_fd, add, ft);
+}
+
+void* looper_pump_thread(void*) {
+    fprintf(stderr, "[pump] started\n");
+    int iters = 0;
+    int events = 0;
+    int dispatches = 0;
+    while (g_pump_running) {
+        int fd = 0;
+        int ev = 0;
+        void* data = nullptr;
+        int r = g_looper_api.poll_once(100, &fd, &ev, &data);
+        ++iters;
+        if (r >= 0) {
+            ++events;
+            if (data != nullptr) {
+                // Replicates the pump at 0x2ca2d9d: call *0x10(outData).
+                void** words = static_cast<void**>(data);
+                auto cb = reinterpret_cast<void (*)(void*)>(words[2]);
+                if (cb != nullptr) {
+                    fprintf(stderr, "[pump] dispatch cb=%p data=%p\n", (void*)cb, data);
+                    cb(data);
+                    ++dispatches;
+                }
+            }
+        }
+    }
+    g_pump_iters = iters;
+    g_pump_events = events;
+    g_pump_dispatches = dispatches;
+    fprintf(stderr, "[pump] exiting iters=%d events=%d dispatches=%d\n", iters,
+            events, dispatches);
+    return nullptr;
+}
+
+void looper_pump_start() {
+    if (g_looper == nullptr || g_looper_api.poll_once == nullptr) {
+        return;
+    }
+    g_pump_running = true;
+    g_pump_started =
+        (pthread_create(&g_pump_tid, nullptr, looper_pump_thread, nullptr) == 0);
+    fprintf(stderr, "[driver] 1.26 STEP4 pump spawned=%d\n", (int)g_pump_started);
+}
+
+void looper_pump_stop() {
+    if (!g_pump_started) {
+        return;
+    }
+    g_pump_running = false;
+    pthread_join(g_pump_tid, nullptr);
+    g_pump_started = false;
+    fprintf(stderr,
+            "[driver] 1.26 STEP4 pump joined iters=%d events=%d dispatches=%d\n",
+            g_pump_iters, g_pump_events, g_pump_dispatches);
+}
+
+}  // namespace
+
 void drive_app(void* handle, JNIEnv env, bool full_chain) {
+    // Phase 1.26 STEP 3-B: prepare a real looper before any lifecycle call so
+    // that any libroblox ALooper_forThread() lookup during the chain finds one.
+    looper_bootstrap(handle);
     if (full_chain) {
         // Phase 1.25 Step 2: pass a real (non-null) jobject to
         // V2InitWithParams. The 1.17+ chain passed nullptr for every arg, so
@@ -402,6 +565,18 @@ void drive_app(void* handle, JNIEnv env, bool full_chain) {
         fprintf(stderr, "[driver] frame loop complete\n");
     } else {
         fprintf(stderr, "[driver] nativeScheduleOnFirstFrame not found via dlsym\n");
+    }
+
+    // Phase 1.26 STEP 4: run the looper pump for 5s after the frame loop and
+    // count dispatched fds. A dispatch requires libroblox to write to a fd it
+    // registered on this looper; with 3-B nothing is registered by libroblox,
+    // so this number is the direct measurement of that gap.
+    looper_pump_start();
+    if (g_pump_started) {
+        for (int i = 0; i < 50; ++i) {
+            usleep(100000);
+        }
+        looper_pump_stop();
     }
 }
 

@@ -4,6 +4,12 @@
 
 #include <stdio.h>
 #include <cstdint>
+#include <errno.h>
+#include <fcntl.h>
+#include <pthread.h>
+#include <string.h>
+#include <sys/epoll.h>
+#include <unistd.h>
 
 struct ANativeWindowStruct;
 typedef struct ANativeWindowStruct* ANativeWindow;
@@ -204,39 +210,230 @@ extern "C" int AInputQueue_drain(AInputQueue* queue, int timeoutMillis, void** o
     return 0;
 }
 
-extern "C" int ALooper_acquire(void* looper) {
-    fprintf(stderr, "[stub] libandroid: ALooper_acquire called\n");
-    return 0;
+// Phase 1.26: real ALooper (epoll-backed). The previous stubs had the wrong
+// return types and argument lists, so libroblox would have read bogus values if
+// it ever reached them. This implements the Android NDK ABI:
+//   ALooper_prepare(int opts) -> ALooper*
+//   ALooper_forThread(void)   -> ALooper*
+//   ALooper_addFd(looper, fd, ident, events, callback, data) -> int
+//   ALooper_pollOnce(timeoutMillis, outFd, outEvents, outData) -> int
+// Returns: ALOOPER_POLL_WAKE (-1), CALLBACK (-2), TIMEOUT (-3), ERROR (-4),
+// or the registered ident (>= 0) for callback-less fds.
+namespace {
+struct ALooperFdReg {
+    int fd;
+    int ident;
+    int events;
+    void* callback;
+    void* data;
+};
+struct ALooperImpl {
+    int epoll_fd = -1;
+    int wake_read_fd = -1;
+    int wake_write_fd = -1;
+    ALooperFdReg fds[64];
+    int fd_count = 0;
+    pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
+};
+thread_local ALooperImpl* tls_looper = nullptr;
+ALooperImpl* g_looper = nullptr;
+pthread_mutex_t g_looper_mu = PTHREAD_MUTEX_INITIALIZER;
+
+ALooperImpl* current_looper() {
+    if (tls_looper != nullptr) {
+        return tls_looper;
+    }
+    // Phase 1.26 adaptation: pump threads do not inherit the preparing
+    // thread's TLS, so fall back to the single host looper. This is what lets
+    // the driver's pump thread poll the looper prepared on the main thread.
+    pthread_mutex_lock(&g_looper_mu);
+    ALooperImpl* l = g_looper;
+    pthread_mutex_unlock(&g_looper_mu);
+    return l;
+}
+}  // namespace
+
+extern "C" void ALooper_acquire(void* looper) {
+    fprintf(stderr, "[stub] libandroid: ALooper_acquire(%p) called\n", looper);
 }
 
-extern "C" int ALooper_release(void* looper) {
-    fprintf(stderr, "[stub] libandroid: ALooper_release called\n");
-    return 0;
+extern "C" void ALooper_release(void* looper) {
+    fprintf(stderr, "[stub] libandroid: ALooper_release(%p) called\n", looper);
 }
 
-extern "C" int ALooper_prepare(int looperThreads) {
-    fprintf(stderr, "[stub] libandroid: ALooper_prepare called\n");
-    return 0;
+extern "C" void* ALooper_prepare(int opts) {
+    if (tls_looper != nullptr) {
+        fprintf(stderr, "[stub] libandroid: ALooper_prepare(opts=%d) -> existing %p\n",
+                opts, (void*)tls_looper);
+        return tls_looper;
+    }
+    auto* impl = new ALooperImpl();
+    impl->epoll_fd = epoll_create1(EPOLL_CLOEXEC);
+    int p[2] = {-1, -1};
+    if (pipe(p) == 0) {
+        impl->wake_read_fd = p[0];
+        impl->wake_write_fd = p[1];
+        fcntl(p[0], F_SETFD, FD_CLOEXEC);
+        fcntl(p[1], F_SETFD, FD_CLOEXEC);
+        fcntl(p[0], F_SETFL, fcntl(p[0], F_GETFL) | O_NONBLOCK);
+        fcntl(p[1], F_SETFL, fcntl(p[1], F_GETFL) | O_NONBLOCK);
+        if (impl->epoll_fd >= 0) {
+            struct epoll_event ev = {};
+            ev.events = EPOLLIN;
+            ev.data.fd = impl->wake_read_fd;
+            epoll_ctl(impl->epoll_fd, EPOLL_CTL_ADD, impl->wake_read_fd, &ev);
+        }
+    }
+    tls_looper = impl;
+    pthread_mutex_lock(&g_looper_mu);
+    if (g_looper == nullptr) {
+        g_looper = impl;
+    }
+    pthread_mutex_unlock(&g_looper_mu);
+    fprintf(stderr,
+            "[stub] libandroid: ALooper_prepare(opts=%d) -> %p epoll=%d wake=%d/%d\n",
+            opts, (void*)impl, impl->epoll_fd, impl->wake_read_fd,
+            impl->wake_write_fd);
+    return impl;
 }
 
 extern "C" int ALooper_loop(void* looper) {
-    fprintf(stderr, "[stub] libandroid: ALooper_loop called\n");
+    fprintf(stderr, "[stub] libandroid: ALooper_loop(%p) called\n", looper);
     return 0;
 }
 
-extern "C" int ALooper_addFd(void* looper, int fd, int events, void* data, void* fn) {
-    fprintf(stderr, "[stub] libandroid: ALooper_addFd called\n");
-    return 0;
+extern "C" int ALooper_addFd(void* looper, int fd, int ident, int events,
+                             void* callback, void* data) {
+    ALooperImpl* impl = (looper != nullptr) ? static_cast<ALooperImpl*>(looper)
+                                            : current_looper();
+    if (impl == nullptr || impl->epoll_fd < 0) {
+        fprintf(stderr,
+                "[stub] libandroid: ALooper_addFd fd=%d ident=0x%x events=0x%x -> no looper\n",
+                fd, ident, events);
+        return -1;
+    }
+    struct epoll_event ev = {};
+    uint32_t ep_events = EPOLLERR | EPOLLHUP;
+    if (events & 1) {
+        ep_events |= EPOLLIN;
+    }
+    if (events & 4) {
+        ep_events |= EPOLLOUT;
+    }
+    ev.events = ep_events;
+    ev.data.fd = fd;
+    if (epoll_ctl(impl->epoll_fd, EPOLL_CTL_ADD, fd, &ev) != 0) {
+        fprintf(stderr,
+                "[stub] libandroid: ALooper_addFd fd=%d ident=0x%x events=0x%x -> epoll_ctl errno=%d\n",
+                fd, ident, events, errno);
+        return -1;
+    }
+    pthread_mutex_lock(&impl->mu);
+    if (impl->fd_count < 64) {
+        impl->fds[impl->fd_count++] = {fd, ident, events, callback, data};
+    }
+    pthread_mutex_unlock(&impl->mu);
+    fprintf(stderr,
+            "[stub] libandroid: ALooper_addFd looper=%p fd=%d ident=0x%x events=0x%x cb=%p data=%p -> 1\n",
+            (void*)impl, fd, ident, events, callback, data);
+    return 1;
 }
 
 extern "C" int ALooper_removeFd(void* looper, int fd) {
-    fprintf(stderr, "[stub] libandroid: ALooper_removeFd called\n");
-    return 0;
+    ALooperImpl* impl = (looper != nullptr) ? static_cast<ALooperImpl*>(looper)
+                                            : current_looper();
+    if (impl == nullptr || impl->epoll_fd < 0) {
+        return -1;
+    }
+    int rv = (epoll_ctl(impl->epoll_fd, EPOLL_CTL_DEL, fd, nullptr) == 0) ? 1 : -1;
+    pthread_mutex_lock(&impl->mu);
+    for (int i = 0; i < impl->fd_count; ++i) {
+        if (impl->fds[i].fd == fd) {
+            impl->fds[i] = impl->fds[--impl->fd_count];
+            break;
+        }
+    }
+    pthread_mutex_unlock(&impl->mu);
+    fprintf(stderr, "[stub] libandroid: ALooper_removeFd fd=%d -> %d\n", fd, rv);
+    return rv;
 }
 
-extern "C" int ALooper_pollOnce(void* looper, int timeoutMillis, void* data, void* fn) {
-    fprintf(stderr, "[stub] libandroid: ALooper_pollOnce called\n");
-    return 0;
+extern "C" int ALooper_pollOnce(int timeoutMillis, int* outFd, int* outEvents,
+                                void** outData) {
+    ALooperImpl* impl = current_looper();
+    if (impl == nullptr || impl->epoll_fd < 0) {
+        return -4;  // ALOOPER_POLL_ERROR
+    }
+    struct epoll_event evs[16];
+    int n = epoll_wait(impl->epoll_fd, evs, 16, timeoutMillis);
+    if (n < 0) {
+        return (errno == EINTR) ? -1 : -4;  // EINTR -> WAKE, else ERROR
+    }
+    if (n == 0) {
+        return -3;  // ALOOPER_POLL_TIMEOUT
+    }
+    for (int i = 0; i < n; ++i) {
+        const int fd = evs[i].data.fd;
+        if (fd == impl->wake_read_fd) {
+            char buf[64];
+            while (read(impl->wake_read_fd, buf, sizeof(buf)) > 0) {
+            }
+            return -1;  // ALOOPER_POLL_WAKE
+        }
+        ALooperFdReg reg = {};
+        bool found = false;
+        pthread_mutex_lock(&impl->mu);
+        for (int j = 0; j < impl->fd_count; ++j) {
+            if (impl->fds[j].fd == fd) {
+                reg = impl->fds[j];
+                found = true;
+                break;
+            }
+        }
+        pthread_mutex_unlock(&impl->mu);
+        if (!found) {
+            if (outFd) *outFd = fd;
+            if (outEvents) *outEvents = evs[i].events;
+            if (outData) *outData = nullptr;
+            return 0;
+        }
+        if (reg.callback != nullptr) {
+            auto cb = reinterpret_cast<int (*)(int, int, void*)>(reg.callback);
+            int rv = cb(fd, evs[i].events, reg.data);
+            fprintf(stderr,
+                    "[stub] libandroid: ALooper_pollOnce callback fd=%d cb=%p data=%p -> %d\n",
+                    fd, reg.callback, reg.data, rv);
+            return -2;  // ALOOPER_POLL_CALLBACK
+        }
+        if (outFd) *outFd = fd;
+        if (outEvents) *outEvents = evs[i].events;
+        if (outData) *outData = reg.data;
+        return reg.ident;
+    }
+    return -3;
+}
+
+extern "C" int ALooper_pollAll(int timeoutMillis, int* outFd, int* outEvents,
+                               void** outData) {
+    for (;;) {
+        int rv = ALooper_pollOnce(timeoutMillis, outFd, outEvents, outData);
+        if (rv != -2) {  // keep pumping while callbacks keep firing
+            return rv;
+        }
+        timeoutMillis = 0;
+    }
+}
+
+extern "C" void ALooper_wake(void* looper) {
+    ALooperImpl* impl = (looper != nullptr) ? static_cast<ALooperImpl*>(looper)
+                                            : current_looper();
+    if (impl == nullptr || impl->wake_write_fd < 0) {
+        return;
+    }
+    char c = 1;
+    ssize_t ignored = write(impl->wake_write_fd, &c, 1);
+    (void)ignored;
+    fprintf(stderr, "[stub] libandroid: ALooper_wake(%p) called\n", (void*)impl);
 }
 
 extern "C" void* AHardwareBuffer_acquire(void* buffer) {
@@ -249,9 +446,10 @@ extern "C" int AHardwareBuffer_release(void* buffer) {
     return 0;
 }
 
-extern "C" void* ALooper_forThread(int threadId) {
-    fprintf(stderr, "[stub] libandroid: ALooper_forThread called\n");
-    return nullptr;
+extern "C" void* ALooper_forThread() {
+    ALooperImpl* impl = (tls_looper != nullptr) ? tls_looper : current_looper();
+    fprintf(stderr, "[stub] libandroid: ALooper_forThread -> %p\n", (void*)impl);
+    return impl;
 }
 
 extern "C" void* AAsset_getBuffer(void* asset, void** buf) {
