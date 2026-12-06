@@ -57,18 +57,23 @@ extern "C" int ANativeWindow_acquire(ANativeWindow* window) {
     return 0;
 }
 
+// Token range for windows (disjoint from 1.9's other token ranges 0x7000-0x7400)
+static constexpr uintptr_t kNativeWindowToken = 0x75000000ULL;
+
 extern "C" void* ANativeWindow_fromSurface(void* surface) {
     fprintf(stderr, "[stub] libandroid: ANativeWindow_fromSurface called\n");
-    return nullptr;
+    return (ANativeWindow)kNativeWindowToken;
 }
 
 extern "C" int ANativeWindow_getWidth(ANativeWindow* window, int* width) {
     fprintf(stderr, "[stub] libandroid: ANativeWindow_getWidth called\n");
+    if (width) { *width = 1920; }
     return 0;
 }
 
 extern "C" int ANativeWindow_getHeight(ANativeWindow* window, int* height) {
     fprintf(stderr, "[stub] libandroid: ANativeWindow_getHeight called\n");
+    if (height) { *height = 1080; }
     return 0;
 }
 
