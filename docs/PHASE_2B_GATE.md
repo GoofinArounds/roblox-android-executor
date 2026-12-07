@@ -19,12 +19,12 @@ deferred to Phase 3 (structural blocker: `lua_state_marker` requires a live
 ```text
 === 2b PROVENANCE
 $ git rev-parse HEAD
-3952bc40f3a25c2cd56ef0b62fedc45258e8c5cb
+ad4ffb39a23840d002f5763545cd4464de2eed11
 
 $ git log --oneline -3
+ad4ffb3 2b: gate doc + README/HANDOFF phase status
 3952bc4 2b: mark datamodel provisional (pattern unique, identity unconfirmed)
 d12dcd0 2b: add TaskScheduler and DataModel signatures verified on 2.748.1527 via manual objdump
-a61b743 2b: fix luau_load pattern (wildcard byte) verified on 2.748.1527 via manual objdump
 
 $ git status --short -- docs/ README.md
 (empty — committed in this gate)
