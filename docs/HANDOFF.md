@@ -36,8 +36,8 @@ A from-scratch, Linux x86-64-native host for the **Android** build of Roblox:
 | 1.8i | Deepest zero-return disambiguation | **PASSED**, rebaselined 2026-12-04 with full rerun log — `1aeb007` returns 0; `1aecd26/2b/2e` are non-executed on the `r13=0` tail-jump path. See `docs/PHASE_1_8I_GATE.md`. |
 | 1.8j | Classify the zero-return path in `1aeb007` | **PASSED** 2026-12-04 — **OTHER**: bionic `_SC_PAGESIZE=39` is forwarded untranslated to glibc, where 39 is `_SC_BC_STRING_MAX` and returns `1000`; the allocator computes alignment `0x3e8`, fails the power-of-two guard at `1aeb09d` → `1aeb2ea`, and returns 0 before any `1aeb37e` call. See `docs/PHASE_1_8J_GATE.md`. |
 | 2a | **Static** offset dumper (file-only, no runtime) | **PASSED** 2026-12-01 — 10/10 marker pairs with real file offsets; signatures recorded as null/UNVERIFIED (no published pattern for this build); cross-reference live (HTTP 200). See `docs/PHASE_2A_GATE.md`. |
-| 2b | Runtime resolver (signature work) | **BLOCKED** — 0/4 signatures (`luau_load`, `TaskScheduler`, `DataModel`, `lua_state_marker`) still unidentified for unpublished build `2.748.1527`; manual IDA/Ghidra work required |
-| 3 | Luau injection | NOT STARTED |
+| 2b | Runtime resolver (signature work) | **PASSED** — 3 committed (`luau_load`, `TaskScheduler`, `datamodel` provisional), 1 deferred (`lua_state_marker`) |
+| 3 | Luau injection | IN PROGRESS |
 | 4 | Overlay UI | NOT STARTED |
 
 **Where it stops right now:** Phase 1.8j is closed. The symbol-resolution wall is
@@ -61,9 +61,9 @@ in Phase 1.8j (diagnostic-only gate).
 
 Phase 1.8k (fixing the `sysconf` translation) is **not started**, and Phase 1.9
 is **not started**. Phase 2b (runtime resolver for `luau_load` / `TaskScheduler`
-/ `DataModel` / `lua_state_marker`) remains **BLOCKED** on manual IDA/Ghidra
-signature work for unpublished build `2.748.1527` (0/4 signatures). Phase 3
-(Luau injection) is **not started**.
+/ `DataModel` / `lua_state_marker`) is **PASSED** — 3 committed (`luau_load`,
+`TaskScheduler`, `datamodel` provisional), 1 deferred (`lua_state_marker`) for
+unpublished build `2.748.1527`. Phase 3 (Luau injection) is **IN PROGRESS**.
 
 ---
 
@@ -352,7 +352,7 @@ The project's target ("in-process Luau executor for Atlas BSS, Dear ImGui overla
 - Process alive + initialized → **done (1.9)**
 - `eglSwapBuffers` hook point → **done (1.30)**
 - ImGui overlay drawing to our EGL surface → **achievable now**
-- Luau VM access → **blocked on 2b**
+- Luau VM access → **done (2b) — `luau_load`, `task_scheduler`, `datamodel` (provisional) signatures committed; `lua_state_marker` deferred to Phase 3
 
 **Scene render (Roblox UI) is out of scope.** Attempting it requires a Java runtime implementation (~weeks), not on the critical path.
 
@@ -370,12 +370,8 @@ RBX_1_29_FORWARD_EGL=1 RBX_1_29_DRIVE=1 RBX_1_30_WAYLAND=1 \
 
 **Known cosmetic issue:** window clears to black, not green as 1.30 gate claimed. `glClearColor` may not be reaching the Wayland-surface context. Fix deferred; not required for Luau/ImGui.
 
-**Next phase: 2b — Luau VM signatures.**
+**Next phase: 3 — Luau injection.**
 
-2b is BLOCKED on manual IDA/Ghidra work for four symbols:
-- `luau_load`
-- `TaskScheduler`
-- `DataModel`
-- `lua_state_marker`
+2b is PASSED — `luau_load` (2 matches), `task_scheduler` (1 match), and `datamodel` (1 match, provisional identity) signatures committed; `lua_state_marker` deferred to Phase 3 (requires live `lua_State*` from a firing Luau call).
 
-Build `2.748.1527` is unpublished on rbxoffsets.com (latest published: `2.738.1397`). Manual signature extraction is the only path. See `docs/PHASE_2B_PROMPT.md` for the manual-work guide.
+Build `2.748.1527` is unpublished on rbxoffsets.com (latest published: `2.738.1397`). Signatures were extracted via manual IDA/Ghidra/objdump work; see `docs/PHASE_2B_GATE.md`.

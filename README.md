@@ -29,7 +29,7 @@ UI.
 | Phase 1.31–1.32 | Scene-renderer chain traced → GATE-UNREACHABLE | ✅ PASSED |
 | **Phase 1.x** | **Libroblox initialized + EGL + visible window** | **✅ COMPLETE** |
 | Phase 2a | Static Offset Dumper | ✅ PASSED |
-| **Phase 2b** | **Luau VM signatures (user-side manual IDA/Ghidra)** | **⏳ NEXT** |
+| **Phase 2b** | **Luau VM signatures (user-side manual IDA/Ghidra)** | **✅ PASSED** — see `docs/PHASE_2B_GATE.md` |
 | Phase 3 | Executor Core & sUNC Compliance | ⏳ NOT STARTED |
 | Phase 4 | Overlay UI | ⏳ NOT STARTED |
 
