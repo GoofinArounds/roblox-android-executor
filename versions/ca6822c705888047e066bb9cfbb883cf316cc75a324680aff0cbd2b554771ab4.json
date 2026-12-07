@@ -131,13 +131,29 @@
       ],
       "notes": "Detects Luau bytecode magic (0x1b=ESC) at input first byte, branches to bytecode handler, else checks source marker (0x03). Two matches at 0x224d5b8 and 0x224d7f6, both branch to internal loader 0x2255af7."
     },
-    "task_scheduler": null,
-    "datamodel": null,
+    "task_scheduler": {
+      "pattern": "55 48 89 e5 53 50 89 fb 8a 05 ?? ?? ?? ?? 84 c0 74 ?? 8a 05 ?? ?? ?? ?? 84 c0 74 ?? 83 fb 03",
+      "offset": 0,
+      "match_count": 1,
+      "verified_on_build": "2.748.1527",
+      "source": "manual-objdump-2026-12-06",
+      "confidence": "high",
+      "limitations": ["not decompiled (Ghidra was blocked)", "not cross-build validated"],
+      "notes": "TaskScheduler singleton accessor: reads flags at 0x73defe0/0x73df248, cmp ebx,3, cmove selects singleton at 0x73ded80 (or alt at 0x73defe8 when arg1==3). Single unique match at 0x20e7782."
+    },
+    "datamodel": {
+      "pattern": "49 89 c7 bf 28 00 00 00 e8 ?? ?? ?? ?? 48 8d 0d ?? ?? ?? ?? 48 89 08 48 8d 0d ?? ?? ?? ?? 48 89 48 08 31 c9 48 89 48 10 48 8d 15 ?? ?? ?? ?? 48 89 50 18 48 89 48 20 4c 8d 85 ?? ?? ?? ?? 49 89 00 48 89 0c 24 48 8d 3d ?? ?? ?? ?? 48 8d 15 ?? ?? ?? ?? 48 8d 0d ?? ?? ?? ?? 4c 8d 8d ?? ?? ?? ?? 4c 89 fe e8 ?? ?? ?? ?? 48 8b bd 30 fe ff ff 48 c7 85 30 fe ff ff 00 00 00 00 48 85 ff",
+      "offset": 0,
+      "match_count": 1,
+      "verified_on_build": "2.748.1527",
+      "source": "manual-objdump-2026-12-06",
+      "confidence": "medium",
+      "limitations": ["not decompiled (Ghidra was blocked)", "not cross-build validated", "pattern is long due to common constructor structure"],
+      "notes": "DataModel-like object constructor: allocates 0x28 bytes, stores vtable at +0, stores \"Workspace.\" string pointer at +0x18, calls initialization function. Single unique match at 0x1f3864c."
+    },
     "lua_state_marker": null
   },
   "unverified": [
-    "task_scheduler",
-    "datamodel",
     "lua_state_marker"
   ],
   "cross_reference": {

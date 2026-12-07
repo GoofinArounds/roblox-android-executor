@@ -25,19 +25,14 @@ std::vector<SignatureDef> known_signatures() {
 
     v.push_back({
         "task_scheduler",
-        "",
-        "No published pattern for 2.748.1527. Planned static method: walk the "
-        "__start_ls_rbx_dyninit2/3/5/6 constructor tables, decode each 8-byte "
-        "ctor pointer, and identify the ctor that stores a vtable pointer into "
-        "BSS. That decode is Phase 2b work; no byte pattern is invented here.",
+        "55 48 89 e5 53 50 89 fb 8a 05 ?? ?? ?? ?? 84 c0 74 ?? 8a 05 ?? ?? ?? ?? 84 c0 74 ?? 83 fb 03",
+        "Phase 2b: TaskScheduler singleton accessor. Reads flags at 0x73defe0/0x73df248, cmp ebx,3, cmove selects singleton at 0x73ded80 (or alt at 0x73defe8 when arg1==3). Single unique match at 0x20e7782.",
     });
 
     v.push_back({
         "datamodel",
-        "",
-        "No published pattern for 2.748.1527. DataModel is reached by pointer "
-        "chain from the Task Scheduler singleton, so it is blocked behind "
-        "task_scheduler. No byte pattern is invented here.",
+        "49 89 c7 bf 28 00 00 00 e8 ?? ?? ?? ?? 48 8d 0d ?? ?? ?? ?? 48 89 08 48 8d 0d ?? ?? ?? ?? 48 89 48 08 31 c9 48 89 48 10 48 8d 15 ?? ?? ?? ?? 48 89 50 18 48 89 48 20 4c 8d 85 ?? ?? ?? ?? 49 89 00 48 89 0c 24 48 8d 3d ?? ?? ?? ?? 48 8d 15 ?? ?? ?? ?? 48 8d 0d ?? ?? ?? ?? 4c 8d 8d ?? ?? ?? ?? 4c 89 fe e8 ?? ?? ?? ?? 48 8b bd 30 fe ff ff 48 c7 85 30 fe ff ff 00 00 00 00 48 85 ff",
+        "Phase 2b: DataModel-like object constructor. Allocates 0x28 bytes, stores vtable at +0, stores \"Workspace.\" string pointer at +0x18. Single unique match at 0x1f3864c.",
     });
 
     v.push_back({
