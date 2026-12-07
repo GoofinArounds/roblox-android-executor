@@ -147,9 +147,9 @@
       "match_count": 1,
       "verified_on_build": "2.748.1527",
       "source": "manual-objdump-2026-12-06",
-      "confidence": "medium",
-      "limitations": ["not decompiled (Ghidra was blocked)", "not cross-build validated", "pattern is long due to common constructor structure"],
-      "notes": "DataModel-like object constructor: allocates 0x28 bytes, stores vtable at +0, stores \"Workspace.\" string pointer at +0x18, calls initialization function. Single unique match at 0x1f3864c."
+      "confidence": "provisional",
+      "limitations": ["not decompiled (Ghidra was blocked)", "not cross-build validated", "pattern is long due to common constructor structure", "identity unconfirmed — constructor registers property descriptors (Visible/Appearance), not DataModel-level members"],
+      "notes": "PROVISIONAL - pattern unique (1 match, 0x1f3864c); identity unconfirmed. Function allocates 0x28 bytes, stores vtable at +0, \"Workspace.\" string at +0x18, then registers \"Visible\"/\"Appearance\" properties. Shape is property-descriptor registration, not DataModel-typical. Phase 3 must re-identify or confirm before use."
     },
     "lua_state_marker": null
   },
