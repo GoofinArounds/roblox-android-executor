@@ -57,3 +57,8 @@ add_test(
     NAME flags_check
     COMMAND ${CMAKE_SOURCE_DIR}/tests/flags_check.sh
 )
+
+add_test(
+    NAME jni_shim_test
+    COMMAND ${CMAKE_SOURCE_DIR}/tests/jni_shim_test.sh
+)
