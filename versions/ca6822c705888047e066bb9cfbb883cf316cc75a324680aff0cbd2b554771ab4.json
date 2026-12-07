@@ -116,13 +116,26 @@
     }
   },
   "signatures": {
-    "luau_load": null,
+    "luau_load": {
+      "pattern": "0f b6 45 a0 83 f8 1b 0f 84 ?? ?? ?? 00 83 f8 03",
+      "offset": 0,
+      "match_count": 2,
+      "confidence": "medium",
+      "verified_on_build": "2.748.1527",
+      "source": "manual-objdump-2026-12-06",
+      "limitations": [
+        "wrapper function, not the internal loader at 0x2255af7",
+        "not decompiled (Ghidra was blocked at time of signature)",
+        "not cross-build validated",
+        "stack offset -0x60(%rbp) may shift on recompile"
+      ],
+      "notes": "Detects Luau bytecode magic (0x1b=ESC) at input first byte, branches to bytecode handler, else checks source marker (0x03). Two matches at 0x224d5b8 and 0x224d7f6, both branch to internal loader 0x2255af7."
+    },
     "task_scheduler": null,
     "datamodel": null,
     "lua_state_marker": null
   },
   "unverified": [
-    "luau_load",
     "task_scheduler",
     "datamodel",
     "lua_state_marker"

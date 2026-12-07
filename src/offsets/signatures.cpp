@@ -15,11 +15,12 @@ std::vector<SignatureDef> known_signatures() {
 
     v.push_back({
         "luau_load",
-        "",
-        "No published pattern for 2.748.1527. Expected shape: int "
-        "luau_load(lua_State*, const char*, size_t, const char*, int). "
-        "Needs manual IDA/Ghidra work (or a published rbxoffsets.com entry) "
-        "before Phase 2b can resolve it.",
+        "0f b6 45 a0 83 f8 1b 0f 84 ?? ?? ?? 00 83 f8 03",
+        "Phase 2b: Luau bytecode-magic dispatcher found via manual objdump. "
+        "Checks input first byte against 0x1b (Luau bytecode ESC marker), "
+        "branches to bytecode handler on match, else checks source marker 0x03. "
+        "Two matches at 0x224d5b8 and 0x224d7f6, both branch to internal loader 0x2255af7. "
+        "Not decompiled (Ghidra was blocked during this phase).",
     });
 
     v.push_back({
