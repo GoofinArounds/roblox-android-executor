@@ -16,7 +16,9 @@ target_include_directories(rbx_offsets_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 find_package(CURL QUIET)
 if(CURL_FOUND)
-    target_link_libraries(rbx_offsets_core PUBLIC CURL::libcurl)
+    # System has libcurl.so.4 but no libcurl.so symlink (read-only /usr).
+    # Link directly to the versioned runtime library.
+    target_link_libraries(rbx_offsets_core PUBLIC /usr/lib64/libcurl.so.4)
     target_compile_definitions(rbx_offsets_core PUBLIC RBX_HAVE_CURL=1)
     message(STATUS "offsets: libcurl found (cross-reference enabled)")
 else()
@@ -24,4 +26,4 @@ else()
 endif()
 
 add_executable(dump_offsets dump_offsets.cpp)
-target_link_libraries(dump_offsets PRIVATE rbx_offsets_core)
+target_link_libraries(dump_offsets PRIVATE rbx_offsets_core /usr/lib64/libcurl.so.4)

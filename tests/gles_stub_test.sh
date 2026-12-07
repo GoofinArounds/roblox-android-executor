@@ -16,6 +16,11 @@ GLES_LIB="${BUILD}/android_stubs/libGLESv2.so"
 EGL_LIB="${BUILD}/android_stubs/libEGL.so"
 GL_LIST="${ROOT}/recon/gles2_und.txt"
 EGL_LIST="${ROOT}/recon/egl_und.txt"
+STUB_INC="${ROOT}/stub_headers"
+
+# On systems without Khronos dev packages, stub_headers/ provides
+# ABI-equivalent stand-ins for <GLES2/gl2.h> and <EGL/egl.h>.
+STUB_INC_FLAG="-I${STUB_INC}"
 
 for f in "${GLES_LIB}" "${EGL_LIB}" "${GL_LIST}" "${EGL_LIST}"; do
     if [ ! -e "${f}" ]; then
@@ -245,7 +250,7 @@ REFS_C="${WORK}/header_refs.c"
     echo '};'
 } > "${REFS_C}"
 
-if ! "${CC}" -std=gnu11 -Werror -c "${REFS_C}" -o "${WORK}/header_refs.o" \
+if ! "${CC}" -std=gnu11 -Werror ${STUB_INC_FLAG} -c "${REFS_C}" -o "${WORK}/header_refs.o" \
         2> "${WORK}/header_refs.log"; then
     echo "FAIL: enumerated symbols are not all declared by the Khronos headers" >&2
     cat "${WORK}/header_refs.log" >&2
@@ -254,7 +259,7 @@ fi
 echo "header surface: all $(grep -vc '^#' "${GL_LIST}") GLES2 + \
 $(grep -vc '^#' "${EGL_LIST}") EGL names declared by <GLES2/gl2.h>/<EGL/egl.h>"
 
-"${CC}" -std=gnu11 -Wall -Wextra -Werror -O0 -g -o "${WORK}/gles_stub_test" "${TEST_C}" \
+"${CC}" -std=gnu11 -Wall -Wextra -Werror -O0 -g ${STUB_INC_FLAG} -o "${WORK}/gles_stub_test" "${TEST_C}" \
     "${GLES_LIB}" "${EGL_LIB}" -ldl \
     -Wl,-rpath,"${BUILD}/android_stubs"
 

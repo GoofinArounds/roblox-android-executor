@@ -16,6 +16,12 @@ endif()
 
 include(cmake/StandardSettings.cmake)
 
+# Stub headers for systems without Khronos/curl dev packages.
+# Provides minimal GLES2/gl2.h, EGL/egl.h, wayland-*.h, curl/curl.h
+# so the Android stub providers and offset client compile.
+set(STUB_HEADERS_DIR "${CMAKE_SOURCE_DIR}/stub_headers")
+include_directories(${STUB_HEADERS_DIR})
+
 add_subdirectory(src)
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
