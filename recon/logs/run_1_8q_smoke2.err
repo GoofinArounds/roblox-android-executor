@@ -1,0 +1,5 @@
+[liblog] W JNIMain: Failed to find LoggingProtocol class, process timestamps will be inaccurate. Check proguard config.
+[liblog] W JNIMain: DeviceStaticParams is null.
+[liblog] E rbx.jni: cant find class com/roblox/engine/jni/video/MediaCodecInfoUtils
+RBXCRASH: HardAssert (Failed to get a class loader from Java class com/roblox/engine/jni/NativeGLJavaInterface, because the class itself cannot be found.)
+timeout: the monitored command dumped core

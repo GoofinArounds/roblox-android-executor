@@ -1,0 +1,26 @@
+{
+  "hash": "com.roblox.client 2.748.1527/22294",
+  "manifest_version_name": "2.748.1527",
+  "manifest_version_code": 22294,
+  "libroblox_sha256": "8711043e42fcd1380d681fecd3719488f9164aaece18b82f78460dc8cdc07a9b",
+  "markers": {
+    "fflags": {"start": 118132080, "stop": 118251816, "size": 119736, "start_vaddr": 118164848, "stop_vaddr": 118284584, "start_vaddr_hex": "00000000070b0d70", "stop_vaddr_hex": "00000000070ce128", "found": true, "unverified": false},
+    "fstates": {"start": 118257328, "stop": 118257904, "size": 576, "start_vaddr": 118290096, "stop_vaddr": 118290672, "start_vaddr_hex": "00000000070cf6b0", "stop_vaddr_hex": "00000000070cf8f0", "found": true, "unverified": false},
+    "fvers": {"start": 118251816, "stop": 118257304, "size": 5488, "start_vaddr": 118284584, "stop_vaddr": 118290072, "start_vaddr_hex": "00000000070ce128", "stop_vaddr_hex": "00000000070cf698", "found": true, "unverified": false},
+    "dyninit2": {"start": 118264744, "stop": 118264752, "size": 8, "start_vaddr": 118297512, "stop_vaddr": 118297520, "start_vaddr_hex": "00000000070d13a8", "stop_vaddr_hex": "00000000070d13b0", "found": true, "unverified": false},
+    "dyninit3": {"start": 118257904, "stop": 118257936, "size": 32, "start_vaddr": 118290672, "stop_vaddr": 118290704, "start_vaddr_hex": "00000000070cf8f0", "stop_vaddr_hex": "00000000070cf910", "found": true, "unverified": false},
+    "dyninit5": {"start": 118264752, "stop": 118264760, "size": 8, "start_vaddr": 118297520, "stop_vaddr": 118297528, "start_vaddr_hex": "00000000070d13b0", "stop_vaddr_hex": "00000000070d13b8", "found": true, "unverified": false},
+    "dyninit6": {"start": 118264728, "stop": 118264744, "size": 16, "start_vaddr": 118297496, "stop_vaddr": 118297512, "start_vaddr_hex": "00000000070d1398", "stop_vaddr_hex": "00000000070d13a8", "found": true, "unverified": false},
+    "cls_meta": {"start": 118257936, "stop": 118264600, "size": 6664, "start_vaddr": 118290704, "stop_vaddr": 118297368, "start_vaddr_hex": "00000000070cf910", "stop_vaddr_hex": "00000000070d1318", "found": true, "unverified": false},
+    "mem_meta": {"start": 118264600, "stop": 118264728, "size": 128, "start_vaddr": 118297368, "stop_vaddr": 118297496, "start_vaddr_hex": "00000000070d1318", "stop_vaddr_hex": "00000000070d1398", "found": true, "unverified": false},
+    "pb_defaults": {"start": 118257304, "stop": 118257328, "size": 24, "start_vaddr": 118290072, "stop_vaddr": 118290096, "start_vaddr_hex": "00000000070cf698", "stop_vaddr_hex": "00000000070cf6b0", "found": true, "unverified": false}
+  },
+  "signatures": {
+    "luau_load": {"found_at": 35968440, "vaddr": 35968440, "vaddr_hex": "000000000224d5b8", "pattern": "0f b6 45 a0 83 f8 1b 0f 84 ?? ?? ?? ?? 83 f8 03"},
+    "task_scheduler": {"found_at": 34502530, "vaddr": 34502530, "vaddr_hex": "00000000020e7782", "pattern": "55 48 89 e5 53 50 89 fb 8a 05 ?? ?? ?? ?? 84 c0 74 ?? 8a 05 ?? ?? ?? ?? 84 c0 74 ?? 83 fb 03"},
+    "datamodel": {"found_at": 32736844, "vaddr": 32736844, "vaddr_hex": "0000000001f3864c", "pattern": "49 89 c7 bf 28 00 00 00 e8 ?? ?? ?? ?? 48 8d 0d ?? ?? ?? ?? 48 89 08 48 8d 0d ?? ?? ?? ?? 48 89 48 08 31 c9 48 89 48 10 48 8d 15 ?? ?? ?? ?? 48 89 50 18 48 89 48 20 4c 8d 85 ?? ?? ?? ?? 49 89 00 48 89 0c 24 48 8d 3d ?? ?? ?? ?? 48 8d 15 ?? ?? ?? ?? 48 8d 0d ?? ?? ?? ?? 4c 8d 8d ?? ?? ?? ?? 4c 89 fe e8 ?? ?? ?? ?? 48 8b bd 30 fe ff ff 48 c7 85 30 fe ff ff 00 00 00 00 48 85 ff"},
+    "lua_state_marker": null
+  },
+  "unverified": ["lua_state_marker"],
+  "cross_reference": {"status": "ok", "cached": false, "http_code": 200, "detail": "HTTP 200 from rbxoffsets.com", "raw_bytes": 3573, "raw_sha256": "7f498f3eccdbade1d4ed3756aa5064903712ce76d46ccc25d5d44a2968e5b806", "local_version": "2.748.1527", "local_version_published": false, "published_latest": "2.738.1397", "published_versions": ["2.738.1397", "2.736.1408", "2.734.917"], "mention_check": "heuristic", "mentions": ["fflags"]}
+}

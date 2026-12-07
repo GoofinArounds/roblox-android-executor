@@ -1,0 +1,66 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <ima:enforcing>
+  <https://debuginfod.fedoraproject.org/>
+  <ima:ignore>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Catchpoint 1 (load)
+/usr/share/gdb/auto-load/usr/lib64/libstdc++.so.6.0.36-gdb.py:39: DeprecationWarning: os.path.commonprefix() is deprecated. Use os.path.commonpath() for longest path prefix.
+  prefix = os.path.commonprefix ([libdir, pythondir])
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib64/libthread_db.so.1".
+
+Catchpoint 1
+  Inferior loaded recon/tmp/lib/x86_64/libroblox.unpacked.so
+    build/android_stubs/libandroid.so
+    build/android_stubs/liblog.so
+    build/android_stubs/libOpenMAXAL.so
+    build/android_stubs/libmediandk.so
+    build/android_stubs/libGLESv2.so
+    build/android_stubs/libEGL.so
+    build/android_stubs/libOpenSLES.so
+    build/android_stubs/libdl.so
+    build/android_stubs/libm.so
+    build/android_stubs/libc.so
+dl_open_worker_begin (a=0x7fffffffd1f0) at dl-open.c:733
+warning: 733	dl-open.c: No such file or directory
+=== 1_8l2 BASE = 0x7fffeeba8000
+=== 1_8l2 COUNTER-INIT = 0x0
+Breakpoint 2 at 0x7fffeeb6a750
+Breakpoint 3 at 0x7ffff0696354
+=== 1_8l2 HIT#1 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+#0  0x00007fffeeb6a750 in __strlen_chk () from build/android_stubs/libc.so
+#1  0x00007ffff0696354 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#2  0x00007ffff0692d33 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#3  0x00007ffff0692868 in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#4  0x00007ffff0b46b9f in ?? () from recon/tmp/lib/x86_64/libroblox.unpacked.so
+#5  0x00007ffff7fd31ef in call_init (l=<optimized out>, argc=3, argv=0x7fffffffd7c8, env=0x7fffffffd7e8) at dl-init.c:74
+#6  call_init (l=<optimized out>, argc=3, argv=0x7fffffffd7c8, env=0x7fffffffd7e8) at dl-init.c:26
+#7  0x00007ffff7fd32cd in _dl_init (main_map=0x4173c0, argc=3, argv=0x7fffffffd7c8, env=0x7fffffffd7e8) at dl-init.c:121
+#8  0x00007ffff7fcf517 in __GI__dl_catch_exception (exception=exception@entry=0x0, operate=operate@entry=0x7ffff7fda480 <call_dl_init>, args=args@entry=0x7fffffffd1f0) at dl-catch.c:215
+#9  0x00007ffff7fda699 in dl_open_worker (a=a@entry=0x7fffffffd1f0) at dl-open.c:798
+#10 0x00007ffff7fcf469 in __GI__dl_catch_exception (exception=exception@entry=0x7fffffffd240, operate=operate@entry=0x7ffff7fda5c0 <dl_open_worker>, args=args@entry=0x7fffffffd1f0) at dl-catch.c:241
+#11 0x00007ffff7fdab6a in _dl_open (file=0x417040 "recon/tmp/lib/x86_64/libroblox.unpacked.so", mode=<optimized out>, caller_dlopen=0x4023f9 <main+441>, nsid=-2, argc=3, argv=0x7fffffffd7c8, env=0x7fffffffd7e8) at dl-open.c:899
+=== 1_8l2 HIT#2 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#3 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#4 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#5 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#6 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#7 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#8 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#9 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#10 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#11 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#12 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#13 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#14 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#15 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#16 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#17 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#18 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#19 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 HIT#20 rdi=0x7fffffffccf0 rsi=0x40 r12=0x0 r14=0x7fffffffccf0 counter=0x0
+=== 1_8l2 CAP-20
+[Inferior 1 (process 42733) killed]
