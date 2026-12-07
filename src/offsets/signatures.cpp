@@ -15,7 +15,7 @@ std::vector<SignatureDef> known_signatures() {
 
     v.push_back({
         "luau_load",
-        "0f b6 45 a0 83 f8 1b 0f 84 ?? ?? ?? 00 83 f8 03",
+        "0f b6 45 a0 83 f8 1b 0f 84 ?? ?? ?? ?? 83 f8 03",
         "Phase 2b: Luau bytecode-magic dispatcher found via manual objdump. "
         "Checks input first byte against 0x1b (Luau bytecode ESC marker), "
         "branches to bytecode handler on match, else checks source marker 0x03. "

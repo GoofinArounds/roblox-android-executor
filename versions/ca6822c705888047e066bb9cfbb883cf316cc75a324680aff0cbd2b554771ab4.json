@@ -117,7 +117,7 @@
   },
   "signatures": {
     "luau_load": {
-      "pattern": "0f b6 45 a0 83 f8 1b 0f 84 ?? ?? ?? 00 83 f8 03",
+      "pattern": "0f b6 45 a0 83 f8 1b 0f 84 ?? ?? ?? ?? 83 f8 03",
       "offset": 0,
       "match_count": 2,
       "confidence": "medium",
