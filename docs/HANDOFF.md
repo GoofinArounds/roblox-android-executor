@@ -43,7 +43,7 @@ Statuses: `PASS`, `FAIL`, `BLOCKED`, `PROVISIONAL`, `UNKNOWN`, `NOT STARTED`.
 | 1.9–1.32 | Native lifecycle, real EGL, Wayland window, `eglSwapBuffers` hook; scene render unreachable via native entry | **PASS** | `docs/PHASE_1X_COMPLETE_GATE.md`; `GATE-UNREACHABLE` at 1.32 (commit `d3491f9`); scene render requires Java runtime, out of scope |
 | 2a | Static offset dumper (file-only, no runtime) | **PASS** | `docs/PHASE_2A_GATE.md`; 10/10 marker pairs; 0 signatures matched (all `null` with notes) |
 | 2b | Luau VM signatures (`luau_load`, `task_scheduler`, `datamodel` provisional, `lua_state_marker` deferred) | **PASS** (3 committed, 1 deferred) | `docs/PHASE_2B_GATE.md`; `luau_load` at 0x224d5b8/0x224d7f6, `task_scheduler` at 0x20e7782, `datamodel` at 0x1f3864c (provisional), `lua_state_marker` deferred |
-| 3 | Luau Runtime Research and Independent Lifecycle Validation | **BLOCKED** | `docs/PHASE_3_INVESTIGATION.md`; `lua_state_marker` requires live `lua_State*` from a firing Luau call; no Lua VM lifecycle strings in binary; no Luau call in drive-app path |
+| 3 | Luau Runtime Research and Independent Lifecycle Validation | **PASS** | `docs/PHASE_3_GATE.md`; independent Luau runtime with VM lifecycle, compilation/execution, JNI interop tests; all 3 Phase 3 ctest tests pass |
 | 4 | Overlay UI | **NOT STARTED** | No source, no tests, no gate document |
 
 ### Contradiction resolved (README vs HANDOFF.md)
@@ -241,10 +241,7 @@ _Phase 1.5, Phase 1.6, Phase 1.7, Phase 1.8 and Phase 2a are closed 2026-12-01._
     — captures the next boundary. ✅ (now `exit=134`, `abort` in library allocator init)
 11. `bash tests/jni_shim_test.sh` — standalone JNI shim unit test (no libroblox). ✅
 
-**Next gate:** Phase 3 is BLOCKED on `lua_state_marker`. The next independently
-testable engineering milestone is an independently controlled JNI application and
-synthetic native library with reproducible tests of JNI lifecycle and thread
-behavior (see `docs/ROADMAP.md` and `docs/PHASE_3_INVESTIGATION.md` §7).
+**Next gate:** Phase 1.8k (`sysconf` constant-translation fix) is NOT STARTED. Phase 3 is PASSED. Phase 4 (Overlay UI) is NOT STARTED — documentation prepared only.
 
 ---
 

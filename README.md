@@ -34,10 +34,10 @@ Every `PASS` is backed by a gate document, test output, and Git commit listed be
 | Phase 1.9–1.32 | Native lifecycle, real EGL, Wayland window, `eglSwapBuffers` hook; scene render unreachable via native entry | **PASS** | `docs/PHASE_1X_COMPLETE_GATE.md` (documentation/handoff, no source changes). `GATE-UNREACHABLE` at 1.32 (commit `d3491f9`). Scene render requires Java runtime; out of scope. |
 | Phase 2a | Static Offset Dumper | **PASS** | `docs/PHASE_2A_GATE.md`. 10/10 marker pairs as file offsets; 0 signatures matched (all `null` with notes — sanctioned outcome). |
 | Phase 2b | Luau VM signatures (`luau_load`, `task_scheduler`, `datamodel` provisional, `lua_state_marker` deferred) | **PASS** (3 committed, 1 deferred) | `docs/PHASE_2B_GATE.md`. `luau_load` at 0x224d5b8/0x224d7f6 (2 matches), `task_scheduler` at 0x20e7782 (1 match), `datamodel` at 0x1f3864c (1 match, provisional identity), `lua_state_marker` deferred (structural blocker). |
-| **Phase 3** | **Luau Runtime Research and Independent Lifecycle Validation** | **BLOCKED** | **`docs/PHASE_3_INVESTIGATION.md`**. Blocked: `lua_state_marker` requires a live `lua_State*` from a firing Luau call; no Lua VM lifecycle function exists in the drive-app path; no Lua VM lifecycle strings in the binary. Independent Luau C API (https://luau.org/api/) research is the objective; no script injection or protected-state extraction. |
-| Phase 4 | Overlay UI | **NOT STARTED** | No source, no tests, no gate document. |
+| **Phase 3** | **Luau Runtime Research and Independent Lifecycle Validation** | **PASS** | `docs/PHASE_3_GATE.md`. Independent Luau C API (https://luau.org/api/) runtime: VM lifecycle, compilation/execution, JNI interoperability. 3 test executables, all passing. No script injection or protected-state extraction. |
+| Phase 4 | Overlay UI | **NOT STARTED** | No source, no tests, no gate document. Documentation prepared. |
 
-**Where it stops right now:** Phase 1.8j is closed. All strong undefined symbols are resolvable. The derived `libroblox.unpacked.so` loads and runs constructors but aborts (exit 134) in the library's allocator init because a global alignment value (`0x70b0980`, sourced from bionic `_SC_PAGESIZE`) resolves to 1000 under glibc instead of 4096. Phase 1.8k (fixing the `sysconf` translation) is not started. Phase 2b signatures are committed; Phase 3 is blocked on `lua_state_marker`.
+**Where it stops right now:** Phase 1.8j is closed. All strong undefined symbols are resolvable. The derived `libroblox.unpacked.so` loads and runs constructors but aborts (exit 134) in the library's allocator init because a global alignment value (`0x70b0980`, sourced from bionic `_SC_PAGESIZE`) resolves to 1000 under glibc instead of 4096. Phase 1.8k (fixing the `sysconf` translation) is not started. Phase 2b signatures are committed; Phase 3 (independent Luau runtime) is PASSED.
 
 ## Hard Constraints
 
@@ -136,6 +136,15 @@ bash tests/flags_check.sh
 
 # Phase 1.9: JNI shim unit test (standalone, no libroblox dependency)
 bash tests/jni_shim_test.sh
+
+# Phase 3B: Luau VM lifecycle test
+bash tests/test_luau_vm_lifecycle.sh
+
+# Phase 3C: Luau compilation and execution test
+bash tests/test_luau_compile_exec.sh
+
+# Phase 3D: JNI interoperability test
+bash tests/test_jni_interop.sh
 
 # Phase 1.7: build the derived (unpacked) library and assert its tables
 bash scripts/prepare_lib.sh x86_64
