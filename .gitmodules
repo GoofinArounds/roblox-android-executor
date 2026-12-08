@@ -1,0 +1,3 @@
+[submodule "external/mocktail"]
+	path = external/mocktail
+	url = https://github.com/komaruworld/mocktail.git
