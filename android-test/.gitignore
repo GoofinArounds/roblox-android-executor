@@ -1,0 +1,4 @@
+# Android build artifacts
+.gradle/
+app/.cxx/
+app/build/

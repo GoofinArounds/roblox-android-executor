@@ -10,6 +10,10 @@
 #include <cstdlib>
 #include <pthread.h>
 #include <atomic>
+#include <android/log.h>
+
+#define LOGI(...) __android_log_print(ANDROID_LOG_INFO, "RubxTest", __VA_ARGS__)
+#define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, "RubxTest", __VA_ARGS__)
 
 // ---------------------------------------------------------------------------
 // Test result tracking
@@ -31,9 +35,11 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* reserved) {
     JNIEnv* env = nullptr;
     jint rc = vm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6);
     if (rc != JNI_OK || env == nullptr) {
+        LOGE("JNI_OnLoad: GetEnv failed");
         return JNI_ERR;
     }
     g_jni_on_load_version = JNI_VERSION_1_6;
+    LOGI("JNI_OnLoad called successfully, version=0x%x", g_jni_on_load_version);
     return JNI_VERSION_1_6;
 }
 
@@ -46,14 +52,10 @@ extern "C" JNIEXPORT void JNICALL JNI_OnUnload(JavaVM* vm, void* reserved) {
 // Helper: create a result string
 // ---------------------------------------------------------------------------
 
-static jstring make_result(JNIEnv* env, const char* status, const char* message) {
+static jstring make_result(JNIEnv* env, const char* status, const std::string& message) {
     std::string full = std::string(status) + ": " + message;
     return env->NewStringUTF(full.c_str());
 }
-
-#define RESULT_PASS(msg) make_result(env, "PASS", msg)
-#define RESULT_FAIL(msg) make_result(env, "FAIL", msg)
-#define RESULT_BLOCKED(msg) make_result(env, "BLOCKED", msg)
 
 // ---------------------------------------------------------------------------
 // Test 1: JNI_OnLoad invocation
@@ -63,9 +65,11 @@ extern "C" JNIEXPORT jstring JNICALL
 Java_com_example_rubxtest_MainActivity_testJniOnLoad(JNIEnv* env, jclass clazz) {
     (void)clazz;
     if (g_jni_on_load_called.load()) {
-        return RESULT_PASS("JNI_OnLoad was called by ART during System.loadLibrary");
+        LOGI("TEST PASS: JNI_OnLoad was called by ART during System.loadLibrary");
+        return make_result(env, "PASS", "JNI_OnLoad was called by ART during System.loadLibrary");
     }
-    return RESULT_FAIL("JNI_OnLoad was NOT called");
+    LOGE("TEST FAIL: JNI_OnLoad was NOT called");
+    return make_result(env, "FAIL", "JNI_OnLoad was NOT called");
 }
 
 // ---------------------------------------------------------------------------
@@ -76,9 +80,11 @@ extern "C" JNIEXPORT jstring JNICALL
 Java_com_example_rubxtest_MainActivity_testJniVersion(JNIEnv* env, jclass clazz) {
     (void)clazz;
     if (g_jni_on_load_version == JNI_VERSION_1_6) {
-        return RESULT_PASS("JNI_VERSION_1_6 negotiated successfully");
+        LOGI("TEST PASS: JNI_VERSION_1_6 negotiated successfully");
+        return make_result(env, "PASS", "JNI_VERSION_1_6 negotiated successfully");
     }
-    return RESULT_FAIL("Unexpected JNI version");
+    LOGE("TEST FAIL: Unexpected JNI version");
+    return make_result(env, "FAIL", "Unexpected JNI version");
 }
 
 // ---------------------------------------------------------------------------
@@ -91,7 +97,6 @@ static void* thread_attach_test(void* arg) {
     JNIEnv* env = nullptr;
     jint rc = vm->AttachCurrentThread(&env, nullptr);
     if (rc == JNI_OK && env != nullptr) {
-        // Verify we can call JNI functions
         jclass cls = env->FindClass("java/lang/Object");
         if (cls != nullptr) {
             env->DeleteLocalRef(cls);
@@ -105,44 +110,47 @@ extern "C" JNIEXPORT jstring JNICALL
 Java_com_example_rubxtest_MainActivity_testJvmThread(JNIEnv* env, jclass clazz) {
     (void)clazz;
     if (g_saved_vm == nullptr) {
-        return RESULT_FAIL("No saved JavaVM from JNI_OnLoad");
+        LOGE("TEST FAIL: No saved JavaVM from JNI_OnLoad");
+        return make_result(env, "FAIL", "No saved JavaVM from JNI_OnLoad");
     }
 
     // Test attach/detach on current thread (already attached)
     jclass cls = env->FindClass("java/lang/Object");
     if (cls == nullptr) {
-        return RESULT_FAIL("FindClass failed on main thread");
+        LOGE("TEST FAIL: FindClass failed on main thread");
+        return make_result(env, "FAIL", "FindClass failed on main thread");
     }
     env->DeleteLocalRef(cls);
 
     // Test attach/detach on a new native thread
     pthread_t thread;
     if (pthread_create(&thread, nullptr, thread_attach_test, g_saved_vm) != 0) {
-        return RESULT_FAIL("pthread_create failed");
+        LOGE("TEST FAIL: pthread_create failed");
+        return make_result(env, "FAIL", "pthread_create failed");
     }
     pthread_join(thread, nullptr);
 
-    return RESULT_PASS("JavaVM attach/detach works on main and native threads");
+    LOGI("TEST PASS: JavaVM attach/detach works on main and native threads");
+    return make_result(env, "PASS", "JavaVM attach/detach works on main and native threads");
 }
 
 // ---------------------------------------------------------------------------
 // Test 4: Native-to-Java method call
 // ---------------------------------------------------------------------------
 
-// A simple Java method we can call from native
-// public static String javaEcho(String input) { return "echo: " + input; }
-
 extern "C" JNIEXPORT jstring JNICALL
 Java_com_example_rubxtest_MainActivity_testNativeToJava(JNIEnv* env, jclass clazz) {
     (void)clazz;
     jclass main_cls = env->FindClass("com/example/rubxtest/MainActivity");
     if (main_cls == nullptr) {
-        return RESULT_FAIL("FindClass MainActivity failed");
+        LOGE("TEST FAIL: FindClass MainActivity failed");
+        return make_result(env, "FAIL", "FindClass MainActivity failed");
     }
 
     jmethodID echo_mid = env->GetStaticMethodID(main_cls, "javaEcho", "(Ljava/lang/String;)Ljava/lang/String;");
     if (echo_mid == nullptr) {
-        return RESULT_FAIL("GetStaticMethodID javaEcho failed");
+        LOGE("TEST FAIL: GetStaticMethodID javaEcho failed");
+        return make_result(env, "FAIL", "GetStaticMethodID javaEcho failed");
     }
 
     jstring input = env->NewStringUTF("hello from native");
@@ -150,7 +158,8 @@ Java_com_example_rubxtest_MainActivity_testNativeToJava(JNIEnv* env, jclass claz
     env->DeleteLocalRef(input);
 
     if (result == nullptr) {
-        return RESULT_FAIL("CallStaticObjectMethod returned null");
+        LOGE("TEST FAIL: CallStaticObjectMethod returned null");
+        return make_result(env, "FAIL", "CallStaticObjectMethod returned null");
     }
 
     const char* chars = env->GetStringUTFChars(result, nullptr);
@@ -159,9 +168,12 @@ Java_com_example_rubxtest_MainActivity_testNativeToJava(JNIEnv* env, jclass claz
     env->DeleteLocalRef(result);
 
     if (result_str == "echo: hello from native") {
-        return RESULT_PASS("Native-to-Java static method call works");
+        LOGI("TEST PASS: Native-to-Java static method call works");
+        return make_result(env, "PASS", "Native-to-Java static method call works");
     }
-    return RESULT_FAIL("Unexpected result: " + result_str);
+    std::string fail_msg = "Unexpected result: " + result_str;
+    LOGE("TEST FAIL: %s", fail_msg.c_str());
+    return make_result(env, "FAIL", fail_msg);
 }
 
 // ---------------------------------------------------------------------------
@@ -173,24 +185,24 @@ Java_com_example_rubxtest_MainActivity_testExceptionHandling(JNIEnv* env, jclass
     (void)clazz;
     jclass main_cls = env->FindClass("com/example/rubxtest/MainActivity");
     if (main_cls == nullptr) {
-        return RESULT_FAIL("FindClass MainActivity failed");
+        LOGE("TEST FAIL: FindClass MainActivity failed");
+        return make_result(env, "FAIL", "FindClass MainActivity failed");
     }
 
-    // Call a Java method that throws an exception
     jmethodID throw_mid = env->GetStaticMethodID(main_cls, "javaThrowException", "()V");
     if (throw_mid == nullptr) {
-        return RESULT_FAIL("GetStaticMethodID javaThrowException failed");
+        LOGE("TEST FAIL: GetStaticMethodID javaThrowException failed");
+        return make_result(env, "FAIL", "GetStaticMethodID javaThrowException failed");
     }
 
     env->CallStaticVoidMethod(main_cls, throw_mid);
 
-    // Check if exception was thrown
     jthrowable exc = env->ExceptionOccurred();
     if (exc == nullptr) {
-        return RESULT_FAIL("No exception was thrown by Java method");
+        LOGE("TEST FAIL: No exception was thrown by Java method");
+        return make_result(env, "FAIL", "No exception was thrown by Java method");
     }
 
-    // Get exception message
     jclass exc_cls = env->GetObjectClass(exc);
     jmethodID get_msg_mid = env->GetMethodID(exc_cls, "getMessage", "()Ljava/lang/String;");
     jstring msg_jstr = static_cast<jstring>(env->CallObjectMethod(exc, get_msg_mid));
@@ -200,16 +212,17 @@ Java_com_example_rubxtest_MainActivity_testExceptionHandling(JNIEnv* env, jclass
     env->DeleteLocalRef(msg_jstr);
     env->DeleteLocalRef(exc_cls);
 
-    // Clear the exception
     env->ExceptionClear();
 
-    // Verify we can continue after clearing
     jclass test_cls = env->FindClass("java/lang/String");
     if (test_cls == nullptr) {
-        return RESULT_FAIL("FindClass failed after exception clear");
+        LOGE("TEST FAIL: FindClass failed after exception clear");
+        return make_result(env, "FAIL", "FindClass failed after exception clear");
     }
 
-    return RESULT_PASS("Exception handling works: caught '" + msg + "'");
+    std::string pass_msg = "Exception handling works: caught '" + msg + "'";
+    LOGI("TEST PASS: %s", pass_msg.c_str());
+    return make_result(env, "PASS", pass_msg);
 }
 
 // ---------------------------------------------------------------------------
@@ -221,20 +234,23 @@ Java_com_example_rubxtest_MainActivity_testRegisterNatives(JNIEnv* env, jclass c
     (void)clazz;
     jclass main_cls = env->FindClass("com/example/rubxtest/MainActivity");
     if (main_cls == nullptr) {
-        return RESULT_FAIL("FindClass MainActivity failed");
+        LOGE("TEST FAIL: FindClass MainActivity failed");
+        return make_result(env, "FAIL", "FindClass MainActivity failed");
     }
 
-    // Register a native method dynamically
     JNINativeMethod methods[] = {
-        {"nativeDynamicTest", "()Ljava/lang/String;", reinterpret_cast<void*>(nullptr)},
+        {"nativeDynamicTest", "()Ljava/lang/String;", nullptr},
     };
 
     jint rc = env->RegisterNatives(main_cls, methods, 1);
     if (rc != JNI_OK) {
-        return RESULT_FAIL("RegisterNatives returned " + std::to_string(rc));
+        std::string fail_msg = "RegisterNatives returned " + std::to_string(rc);
+        LOGE("TEST FAIL: %s", fail_msg.c_str());
+        return make_result(env, "FAIL", fail_msg);
     }
 
-    return RESULT_PASS("RegisterNatives succeeded");
+    LOGI("TEST PASS: RegisterNatives succeeded");
+    return make_result(env, "PASS", "RegisterNatives succeeded");
 }
 
 // ---------------------------------------------------------------------------
@@ -246,20 +262,14 @@ Java_com_example_rubxtest_MainActivity_testLuauVM(JNIEnv* env, jclass clazz) {
     (void)clazz;
     (void)env;
 
-    // Luau is not yet built for Android in this test
-    // Mark as BLOCKED until Luau Android build is integrated
-    return RESULT_BLOCKED("Luau Android build not yet integrated");
+    LOGI("TEST BLOCKED: Luau Android build not yet integrated");
+    return make_result(env, "BLOCKED", "Luau Android build not yet integrated");
 }
 
 // ---------------------------------------------------------------------------
-// Java callback methods (called from native)
+// Test summary
 // ---------------------------------------------------------------------------
 
-// These are declared as native but implemented in Java:
-// - javaEcho(String) -> String
-// - javaThrowException() -> void
-
-// Get summary string
 extern "C" JNIEXPORT jstring JNICALL
 Java_com_example_rubxtest_MainActivity_getTestSummary(JNIEnv* env, jclass clazz) {
     (void)clazz;
