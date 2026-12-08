@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rubx Android Test</string>
+    <string name="test_running">Running tests...</string>
+    <string name="test_passed">PASSED</string>
+    <string name="test_failed">FAILED</string>
+    <string name="test_blocked">BLOCKED</string>
+    <string name="test_unknown">UNKNOWN</string>
+    <string name="results_title">Test Results</string>
+    <string name="jnionload_test">JNI_OnLoad Invocation</string>
+    <string name="jniversion_test">JNI Version Negotiation</string>
+    <string name="jvm_thread_test">JavaVM Thread Attach/Detach</string>
+    <string name="native_to_java_test">Native-to-Java Method Call</string>
+    <string name="java_to_native_test">Java-to-Native Method Call</string>
+    <string name="exception_test">Exception Handling</string>
+    <string name="register_natives_test">RegisterNatives</string>
+    <string name="luau_vm_test">Luau VM Creation/Execution</string>
+    <string name="summary_passed">Passed: %d</string>
+    <string name="summary_failed">Failed: %d</string>
+    <string name="summary_blocked">Blocked: %d</string>
+</resources>
