@@ -15,7 +15,7 @@
 #   - Luau + JNI coexistence
 #
 # No libroblox.so dependency — runs entirely against the JNI shim and Luau
-static libraries.
+# static libraries.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
