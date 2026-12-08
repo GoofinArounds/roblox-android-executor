@@ -584,7 +584,8 @@ long sysconf(int n) {
     switch (n) {
         case 0:  gname = 0;  break;  // _SC_ARG_MAX
         case 4:  gname = 4;  break;  // _SC_OPEN_MAX
-        case 39: gname = 30; break;  // _SC_PAGESIZE / _SC_PAGE_SIZE
+        case 39: gname = 30; break;  // _SC_PAGESIZE (bionic 0x27)
+        case 40: gname = 30; break;  // _SC_PAGE_SIZE (bionic 0x28)
         case 96: gname = 83; break;  // _SC_NPROCESSORS_CONF
         case 97: gname = 84; break;  // _SC_NPROCESSORS_ONLN
         case 98: gname = 85; break;  // _SC_PHYS_PAGES
