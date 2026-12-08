@@ -39,7 +39,7 @@ Statuses: `PASS`, `FAIL`, `BLOCKED`, `PROVISIONAL`, `UNKNOWN`, `NOT STARTED`.
 | 1.7 | Unpack APS2 packed relocations into standard `DT_RELA` | **PASS** | 2026-12-01; 584,638 relocations decoded, repack byte-identical to lld |
 | 1.8 | Enumerate + stub all framework data symbols | **PASS** | 2026-12-01; 23 OBJECT imports resolved; new boundary: allocator abort (exit 134) |
 | 1.8b–1.8j | Allocator abort diagnosis chain | **PASS** | Gates `PHASE_1_8B` … `PHASE_1_8J`; root cause: bionic `_SC_PAGESIZE`→glibc `_SC_BC_STRING_MAX` mismatch |
-| 1.8k | `sysconf` constant-translation fix | **NOT STARTED** | Diagnostic-only in 1.8j; fix intentionally deferred |
+| 1.8k | `sysconf` constant-translation fix | **PASS** | Fixed at `src/android_stubs/libc_provider.cpp:575-595`; bionic `_SC_PAGESIZE` (39)→glibc `_SC_PAGESIZE` (30), `_SC_PAGE_SIZE` (40)→30, `_SC_NPROCESSORS_CONF` (96)→83, `_SC_NPROCESSORS_ONLN` (97)→84, `_SC_PHYS_PAGES` (98)→85, `_SC_AVPHYS_PAGES` (99)→86. Regression test: `tests/test_sysconf_translation.sh` |
 | 1.9–1.32 | Native lifecycle, real EGL, Wayland window, `eglSwapBuffers` hook; scene render unreachable via native entry | **PASS** | `docs/PHASE_1X_COMPLETE_GATE.md`; `GATE-UNREACHABLE` at 1.32 (commit `d3491f9`); scene render requires Java runtime, out of scope |
 | 2a | Static offset dumper (file-only, no runtime) | **PASS** | `docs/PHASE_2A_GATE.md`; 10/10 marker pairs; 0 signatures matched (all `null` with notes) |
 | 2b | Luau VM signatures (`luau_load`, `task_scheduler`, `datamodel` provisional, `lua_state_marker` deferred) | **PASS** (3 committed, 1 deferred) | `docs/PHASE_2B_GATE.md`; `luau_load` at 0x224d5b8/0x224d7f6, `task_scheduler` at 0x20e7782, `datamodel` at 0x1f3864c (provisional), `lua_state_marker` deferred |
@@ -240,13 +240,15 @@ _Phase 1.5, Phase 1.6, Phase 1.7, Phase 1.8 and Phase 2a are closed 2026-12-01._
 8. `bash scripts/prepare_lib.sh x86_64` — must print `PHASE 1.7 PREPARE: PASS`. ✅
 9. `python3 recon/enumerate_und.py` — must produce 4 files with zero strong unresolved. ✅
 10. `bash scripts/try_real.sh x86_64 --lib recon/tmp/lib/x86_64/libroblox.unpacked.so`
-    — captures the next boundary. ✅ (now `exit=134`, `abort` in library allocator init)
+    — captures the next boundary. ✅ (exit=0; JNI_OnLoad returns `JNI_VERSION_1_6`)
 11. `bash tests/jni_shim_test.sh` — standalone JNI shim unit test (no libroblox). ✅
 12. `bash tests/test_synthetic_lib_jni.sh` — Phase 3.5 synthetic native library JNI_OnLoad through shim. ✅
-13. `bash scripts/try_real.sh x86_64 --lib recon/tmp/lib/x86_64/libroblox.unpacked.so` — Phase 3.7: unpacked libroblox.so loads (exit=0). ✅
-14. `LD_LIBRARY_PATH=build/android_stubs build/src/rbx_launcher --lib recon/tmp/lib/x86_64/libroblox.unpacked.so --drive-app` — Phase 3.7: drive-app crashes SIGSEGV (exit=139). ✅ (documented as expected failure)
+13. `bash tests/test_sysconf_translation.sh` — Phase 3.8 sysconf bionic→glibc constant translation regression test. ✅
+14. `bash tests/test_apx_malformed.sh` — Phase 3.8 APS2 packed-relocation malformed-input test. ✅
+15. `bash scripts/try_real.sh x86_64 --lib recon/tmp/lib/x86_64/libroblox.unpacked.so` — Phase 3.7: unpacked libroblox.so loads (exit=0). ✅
+16. `LD_LIBRARY_PATH=build/android_stubs build/src/rbx_launcher --lib recon/tmp/lib/x86_64/libroblox.unpacked.so --drive-app` — Phase 3.7: drive-app crashes SIGSEGV (exit=139). ✅ (documented as expected failure)
 
-**Next gate:** Phase 1.8k (`sysconf` constant-translation fix) is NOT STARTED. Phase 3 is PASSED. Phase 3.5 is PASSED. Phase 3.7 is PARTIAL (libroblox.so loads but drive-app crashes). Phase 4 (Overlay UI) is NOT STARTED — documentation prepared only.
+**Next gate:** Phase 1.8k (`sysconf` constant-translation fix) is PASSED. Phase 3 is PASSED. Phase 3.5 is PASSED. Phase 3.7 is PARTIAL (libroblox.so loads but drive-app crashes). Phase 4 (Overlay UI) is NOT STARTED — documentation prepared only.
 
 **Phase 3.7 key findings:**
 - `libroblox.so` (unpacked, sha256 `8711043e…`) loads via dlopen on Linux x86-64; JNI_OnLoad returns `JNI_VERSION_1_6` (exit=0)
@@ -256,11 +258,16 @@ _Phase 1.5, Phase 1.6, Phase 1.7, Phase 1.8 and Phase 2a are closed 2026-12-01._
 - No real ART runtime on Linux; no Android graphics stack
 - Luau VM not exported from libroblox.so (internal/stripped)
 
+**Phase 3.8 fixes applied:**
+- `sysconf` constant translation: added missing bionic `_SC_PAGE_SIZE` (40) → glibc `_SC_PAGESIZE` (30) mapping in `src/android_stubs/libc_provider.cpp:575-595`
+- Added regression test `tests/test_sysconf_translation.sh` verifying all 8 bionic→glibc constant mappings
+- Added regression test `tests/test_apx_malformed.sh` verifying APS2 decoder rejects 6 malformed input cases
+
 **Immediate next tasks:**
-1. Fix Phase 1.8k `sysconf` translation (`src/android_stubs/libc_provider.cpp:499`)
-2. Obtain Roblox APK for build 2.748.1527/22294
-3. Implement real JNI object semantics in the shim
-4. Implement Android graphics stack (EGL/GLES with real Surface)
+1. Obtain Roblox APK for build 2.748.1527/22294 (external; requires Roblox account)
+2. Implement real JNI object semantics in the shim (very large; requires ART or complete JNI object model)
+3. Implement Android graphics stack (EGL/GLES with real Surface) (large)
+4. Implement Bionic libc on Linux (very large; replace glibc forwarders)
 
 
 ---

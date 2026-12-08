@@ -304,6 +304,48 @@ graphics stack, and Luau being internal/stripped.
 3. Implement real JNI object semantics in the shim
 4. Implement Android graphics stack (EGL/GLES with real Surface)
 
+---
+
+## 17. Phase 3.8 — Runtime Repair: Android Roblox on Linux x86-64 (PARTIAL)
+
+**Objective:** Fix runtime issues preventing Android Roblox client launch on Linux.
+
+**Status:** PARTIAL. Gate document: `docs/PHASE_3_8_RUNTIME_REPAIR.md`.
+
+### Fixes Applied
+
+| Fix | Status | Evidence |
+|-----|--------|----------|
+| `sysconf` constant translation | PASS | `src/android_stubs/libc_provider.cpp:575-595`; bionic `_SC_PAGESIZE` (39)→glibc `_SC_PAGESIZE` (30), `_SC_PAGE_SIZE` (40)→30, `_SC_NPROCESSORS_CONF` (96)→83, `_SC_NPROCESSORS_ONLN` (97)→84, `_SC_PHYS_PAGES` (98)→85, `_SC_AVPHYS_PAGES` (99)→86. Regression test: `tests/test_sysconf_translation.sh` |
+| APS2 malformed-input handling | PASS | `tests/test_apx_malformed.sh`; 6 cases (bad magic, truncated SLEB128, negative group size, group size larger than stream, empty stream, valid stream) |
+
+### What Works with Real libroblox.so
+
+- Loader dlopens unpacked `libroblox.so` (exit=0)
+- `JNI_OnLoad` is called and returns `JNI_VERSION_1_6`
+- `nativeAppBridgeSetInitParams`, `nativeAppBridgeV2InitWithParams`, `nativeAppBridgeAppStart` all return successfully
+- `sysconf` translation correctly maps bionic constants to glibc equivalents
+
+### What Does NOT Work with Real libroblox.so
+
+- `nativeAppBridgeV2StartAppWithParams` — crashes with SIGSEGV at 0x140
+- Packed libroblox.so — crashes at entry (exit 139) due to DT_ANDROID_RELA
+- Full client launch — never reached; drive-app path crashes first
+
+### Verdict
+
+**The project is NOT close to launching Android Roblox on Linux.** The loader
+infrastructure can load libroblox.so's initialization code, but cannot run the
+client application due to JNI shim incompatibility, no APK, no ART, no Android
+graphics stack, and Luau being internal/stripped.
+
+### Next Concrete Tasks
+
+1. Obtain Roblox APK for build 2.748.1527/22294 (external; requires Roblox account)
+2. Implement real JNI object semantics in the shim (very large; requires ART)
+3. Implement Android graphics stack (EGL/GLES with real Surface) (large)
+4. Implement Bionic libc on Linux (very large; replace glibc forwarders)
+
 ## 17. Phase plan
 
 See the phase list in `README.md` and `docs/ROADMAP.md`. Each phase ends with
