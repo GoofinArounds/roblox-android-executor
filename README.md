@@ -35,9 +35,10 @@ Every `PASS` is backed by a gate document, test output, and Git commit listed be
 | Phase 2a | Static Offset Dumper | **PASS** | `docs/PHASE_2A_GATE.md`. 10/10 marker pairs as file offsets; 0 signatures matched (all `null` with notes — sanctioned outcome). |
 | Phase 2b | Luau VM signatures (`luau_load`, `task_scheduler`, `datamodel` provisional, `lua_state_marker` deferred) | **PASS** (3 committed, 1 deferred) | `docs/PHASE_2B_GATE.md`. `luau_load` at 0x224d5b8/0x224d7f6 (2 matches), `task_scheduler` at 0x20e7782 (1 match), `datamodel` at 0x1f3864c (1 match, provisional identity), `lua_state_marker` deferred (structural blocker). |
 | **Phase 3** | **Luau Runtime Research and Independent Lifecycle Validation** | **PASS** | `docs/PHASE_3_GATE.md`. Independent Luau C API (https://luau.org/api/) runtime: VM lifecycle, compilation/execution, JNI interoperability. 3 test executables, all passing. No script injection or protected-state extraction. |
+| **Phase 3.5** | **Real-Environment Compatibility Verification** | **PASS** | `docs/PHASE_3_5_GATE.md`. Synthetic native library JNI_OnLoad through shim; demonstrates what works independently vs. what remains unverified for real Roblox compatibility. |
 | Phase 4 | Overlay UI | **NOT STARTED** | No source, no tests, no gate document. Documentation prepared. |
 
-**Where it stops right now:** Phase 1.8j is closed. All strong undefined symbols are resolvable. The derived `libroblox.unpacked.so` loads and runs constructors but aborts (exit 134) in the library's allocator init because a global alignment value (`0x70b0980`, sourced from bionic `_SC_PAGESIZE`) resolves to 1000 under glibc instead of 4096. Phase 1.8k (fixing the `sysconf` translation) is not started. Phase 2b signatures are committed; Phase 3 (independent Luau runtime) is PASSED.
+**Where it stops right now:** Phase 1.8j is closed. All strong undefined symbols are resolvable. The derived `libroblox.unpacked.so` loads and runs constructors but aborts (exit 134) in the library's allocator init because a global alignment value (`0x70b0980`, sourced from bionic `_SC_PAGESIZE`) resolves to 1000 under glibc instead of 4096. Phase 1.8k (fixing the `sysconf` translation) is not started. Phase 2b signatures are committed; Phase 3 (independent Luau runtime) is PASSED; Phase 3.5 (real-environment compatibility verification) is PASSED — confirms independent testing only, no real Roblox integration demonstrated.
 
 ## Hard Constraints
 
@@ -145,6 +146,9 @@ bash tests/test_luau_compile_exec.sh
 
 # Phase 3D: JNI interoperability test
 bash tests/test_jni_interop.sh
+
+# Phase 3.5: Synthetic native library JNI_OnLoad test
+bash tests/test_synthetic_lib_jni.sh
 
 # Phase 1.7: build the derived (unpacked) library and assert its tables
 bash scripts/prepare_lib.sh x86_64

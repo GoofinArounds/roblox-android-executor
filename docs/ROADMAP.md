@@ -25,6 +25,7 @@
 | Phase 2a | Static Offset Dumper | **PASS** | `docs/PHASE_2A_GATE.md`; 10/10 marker pairs, 0 signatures matched |
 | Phase 2b | Luau VM signatures | **PASS** (3 committed, 1 deferred) | `docs/PHASE_2B_GATE.md`; `luau_load`, `task_scheduler`, `datamodel` (provisional), `lua_state_marker` deferred |
 | **Phase 3** | **Luau Runtime Research and Independent Lifecycle Validation** | **PASS** | `docs/PHASE_3_GATE.md`; independent Luau C API runtime, VM lifecycle, compilation/execution, JNI interop; all 3 Phase 3 ctest tests pass |
+| **Phase 3.5** | **Real-Environment Compatibility Verification** | **PASS** | `docs/PHASE_3_5_GATE.md`; synthetic native library JNI_OnLoad through shim; all Phase 3.5 ctest tests pass |
 | Phase 4 | Overlay UI | **NOT STARTED — DOCUMENTATION PREPARED** | No implementation. Requirements and acceptance criteria documented below. |
 
 ---
@@ -65,13 +66,113 @@ tests pass.
 
 ---
 
-## Phase 4 — Overlay UI (NOT STARTED)
+## Phase 3.5 — Real-Environment Compatibility Verification (PASSED)
 
-- EGL `eglSwapBuffers` hook.
-- Dear ImGui backend.
-- Input handling.
+**Objective:** Determine what parts of this project have been demonstrated to
+work in a real Roblox environment, and what parts remain unverified.
 
-No source, no tests, no gate document. Depends on Phase 3 being unblocked.
+**Status:** PASSED. Gate document: `docs/PHASE_3_5_GATE.md`. All Phase 3.5
+ctest tests pass.
+
+### What works independently
+
+| Capability | Test |
+|------------|------|
+| Luau VM lifecycle (create, destroy, memory, errors, threads) | `tests/test_luau_vm_lifecycle.sh` |
+| Luau compilation and execution (compile, load, execute, errors) | `tests/test_luau_compile_exec.sh` |
+| JNI interoperability (JNI_OnLoad, threads, refs, exceptions, table) | `tests/test_jni_interop.sh` |
+| Synthetic native library JNI_OnLoad through shim | `tests/test_synthetic_lib_jni.sh` |
+
+### What works in a supported real environment
+
+**Nothing has been demonstrated in an actual, unmodified Roblox environment.**
+The synthetic library test simulates what a real Android native library (like
+libroblox.so) would do — exporting JNI_OnLoad, calling it through the shim,
+registering native methods, attaching/detaching threads — but uses code we
+fully control. It proves the project's JNI shim can host a JNI_OnLoad entry
+point, but does **not** prove libroblox.so's JNI_OnLoad would work.
+
+### What remains unverified
+
+| Component | Reason |
+|-----------|--------|
+| Loader against real libroblox.so | Source explicitly states "this file has not been executed against a real libroblox.so" |
+| JNI shim against real ART | Shim is a stand-in; no real ART available on Linux host |
+| libroblox.so JNI_OnLoad | Never called against the real library |
+| Real Roblox runtime integration | No APK, no device, no ART available |
+| Graphics via real Android Surface/ANativeWindow | Only stubs and Wayland diagnostic window |
+| Bionic libc runtime compatibility | Only static analysis of version tags |
+| APS2 relocation at runtime | Derived image aborts at exit 134 (allocator init) |
+
+### What is blocked
+
+| Blocker | Details |
+|---------|---------|
+| No real Android device/emulator | Cannot install or run the Roblox APK |
+| No actual APK/installation | libroblox.so exists as a binary artifact but cannot be exercised on real Android |
+| libroblox.so runtime on glibc Linux | Derived image aborts (exit 134) in allocator init |
+| ART runtime | JNI shim is a stand-in; no real ART on Linux host |
+
+### Evidence required for stronger claims
+
+| Claim | Required evidence |
+|-------|-------------------|
+| "libroblox.so loads on Linux" | Successful dlopen of the real libroblox.so with all symbols resolved |
+| "JNI_OnLoad works with libroblox.so" | dlsym returns non-null, call returns JNI_VERSION_1_6 |
+| "Luau VM accessible from libroblox" | A live lua_State* obtained from libroblox's luau_load or equivalent |
+| "JNI shim is ART-compatible" | Testing against a real Android ART runtime |
+
+**Do not claim Roblox integration works based on standalone Luau/JNI tests.**
+
+---
+
+## Phase 4 — Overlay UI (NOT STARTED — DOCUMENTATION PREPARED)
+
+Phase 4 is reserved for application UI and overlay research. No implementation
+has been started. The following documentation is prepared:
+
+### 4.1 Requirements
+
+- EGL `eglSwapBuffers` hook for overlay rendering
+- Dear ImGui backend for in-game UI
+- Input handling (mouse, keyboard, touch)
+- Integration with the existing EGL/Wayland surface from Phase 1.30
+
+### 4.2 Architecture
+
+The overlay will run in the host process, separate from libroblox.so:
+- Host process creates EGL surface (Phase 1.30)
+- Dear ImGui renders to the host's EGL context
+- `eglSwapBuffers` hook intercepts frame presentation
+- No modification to libroblox.so internals
+
+### 4.3 Dependencies
+
+- Dear ImGui (https://github.com/ocornut/imgui)
+- Existing EGL/Wayland surface from Phase 1.30
+- No libroblox.so dependency
+
+### 4.4 Acceptance Criteria
+
+- Overlay renders on top of the existing Wayland surface
+- ImGui demo window is interactive
+- `eglSwapBuffers` hook fires correctly
+- No modification to libroblox.so or its memory
+
+### 4.5 Proposed Project Structure
+
+```
+src/overlay/
+├── CMakeLists.txt
+├── imgui_backend.cpp
+├── egl_hook.cpp
+└── input_handler.cpp
+```
+
+### 4.6 Status
+
+**NOT STARTED — DOCUMENTATION PREPARED.** No source code written, no build
+targets added, no tests created.
 
 ---
 
@@ -88,35 +189,18 @@ No source, no tests, no gate document. Depends on Phase 3 being unblocked.
 
 ```
 ctest --test-dir build --output-on-failure
-1/7 extract_recon_selftest ........... Passed
-2/7 launcher_smoke_test .............. Passed
-3/7 offset_dumper_smoke_test ......... Passed
-4/7 gles_stub_test ................... Passed
-5/7 unpack_relocs_test ............... Passed
-6/7 flags_check ...................... Passed
-7/7 jni_shim_test .................... Passed
-100% tests passed out of 7
-```
-
-Ran on both:
-- Bazzite host (stub headers, no NDK dev packages)
-- Distrobox `rbx-dev` container (Fedora 45, real Khronos/curl headers)
-
-## Tests actually run (last full suite, 2026-12-07)
-
-```
-ctest --test-dir build --output-on-failure
-1/10 extract_recon_selftest ........... Passed
-2/10 launcher_smoke_test .............. Passed
-3/10 offset_dumper_smoke_test ......... Passed
-4/10 gles_stub_test ................... Passed
-5/10 unpack_relocs_test ............... Passed
-6/10 flags_check ...................... Passed
-7/10 jni_shim_test .................... Passed
-8/10 phase3_luau_vm_lifecycle ......... Passed
-9/10 phase3_luau_compile_exec ......... Passed
-10/10 phase3_jni_interop .............. Passed
-100% tests passed out of 10
+1/11 extract_recon_selftest ........... Passed
+2/11 launcher_smoke_test .............. Passed
+3/11 offset_dumper_smoke_test ......... Passed
+4/11 gles_stub_test ................... Passed
+5/11 unpack_relocs_test ............... Passed
+6/11 flags_check ...................... Passed
+7/11 jni_shim_test .................... Passed
+8/11 phase3_luau_vm_lifecycle ......... Passed
+9/11 phase3_luau_compile_exec ......... Passed
+10/11 phase3_jni_interop .............. Passed
+11/11 phase35_synthetic_lib_jni ....... Passed
+100% tests passed out of 11
 ```
 
 Ran on both:

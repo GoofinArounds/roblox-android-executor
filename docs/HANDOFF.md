@@ -44,6 +44,7 @@ Statuses: `PASS`, `FAIL`, `BLOCKED`, `PROVISIONAL`, `UNKNOWN`, `NOT STARTED`.
 | 2a | Static offset dumper (file-only, no runtime) | **PASS** | `docs/PHASE_2A_GATE.md`; 10/10 marker pairs; 0 signatures matched (all `null` with notes) |
 | 2b | Luau VM signatures (`luau_load`, `task_scheduler`, `datamodel` provisional, `lua_state_marker` deferred) | **PASS** (3 committed, 1 deferred) | `docs/PHASE_2B_GATE.md`; `luau_load` at 0x224d5b8/0x224d7f6, `task_scheduler` at 0x20e7782, `datamodel` at 0x1f3864c (provisional), `lua_state_marker` deferred |
 | 3 | Luau Runtime Research and Independent Lifecycle Validation | **PASS** | `docs/PHASE_3_GATE.md`; independent Luau runtime with VM lifecycle, compilation/execution, JNI interop tests; all 3 Phase 3 ctest tests pass |
+| 3.5 | Real-Environment Compatibility Verification | **PASS** | `docs/PHASE_3_5_GATE.md`; synthetic native library JNI_OnLoad through shim; all Phase 3.5 ctest tests pass |
 | 4 | Overlay UI | **NOT STARTED** | No source, no tests, no gate document |
 
 ### Contradiction resolved (README vs HANDOFF.md)
@@ -240,8 +241,9 @@ _Phase 1.5, Phase 1.6, Phase 1.7, Phase 1.8 and Phase 2a are closed 2026-12-01._
 10. `bash scripts/try_real.sh x86_64 --lib recon/tmp/lib/x86_64/libroblox.unpacked.so`
     — captures the next boundary. ✅ (now `exit=134`, `abort` in library allocator init)
 11. `bash tests/jni_shim_test.sh` — standalone JNI shim unit test (no libroblox). ✅
+12. `bash tests/test_synthetic_lib_jni.sh` — Phase 3.5 synthetic native library JNI_OnLoad through shim. ✅
 
-**Next gate:** Phase 1.8k (`sysconf` constant-translation fix) is NOT STARTED. Phase 3 is PASSED. Phase 4 (Overlay UI) is NOT STARTED — documentation prepared only.
+**Next gate:** Phase 1.8k (`sysconf` constant-translation fix) is NOT STARTED. Phase 3 is PASSED. Phase 3.5 is PASSED. Phase 4 (Overlay UI) is NOT STARTED — documentation prepared only.
 
 ---
 

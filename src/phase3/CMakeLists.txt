@@ -69,6 +69,32 @@ target_include_directories(test_jni_interop PRIVATE
     ${CMAKE_SOURCE_DIR}/src/jni_shim/jni
 )
 
+# --- Phase 3.5: Real-Environment Compatibility Verification ---
+# Synthetic native library that exports JNI_OnLoad, used to verify that the
+# project's JNI shim can correctly host a real shared library's JNI_OnLoad
+# entry point.
+add_library(synthetic_lib SHARED
+    synthetic_lib.cpp
+)
+target_link_libraries(synthetic_lib PRIVATE jni_shim)
+target_include_directories(synthetic_lib PRIVATE
+    ${CMAKE_SOURCE_DIR}/src/jni_shim
+    ${CMAKE_SOURCE_DIR}/src/jni_shim/jni
+)
+
+# Test that loads the synthetic library and calls JNI_OnLoad through the shim.
+add_executable(test_synthetic_lib_jni
+    synthetic_lib_test.cpp
+)
+target_link_libraries(test_synthetic_lib_jni PRIVATE jni_shim ${LUAU_LIBS} osthreads
+                      dl)
+target_include_directories(test_synthetic_lib_jni PRIVATE
+    ${LUAU_SOURCE_DIR}/VM/include
+    ${LUAU_SOURCE_DIR}/Common/include
+    ${CMAKE_SOURCE_DIR}/src/jni_shim
+    ${CMAKE_SOURCE_DIR}/src/jni_shim/jni
+)
+
 # --- CTest registration ---
 include(CTest)
 
@@ -85,4 +111,9 @@ add_test(
 add_test(
     NAME phase3_jni_interop
     COMMAND ${CMAKE_SOURCE_DIR}/tests/test_jni_interop.sh
+)
+
+add_test(
+    NAME phase35_synthetic_lib_jni
+    COMMAND ${CMAKE_SOURCE_DIR}/tests/test_synthetic_lib_jni.sh
 )
