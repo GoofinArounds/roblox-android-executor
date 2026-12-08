@@ -62,3 +62,8 @@ add_test(
     NAME jni_shim_test
     COMMAND ${CMAKE_SOURCE_DIR}/tests/jni_shim_test.sh
 )
+
+add_test(
+    NAME sysconf_translation_test
+    COMMAND ${CMAKE_SOURCE_DIR}/tests/test_sysconf_translation.sh
+)
