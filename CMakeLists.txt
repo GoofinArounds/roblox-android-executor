@@ -67,3 +67,8 @@ add_test(
     NAME sysconf_translation_test
     COMMAND ${CMAKE_SOURCE_DIR}/tests/test_sysconf_translation.sh
 )
+
+add_test(
+    NAME apx_malformed_test
+    COMMAND ${CMAKE_SOURCE_DIR}/tests/test_apx_malformed.sh
+)
