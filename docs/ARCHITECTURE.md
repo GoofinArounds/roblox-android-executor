@@ -259,6 +259,51 @@ Build an independently controlled JNI application and synthetic native library,
 with reproducible tests of JNI lifecycle and thread behavior (see
 `docs/ROADMAP.md` and `docs/PHASE_3_INVESTIGATION.md` §7).
 
+## 16. Phase 3.7 — Runtime Audit: Android Roblox on Linux x86-64 (PARTIAL)
+
+**Objective:** Determine how close the project is to launching the actual
+Android Roblox client on Linux x86-64.
+
+**Status:** PARTIAL. Gate document: `docs/PHASE_3_7_RUNTIME_AUDIT.md`.
+
+### Key findings
+
+| Finding | Status | Evidence |
+|---------|--------|----------|
+| `libroblox.so` (unpacked) loads via dlopen | PASS | Exit code 0; `JNI_OnLoad@@LIBROBLOX` called; returns `JNI_VERSION_1_6` |
+| `nativeAppBridgeV2StartAppWithParams` | FAIL | SIGSEGV at addr=0x140; crash at `+0x242cc9c` after `NewWeakGlobalRef` |
+| Packed `libroblox.so` loads | FAIL | SIGSEGV at entry (exit 139); DT_ANDROID_RELA not handled by glibc |
+| Roblox APK available | BLOCKED | No APK; only `libroblox.so` extracted |
+| Real ART runtime on Linux | BLOCKED | JNI shim is a stand-in; no ART on Linux |
+| Android graphics stack on Linux | BLOCKED | No real ANativeWindow/Surface; EGL/GLES stubs |
+| Luau C API exported from libroblox.so | BLOCKED | No `lua_newstate`, `lua_pcall`, `luau_load`, etc. in `nm -D` output |
+
+### What works with real libroblox.so
+
+- Loader dlopens unpacked `libroblox.so` (exit=0)
+- `JNI_OnLoad` is called and returns `JNI_VERSION_1_6`
+- `nativeAppBridgeSetInitParams`, `nativeAppBridgeV2InitWithParams`, `nativeAppBridgeAppStart` all return successfully
+
+### What does NOT work with real libroblox.so
+
+- `nativeAppBridgeV2StartAppWithParams` — crashes with SIGSEGV at 0x140
+- Packed `libroblox.so` — crashes at entry (exit 139)
+- Full client launch — never reached; drive-app path crashes first
+
+### Verdict
+
+**The project is NOT close to launching Android Roblox on Linux.** The loader
+infrastructure can load libroblox.so's initialization code, but cannot run the
+client application due to JNI shim incompatibility, no APK, no ART, no Android
+graphics stack, and Luau being internal/stripped.
+
+### Next concrete tasks
+
+1. Fix Phase 1.8k `sysconf` translation (`src/android_stubs/libc_provider.cpp:499`)
+2. Obtain Roblox APK for build 2.748.1527/22294
+3. Implement real JNI object semantics in the shim
+4. Implement Android graphics stack (EGL/GLES with real Surface)
+
 ## 17. Phase plan
 
 See the phase list in `README.md` and `docs/ROADMAP.md`. Each phase ends with

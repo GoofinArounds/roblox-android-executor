@@ -26,6 +26,7 @@
 | Phase 2b | Luau VM signatures | **PASS** (3 committed, 1 deferred) | `docs/PHASE_2B_GATE.md`; `luau_load`, `task_scheduler`, `datamodel` (provisional), `lua_state_marker` deferred |
 | **Phase 3** | **Luau Runtime Research and Independent Lifecycle Validation** | **PASS** | `docs/PHASE_3_GATE.md`; independent Luau C API runtime, VM lifecycle, compilation/execution, JNI interop; all 3 Phase 3 ctest tests pass |
 | **Phase 3.5** | **Real-Environment Compatibility Verification** | **PASS** | `docs/PHASE_3_5_GATE.md`; synthetic native library JNI_OnLoad through shim; all Phase 3.5 ctest tests pass |
+| **Phase 3.7** | **Runtime Audit: Android Roblox on Linux x86-64** | **PARTIAL** | `docs/PHASE_3_7_RUNTIME_AUDIT.md`; libroblox.so (unpacked) loads and JNI_OnLoad works; drive-app crashes; no APK; no ART on Linux |
 | Phase 4 | Overlay UI | **NOT STARTED — DOCUMENTATION PREPARED** | No implementation. Requirements and acceptance criteria documented below. |
 
 ---
@@ -123,6 +124,57 @@ point, but does **not** prove libroblox.so's JNI_OnLoad would work.
 | "JNI shim is ART-compatible" | Testing against a real Android ART runtime |
 
 **Do not claim Roblox integration works based on standalone Luau/JNI tests.**
+
+---
+
+## Phase 3.7 — Runtime Audit: Android Roblox on Linux x86-64 (PARTIAL)
+
+**Objective:** Determine how close the project is to launching the actual Android Roblox client on Linux x86-64.
+
+**Status:** PARTIAL. Gate document: `docs/PHASE_3_7_RUNTIME_AUDIT.md`.
+
+### Key findings
+
+| Finding | Status | Evidence |
+|---------|--------|----------|
+| `libroblox.so` (unpacked) loads via dlopen on Linux x86-64 | PASS | Exit code 0; JNI_OnLoad returns JNI_VERSION_1_6 |
+| `JNI_OnLoad` executes under real libroblox.so | PASS | Output: `[liblog] D JNIMain: TelemetryProtocol::setProcessTimeOverride: 0` |
+| `nativeAppBridgeV2StartAppWithParams` completes | FAIL | SIGSEGV at addr=0x140; crash at `libroblox.unpacked.so+0x242cc9c` |
+| Packed `libroblox.so` loads | FAIL | SIGSEGV at entry (exit 139); DT_ANDROID_RELA not handled by glibc |
+| Roblox APK available | BLOCKED | No APK in repo; only `libroblox.so` extracted |
+| Real ART runtime on Linux | BLOCKED | JNI shim is a stand-in; no ART on Linux host |
+| Android graphics stack on Linux | BLOCKED | No real ANativeWindow/Surface; EGL/GLES are stubs |
+| Luau C API exported from libroblox.so | BLOCKED | No `lua_newstate`, `lua_pcall`, `luau_load`, etc. in `nm -D` output |
+
+### What works independently
+
+- Luau VM lifecycle (create, destroy, memory, errors, threads) — `tests/test_luau_vm_lifecycle.sh`
+- Luau compilation and execution — `tests/test_luau_compile_exec.sh`
+- JNI interoperability with synthetic library — `tests/test_jni_interop.sh`, `tests/test_synthetic_lib_jni.sh`
+
+### What works with real libroblox.so
+
+- Loader dlopens unpacked libroblox.so (exit=0)
+- JNI_OnLoad is called and returns JNI_VERSION_1_6
+- `nativeAppBridgeSetInitParams`, `nativeAppBridgeV2InitWithParams`, `nativeAppBridgeAppStart` all return successfully
+
+### What does NOT work with real libroblox.so
+
+- `nativeAppBridgeV2StartAppWithParams` — crashes with SIGSEGV at 0x140
+- Packed libroblox.so — crashes at entry (exit 139) due to DT_ANDROID_RELA
+- Full client launch — never reached; drive-app path crashes first
+
+### Verdict
+
+**The project is NOT close to launching Android Roblox on Linux.** The loader infrastructure can load libroblox.so's initialization code, but cannot run the client application due to JNI shim incompatibility, no APK, no ART, no Android graphics stack, and Luau being internal/stripped.
+
+### Next concrete tasks
+
+1. Fix Phase 1.8k `sysconf` translation (`src/android_stubs/libc_provider.cpp:499`)
+2. Obtain Roblox APK for build 2.748.1527/22294
+3. Implement real JNI object semantics in the shim
+4. Implement Android graphics stack (EGL/GLES with real Surface)
+5. Implement Bionic libc on Linux (not glibc forwarders)
 
 ---
 
