@@ -28,6 +28,12 @@ failures=0
 checked=0
 
 for f in "${FLAG_FILES[@]}"; do
+    # Vendored third-party code (Luau) is not subject to the project's
+    # warning-flag policy; it carries its own compile options.
+    case "${f}" in
+        */third_party/luau/*|*/phase3/luau/*) continue ;;
+    esac
+
     flags="$(sed -n 's/^CXX_FLAGS = //p' "${f}")"
     for required in -Wall -Wextra -Wpedantic -Wbuiltin-declaration-mismatch; do
         if ! printf '%s\n' "${flags}" | grep -qw -- "${required}"; then

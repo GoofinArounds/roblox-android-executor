@@ -12,6 +12,11 @@ add_subdirectory(binder_shim)
 # Phase 2a: static offset dumper (file-only analysis, no runtime).
 add_subdirectory(offsets)
 
+include(CTest)
+
+# Phase 3: Luau Runtime Research and Independent Lifecycle Validation.
+add_subdirectory(phase3)
+
 add_executable(rbx_launcher
     loader/main.cpp
 )
